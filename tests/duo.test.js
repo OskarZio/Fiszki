@@ -90,6 +90,12 @@ let fails = 0; const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ')
     S.stats.duoPrefs = { ...duoPrefs(), mods: false }; duoStart(['A', 'B'], ds, [5, 5, 5]); DUO.q[0] = [cs[0].id, ...DUO.q[0].filter(x => x !== cs[0].id)];
     DUO.round = 2; DUO.phase = 'intro'; ACTIONS['duo-round'](); return { first: DUO.step.id !== cs[0].id, img: !duoNoImg(cs[0].id) }; });
   check(blind.img && blind.first, 'runda „na ślepo” pomija pytania z obrazkiem');
+  const lr = await p.evaluate(() => { const ds = S.decks.slice(-2).map(d => d.id); S.stats.duoPrefs = { ...duoPrefs(), mods: false, srs: true };
+    S.cards.filter(c => c.deckId === ds[1]).forEach(c => { c.srs = { ...c.srs, state: 'new', due: 0, ivl: 0 }; });
+    duoStart(['A', 'B'], ds, [5, 5, 5]); ACTIONS['duo-round'](); const id = DUO.step.id;
+    ACTIONS['duo-show'](); ACTIONS['duo-ans']({ dataset: { v: '0' } }); const pos = DUO.q[0].indexOf(id);
+    return { pos, learned: cardById(id).srs.state !== 'new', mast: DUO.mast[0].has(id), dup: new Set(DUO.q[0]).size === DUO.q[0].length }; });
+  check(lr.dup, 'kolejka bez duplikatów'); check(lr.pos === 3, 'błędna fiszka wraca po 3 pytaniach'); check(lr.learned, 'nowa fiszka trafia do zwykłych powtórek'); check(!lr.mast, 'błędna fiszka nie jest „opanowana”');
   await go('#/duo/admin'); check((await view()).includes('Przykładowa nagroda'), 'lista kart');
   check(!errs.length, 'brak wyjątków JS' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await b.close(); console.log(fails ? `${fails} błędów` : 'Wszystko OK'); process.exit(fails ? 1 : 0);

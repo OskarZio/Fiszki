@@ -8,7 +8,7 @@
 const duoOn = () => (typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true) || (typeof MY_TESTS !== 'undefined' && MY_TESTS.includes('duo'));   // właściciel albo tester z dostępem „duo” (Panel admina → testerzy)
 const duoAdmin = () => typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true;
 const DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'odpowiadający ma zawiązane oczy (jeśli chcecie), pytający czyta pytanie na głos – tylko pytania bez obrazków'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
-const DUO_EXAM_N = 5, DUO_EXAM_PASS = 4, DUO_STREAK = 3, DUO_FAST_S = 20;
+const DUO_EXAM_N = 5, DUO_EXAM_PASS = 4, DUO_STREAK = 3, DUO_FAST_S = 20, DUO_BACK = 3;
 // 🎯 wyzwania dla pary: losowe zasady rundy (1–3), wspólny cel rundy i seria
 const DUO_MODS = { fast: ['⏱️ Szybka runda', `${DUO_FAST_S} s na odpowiedź – po czasie liczy się jako źle`], reverse: ['🔄 Odwrotnie', 'widzisz odpowiedź, a podajesz pytanie'], double: ['✖️2 Podwójne punkty', 'każda dobra odpowiedź liczy się podwójnie'] };
 const DUO_GOAL = [8, 10, 6];   // wspólny cel rundy 1–3: tyle dobrych odpowiedzi razem → nagroda dla obojga
@@ -49,11 +49,13 @@ const duoDeckCards = id => S.cards.filter(c => c.deckId === id && !c.sus && card
 function duoStart(names, decks, mins) {
   // gracz A odpowiada z talii gracza B i odwrotnie
   const now = Date.now(), order = id => { const cs = duoDeckCards(id), due = cs.filter(c => c.srs.state !== 'new' && c.srs.due <= now).sort((a, b) => a.srs.due - b.srs.due);
-    return [...due, ...shuffle(cs.filter(c => !due.includes(c)))].map(c => c.id); };   // najpierw zaległe powtórki, potem reszta talii
+    const rest = cs.filter(c => !due.includes(c)), weak = rest.filter(c => (c.srs.lapses || 0) > 0).sort((a, b) => b.srs.lapses - a.srs.lapses);
+    const fresh = shuffle(rest.filter(c => c.srs.state === 'new' && !weak.includes(c))), other = shuffle(rest.filter(c => !weak.includes(c) && c.srs.state !== 'new'));
+    return [...due, ...weak, ...fresh, ...other].map(c => c.id); };   // pod kolokwium: zaległe → najsłabsze → nowe → reszta
   const q = [order(decks[1]), order(decks[0])];
   if (q[0].length < DUO_EXAM_N || q[1].length < DUO_EXAM_N) return toast(`Każda talia potrzebuje min. ${DUO_EXAM_N} fiszek`);
   DUO = { names, decks, mins, q, round: 1, turn: 0, score: [0, 0], miss: {}, used: {}, phase: 'intro', step: null, paused: false, endAt: 0, left: 0, timeUp: false, exam: null, risky: [0, 0],
-    seen: [new Set(), new Set()], total: [q[0].length, q[1].length], streak: [0, 0], best: [0, 0], reviews: 0, mod: null, goal: 0, goalHit: false, teams: 0, srs: !!duoPrefs().srs, mods: !!duoPrefs().mods };
+    seen: [new Set(), new Set()], mast: [new Set(), new Set()], learned: 0, total: [q[0].length, q[1].length], streak: [0, 0], best: [0, 0], reviews: 0, mod: null, goal: 0, goalHit: false, teams: 0, srs: !!duoPrefs().srs, mods: !!duoPrefs().mods };
   render();
 }
 function duoBeginRound() {
@@ -79,7 +81,8 @@ function duoNext() {
 function duoAnswer(ok, late) {
   const D = DUO, id = D.step.id, p = D.turn; duoLearn(id, ok, D.step.t0);
   if (D.round === 4) { const E = D.exam; if (ok) { E.ok++; D.score[E.p]++; } else D.miss[id] = (D.miss[id] || 0) + 1; E.i++; return duoNext(); }
-  const qq = D.q[p], hi = D.round === 3 && D.step.hi, mul = D.mod === 'double' ? 2 : 1; qq.shift(); qq.push(id);   // fiszka wraca na koniec kolejki – najpierw przechodzi cała talia
+  const qq = D.q[p], hi = D.round === 3 && D.step.hi, mul = D.mod === 'double' ? 2 : 1; qq.shift();
+  if (ok) { qq.push(id); D.mast[p].add(id); } else { qq.splice(Math.min(DUO_BACK, qq.length), 0, id); D.mast[p].delete(id); }   // błąd → wraca po kilku pytaniach (aż padnie dobra odpowiedź)   // fiszka wraca na koniec kolejki – najpierw przechodzi cała talia
   let streak = false;
   if (ok) { D.score[p] += (hi ? 2 : 1) * mul; D.streak[p]++; D.best[p] = Math.max(D.best[p], D.streak[p]); D.goal++;
     if (D.mods && D.streak[p] % DUO_STREAK === 0) { streak = true; D.score[p]++; } }
@@ -94,7 +97,8 @@ function duoStake(hi) { const D = DUO; if (hi) D.risky[D.turn]++; D.step = { k: 
 function duoLearn(id, ok, t0) {
   const D = DUO, c = cardById(id), now = Date.now(); if (!c) return; D.seen[D.round === 4 ? D.exam.p : D.turn].add(id);
   const ms = Math.min(60000, now - (t0 || now));
-  if (D.srs && c.srs.state !== 'new' && c.srs.due <= now) { const g = ok ? 3 : 1; c.srs = schedule(c.srs, g); touch(c); S.log.push({ id: uid(), c: c.id, d: c.deckId, t: now, g, n: 0, ms, m: 'flip', duo: 1 }); D.reviews++; emit('review', c, g, false); }
+  const isNew = c.srs.state === 'new';
+  if (D.srs && (isNew || c.srs.due <= now)) { const g = ok ? 3 : 1; c.srs = schedule(c.srs, g); touch(c); S.log.push({ id: uid(), c: c.id, d: c.deckId, t: now, g, n: isNew ? 1 : 0, ms, m: 'flip', duo: 1 }); D.reviews++; if (isNew) D.learned++; emit('review', c, g, isNew); }   // nowe fiszki wchodzą do zwykłych powtórek
   else (S.tlog = S.tlog || []).push({ id: uid(), t: now, d: c.deckId, ms });
   save();
 }
@@ -138,7 +142,7 @@ function duoSetupHTML() {
       <label class="field"><span>Talia gracza ${'AB'[i]} <small class="muted">(odpowiada z niej gracz ${'BA'[i]})</small></span><select id="duo-d${i}">${opt(P.decks[i])}</select></label></div>`).join('')}
     <p class="small muted" style="margin:4px 0">Minutnik rund (min):</p>
     <div class="duo-mins">${[0, 1, 2].map(i => `<label><small>${DUO_ROUNDS[i][0]}</small><input id="duo-m${i}" type="number" min="1" max="60" value="${P.mins[i]}"></label>`).join('')}<label><small>Egzamin</small><input value="–" disabled></label></div>
-    <label class="check"><input type="checkbox" id="duo-srs" ${P.srs ? 'checked' : ''}><span>📚 Zapisuj odpowiedzi jako powtórki (zaległe fiszki przesuwają się w harmonogramie)</span></label>
+    <label class="check"><input type="checkbox" id="duo-srs" ${P.srs ? 'checked' : ''}><span>📚 Zapisuj odpowiedzi w nauce (zaległe i nowe fiszki trafiają do zwykłych powtórek)</span></label>
     <label class="check"><input type="checkbox" id="duo-mods" ${P.mods ? 'checked' : ''}><span>🎯 Wyzwania dla pary: losowa zasada rundy, wspólny cel i serie</span></label>
     <ol class="small duo-rules">${DUO_ROUNDS.map(r => `<li><b>${r[0]}</b> – ${r[1]}</li>`).join('')}</ol>
     ${duoList().length ? `<p class="small muted">Aktywne karty: ${cnt('reward')} rewards · ${cnt('forfeit')} forfeits</p>` : `<div class="duo-nocards"><b>⚠️ Brak kart na tym urządzeniu</b><small>Aplikacja z ekranu początkowego i Safari mają osobną pamięć – wklej tu link z kartami:</small>${duoPasteHTML()}</div>`}
@@ -148,7 +152,7 @@ function duoSetupHTML() {
 function duoCardHTML(st) {
   const c = st.card, D = DUO;
   return `<div class="duo-draw ${st.ok ? 'ok' : 'bad'}"><small>${st.exam != null ? `Egzamin: ${st.exam}/${DUO_EXAM_N} – ${st.ok ? 'zaliczony' : 'niezaliczony'}` : `${st.hi ? '🔥 va banque · ' : ''}${st.ok ? (st.hi ? 'Dobrze, +2' : 'Dobrze') : st.hi ? 'Źle, −1' : 'Źle'}`} · ${st.ok ? 'reward' : 'forfeit'}</small>
-    ${st.late ? '<b class="duo-badge">⏱️ Za późno</b>' : ''}${st.streak ? `<b class="duo-badge">🔥 Seria ${DUO_STREAK}! +1 i nagroda z wyższej puli</b>` : ''}${st.team ? '<b class="duo-badge team">🤝 Wspólny cel rundy osiągnięty – po tej karcie nagroda dla obojga</b>' : ''}
+    ${st.late ? '<b class="duo-badge">⏱️ Za późno</b>' : ''}${!st.ok && st.exam == null ? `<b class="duo-badge learn">💬 Powiedz poprawną odpowiedź na głos – ta fiszka wróci za ${DUO_BACK} pytania</b>` : ''}${st.streak ? `<b class="duo-badge">🔥 Seria ${DUO_STREAK}! +1 i nagroda z wyższej puli</b>` : ''}${st.team ? '<b class="duo-badge team">🤝 Wspólny cel rundy osiągnięty – po tej karcie nagroda dla obojga</b>' : ''}
     <p class="duo-ct">${c ? esc(c.content) : duoList().length ? 'Brak aktywnych kart w tej puli.' : 'Brak kart na tym urządzeniu – wczytaj je w „Karty” (wklej link).'}</p>
     <div class="row nowrap"><button class="grow" data-act="duo-pass">Pas</button><button class="primary grow" data-act="duo-done">Dalej ›</button></div></div>`;
 }
@@ -158,7 +162,7 @@ function duoPlayHTML() {
     ${D.endAt ? `<b class="duo-timer" id="duo-t">${duoFmt((D.paused ? D.pausedAt : Date.now()) > D.endAt ? 0 : D.endAt - (D.paused ? D.pausedAt : Date.now()))}</b>` : ''}<button class="sm" data-act="duo-pause">${D.paused ? '▶' : '⏸'}</button></div>
     <p class="small duo-tu" id="duo-tu" ${D.timeUp ? '' : 'hidden'}>Czas rundy minął – dokończ to pytanie.</p>`;
   if (D.paused) return head + '<div class="card center duo-paused"><h2>Pauza</h2><button class="primary" data-act="duo-pause">▶ Wznów</button></div>';
-  const info = D.round <= 3 ? `<div class="duo-info">${D.mod ? `<span class="duo-mod" title="${esc(DUO_MODS[D.mod][1])}">${DUO_MODS[D.mod][0]}</span>` : ''}${D.mods ? `<span>🤝 cel: ${Math.min(D.goal, DUO_GOAL[D.round - 1])}/${DUO_GOAL[D.round - 1]}${D.goalHit ? ' ✓' : ''}</span><span>🔥 ${D.streak[D.turn] % DUO_STREAK || (D.streak[D.turn] ? DUO_STREAK : 0)}/${DUO_STREAK}</span>` : ''}<span>📚 ${D.seen[0].size}/${D.total[0]} · ${D.seen[1].size}/${D.total[1]}</span></div>` : '';
+  const info = D.round <= 3 ? `<div class="duo-info">${D.mod ? `<span class="duo-mod" title="${esc(DUO_MODS[D.mod][1])}">${DUO_MODS[D.mod][0]}</span>` : ''}${D.mods ? `<span>🤝 cel: ${Math.min(D.goal, DUO_GOAL[D.round - 1])}/${DUO_GOAL[D.round - 1]}${D.goalHit ? ' ✓' : ''}</span><span>🔥 ${D.streak[D.turn] % DUO_STREAK || (D.streak[D.turn] ? DUO_STREAK : 0)}/${DUO_STREAK}</span>` : ''}<span title="opanowane w tej sesji (ostatnia odpowiedź dobra)">✅ ${D.mast[0].size}/${D.total[0]} · ${D.mast[1].size}/${D.total[1]}</span></div>` : '';
   if (st.k === 'team') return head + `<div class="duo-draw ok team"><small>🤝 Wspólny cel rundy – nagroda dla obojga</small>${[0, 1].map(i => `<p class="duo-ct"><span class="small muted">${esc(D.names[i])}:</span><br>${st.cards[i] ? esc(st.cards[i].content) : 'Brak aktywnych kart w tej puli.'}</p>`).join('')}<button class="primary block" data-act="duo-done">Dalej ›</button></div>`;
   if (st.k === 'card') return head + info + duoCardHTML(st);
   const c = cardById(st.id), v = c ? cardView(c) : null;
@@ -183,8 +187,8 @@ function duoEndHTML() {
     <p>${w == null ? 'Remis!' : `Wygrywa ${esc(D.names[w])}`}</p>
     ${D.exam?.done.map(x => `<p class="small">Egzamin ${esc(D.names[x.p])}: ${x.ok}/${DUO_EXAM_N} ${x.pass ? '✓' : '✗'}</p>`).join('') || ''}
     ${D.risky[0] + D.risky[1] ? `<p class="small muted">Va banque: ${esc(D.names[0])} ${D.risky[0]}× · ${esc(D.names[1])} ${D.risky[1]}×</p>` : ''}
-    <div class="duo-sum">${[0, 1].map(i => `<span><b>${esc(D.names[i])}</b>przerobione ${D.seen[i].size}/${D.total[i]} fiszek<br>najlepsza seria: ${D.best[i]}</span>`).join('')}</div>
-    <p class="small">${D.reviews ? `📚 Zapisane powtórki: <b>${D.reviews}</b>` : ''}${D.teams ? ` · 🤝 wspólne cele: <b>${D.teams}</b>` : ''}</p>
+    <div class="duo-sum">${[0, 1].map(i => `<span><b>${esc(D.names[i])}</b>opanowane ${D.mast[i].size}/${D.total[i]}<br>przerobione ${D.seen[i].size}/${D.total[i]}<br>najlepsza seria: ${D.best[i]}</span>`).join('')}</div>
+    <p class="small">${D.reviews ? `📚 Zapisane w nauce: <b>${D.reviews}</b>${D.learned ? ` (nowe: ${D.learned})` : ''}` : ''}${D.teams ? ` · 🤝 wspólne cele: <b>${D.teams}</b>` : ''}</p>
     ${(() => { const ids = Object.keys(D.miss).filter(id => cardById(id)); return ids.length ? `<button class="block" data-act="duo-review" data-ids="${ids.join(',')}">🔁 Powtórz pomylone fiszki (${ids.length}) w zwykłej nauce</button>` : '<p class="small">Bez pomyłek – brawo! 🎉</p>'; })()}
     <button class="primary block" data-act="duo-reset">Nowa sesja</button></div>`;
 }

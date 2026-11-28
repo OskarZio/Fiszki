@@ -4735,3 +4735,4 @@ body.photo-bg #sbar { background: rgba(10,10,14,.86) !important; }
 .duo-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .duo-sum span { display: grid; gap: 2px; padding: 10px; border-radius: 14px; background: var(--card2); font-size: 13px; }
 .duo-nocards { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, #f59e0b 16%, var(--card2)); } .duo-nocards small { color: var(--muted); }
 .duo-paste { gap: 6px; margin: 4px 0; } .duo-paste input { min-width: 0; }
+.duo-badge.learn { background: color-mix(in srgb, #2563eb 14%, var(--card2)); }
