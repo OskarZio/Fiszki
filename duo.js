@@ -139,7 +139,7 @@ function duoSetupHTML() {
     <label class="check"><input type="checkbox" id="duo-srs" ${P.srs ? 'checked' : ''}><span>📚 Zapisuj odpowiedzi jako powtórki (zaległe fiszki przesuwają się w harmonogramie)</span></label>
     <label class="check"><input type="checkbox" id="duo-mods" ${P.mods ? 'checked' : ''}><span>🎯 Wyzwania dla pary: losowa zasada rundy, wspólny cel i serie</span></label>
     <ol class="small duo-rules">${DUO_ROUNDS.map(r => `<li><b>${r[0]}</b> – ${r[1]}</li>`).join('')}</ol>
-    ${duoList().length ? `<p class="small muted">Aktywne karty: ${cnt('reward')} rewards · ${cnt('forfeit')} forfeits</p>` : '<p class="small">Brak kart na tym urządzeniu – otwórz link z kartami albo dodaj je w „Karty”. Bez kart gra liczy tylko punkty.</p>'}
+    ${duoList().length ? `<p class="small muted">Aktywne karty: ${cnt('reward')} rewards · ${cnt('forfeit')} forfeits</p>` : `<div class="duo-nocards"><b>⚠️ Brak kart na tym urządzeniu</b><small>Aplikacja z ekranu początkowego i Safari mają osobną pamięć – wklej tu link z kartami:</small>${duoPasteHTML()}</div>`}
     <button class="primary block" data-act="duo-start" ${ds.length ? '' : 'disabled'}>▶ Start</button>
     ${ds.length ? '' : `<p class="small muted">Potrzebne talie z min. ${DUO_EXAM_N} fiszkami.</p>`}</div>`;
 }
@@ -147,7 +147,7 @@ function duoCardHTML(st) {
   const c = st.card, D = DUO;
   return `<div class="duo-draw ${st.ok ? 'ok' : 'bad'}"><small>${st.exam != null ? `Egzamin: ${st.exam}/${DUO_EXAM_N} – ${st.ok ? 'zaliczony' : 'niezaliczony'}` : `${st.hi ? '🔥 va banque · ' : ''}${st.ok ? (st.hi ? 'Dobrze, +2' : 'Dobrze') : st.hi ? 'Źle, −1' : 'Źle'}`} · ${st.ok ? 'reward' : 'forfeit'}</small>
     ${st.late ? '<b class="duo-badge">⏱️ Za późno</b>' : ''}${st.streak ? `<b class="duo-badge">🔥 Seria ${DUO_STREAK}! +1 i nagroda z wyższej puli</b>` : ''}${st.team ? '<b class="duo-badge team">🤝 Wspólny cel rundy osiągnięty – po tej karcie nagroda dla obojga</b>' : ''}
-    <p class="duo-ct">${c ? esc(c.content) : 'Brak aktywnych kart w tej puli.'}</p>
+    <p class="duo-ct">${c ? esc(c.content) : duoList().length ? 'Brak aktywnych kart w tej puli.' : 'Brak kart na tym urządzeniu – wczytaj je w „Karty” (wklej link).'}</p>
     <div class="row nowrap"><button class="grow" data-act="duo-pass">Pas</button><button class="primary grow" data-act="duo-done">Dalej ›</button></div></div>`;
 }
 function duoPlayHTML() {
@@ -187,6 +187,7 @@ function duoEndHTML() {
     <button class="primary block" data-act="duo-reset">Nowa sesja</button></div>`;
 }
 let DUO_LINK_SEEN = '';
+const duoPasteHTML = () => `<div class="row nowrap duo-paste"><input id="duo-paste" class="grow" placeholder="Wklej link z kartami (…#/duo?d=…)" autocomplete="off"><button class="sm primary" data-act="duo-paste">Wczytaj</button></div>`;
 ROUTES.duo = (parts = [], q) => {
   if (!duoOn()) return { tab: '', html: notFoundHTML() };     // nie-admin: identycznie jak nieistniejąca trasa
   duoLoad();
@@ -212,6 +213,7 @@ function duoAdminHTML() {
       <select id="duo-fr"><option value="">każda runda</option>${[1, 2, 3, 4].map(r => `<option value="${r}"${e?.round === r ? ' selected' : ''}>runda ${r}</option>`).join('')}</select></div>
     <textarea id="duo-fc" rows="3" maxlength="500" placeholder="Treść karty">${esc(e?.content || '')}</textarea>
     <div class="row nowrap"><button class="primary grow" data-act="duo-save">${e ? 'Zapisz' : 'Dodaj'}</button>${e ? '<button class="grow" data-act="duo-cancel">Anuluj</button>' : ''}</div></div>
+  ${duoPasteHTML()}
   <div class="row"><button class="sm" data-act="duo-link">🔗 Link do kart</button><button class="sm" data-act="duo-export">⬇️ Eksport JSON</button><button class="sm" data-act="duo-import">⬆️ Import JSON</button>${duoAdmin() ? '<button class="sm" data-act="duo-dbload">☁️ Pobierz z bazy</button>' : ''}${(L?.list || []).length ? '<button class="sm" data-act="duo-clear">🗑️ Usuń wszystkie</button>' : ''}</div>
   <p class="small muted">Karty są zapisane tylko na tym urządzeniu (nie synchronizują się). Link zawiera karty w adresie – udostępniaj go tylko komu chcesz.</p>
   <div class="card">${rows || '<p class="muted">Brak kart.</p>'}</div>`;
@@ -232,6 +234,8 @@ Object.assign(ACTIONS, {
   'duo-done': () => duoAfterCard(),
   'duo-pause': () => DUO && duoPause(),
   'duo-quit': async () => { if (!DUO) return go('#/duo'); if (DUO.phase !== 'end' && !await askBox({ title: 'Zakończyć sesję?', ok: 'Zakończ', cancel: 'Graj dalej' })) return; DUO.phase = 'end'; clearInterval(DUO_TICK); DUO_TICK = 0; render(); },
+  'duo-paste': () => { const t = ($('#duo-paste')?.value || '').trim(), m = t.match(/[?&]d=([A-Za-z0-9_-]+)/) || t.match(/^([A-Za-z0-9_-]{40,})$/);
+    if (!m) return toast('To nie jest link z kartami'); duoFromLink(m[1]); },
   'duo-review': el => { const ids = el.dataset.ids; DUO = null; clearInterval(DUO_TICK); DUO_TICK = 0; SESSION = null; go(`#/study/all/flip?cram=list&ids=${ids}`); },
   'duo-reset': () => { DUO = null; clearInterval(DUO_TICK); DUO_TICK = 0; render(); },
   'duo-save': async () => {
