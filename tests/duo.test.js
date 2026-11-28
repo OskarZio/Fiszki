@@ -25,6 +25,12 @@ let fails = 0; const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ')
       const leak = await p.evaluate(() => [...document.querySelectorAll('[href],[data-go],[data-act]')].some(e => /duo/i.test((e.getAttribute('href') || '') + (e.dataset.go || '') + (e.dataset.act || ''))) || /\bDuo\b/.test(document.body.innerText));
       check(!leak, `${tester ? 'tester' : 'użytkownik'}: brak linku do trybu na ${h}`); }
   }
+  // 1b) tester z dostępem „duo” (beta): tryb widoczny, bez narzędzi właściciela
+  await p.evaluate(() => { IS_ADMIN = false; MY_TESTS = ['duo']; });
+  await go('#/boss'); check(await p.evaluate(() => !!document.querySelector('[data-go="#/duo"]')), 'tester z dostępem: kafelek trybu');
+  await go('#/duo'); check(!(await view()).includes('404') && (await view()).includes('beta'), 'tester z dostępem: tryb otwiera się (beta)');
+  await go('#/duo/admin'); check(!(await p.evaluate(() => !!document.querySelector('[data-act="duo-dbload"]'))), 'tester z dostępem: brak pobierania z bazy właściciela');
+  check(await p.evaluate(() => !!TEST_FEATS.duo), 'panel admina: Duo na liście trybów do testów');
   // 2) admin
   await p.evaluate(() => { IS_ADMIN = true; lazyLoad(); localStorage.removeItem('duoCards'); });
   await p.waitForFunction(() => LAZY === 2 && typeof duoStart === 'function', { timeout: 8000 }); await p.evaluate(() => { DUO_CARDS = null; });

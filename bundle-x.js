@@ -1139,13 +1139,13 @@ Object.assign(ACTIONS, {
 
 /* ===== duo.js ===== */
 'use strict';
-/* duo mode – tryb nauki we dwoje – WYŁĄCZNIE dla właściciela (IS_ADMIN); dla innych trasy #/duo* dają 404, brak linków w UI. Karty (rewards / forfeits) NIE leżą w kodzie ani w repozytorium:
+/* duo mode – tryb nauki we dwoje – WYŁĄCZNIE dla właściciela (IS_ADMIN) i testerów z dostępem „duo”; dla innych trasy #/duo* dają 404, brak linków w UI. Karty (rewards / forfeits) NIE leżą w kodzie ani w repozytorium:
    trzymane są tylko na urządzeniu (localStorage, bez synchronizacji) i trafiają tam wyłącznie z linku #/duo?d=… (treść
    skompresowana w części adresu po „#”, której przeglądarka nie wysyła do serwera), z pliku JSON albo z ręcznego dodania.
    Właściciel może dodatkowo pobrać karty z tabeli duo_cards (RLS tylko dla app_admins) i wygenerować z nich link.
    Rundy: 1 rozgrzewka · 2 „na ślepo” · 3 „va banque” (przed pytaniem wybór stawki) · 4 egzamin (5 najczęściej mylonych, zaliczenie od 4/5).
    Va banque: „bezpiecznie” = +1 i karty z puli rundy 2; „va banque” = +2 / −1 i karty z puli rundy 3 (najwyższa stawka). */
-var duoOn = () => typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true;
+var duoOn = () => (typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true) || (typeof MY_TESTS !== 'undefined' && MY_TESTS.includes('duo'));   // właściciel albo tester z dostępem „duo” (Panel admina → testerzy)
 var duoAdmin = () => typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true;
 var DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'jak rozgrzewka, inna pula kart'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
 var DUO_EXAM_N = 5, DUO_EXAM_PASS = 4, DUO_STREAK = 3, DUO_FAST_S = 20;
@@ -1270,7 +1270,7 @@ function duoPause() {
 function duoSetupHTML() {
   const P = duoPrefs(), ds = S.decks.filter(d => duoDeckCards(d.id).length >= DUO_EXAM_N), opt = sel => ds.map(d => `<option value="${d.id}"${d.id === sel ? ' selected' : ''}>${esc(d.name)}</option>`).join('');
   const n = duoList().filter(c => c.active), cnt = t => n.filter(c => c.type === t).length;
-  return `<div class="row nowrap"><button class="iconbtn" data-go="#/boss">‹</button><h1 class="grow" style="margin:0">Duo</h1><button class="sm" data-go="#/duo/admin">Karty</button></div>
+  return `<div class="row nowrap"><button class="iconbtn" data-go="#/boss">‹</button><h1 class="grow" style="margin:0">Duo${IS_ADMIN === true ? '' : ' <span class="tag">beta</span>'}</h1><button class="sm" data-go="#/duo/admin">Karty</button></div>
   <div class="card duo-setup">
     ${[0, 1].map(i => `<div class="duo-pl"><b>Gracz ${'AB'[i]}</b><label class="field"><span>Imię</span><input id="duo-n${i}" maxlength="20" value="${esc(P.names[i] || '')}" placeholder="Gracz ${'AB'[i]}"></label>
       <label class="field"><span>Talia gracza ${'AB'[i]} <small class="muted">(odpowiada z niej gracz ${'BA'[i]})</small></span><select id="duo-d${i}">${opt(P.decks[i])}</select></label></div>`).join('')}
