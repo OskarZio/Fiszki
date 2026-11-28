@@ -1147,7 +1147,7 @@ Object.assign(ACTIONS, {
    Va banque: „bezpiecznie” = +1 i karty z puli rundy 2; „va banque” = +2 / −1 i karty z puli rundy 3 (najwyższa stawka). */
 var duoOn = () => (typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true) || (typeof MY_TESTS !== 'undefined' && MY_TESTS.includes('duo'));   // właściciel albo tester z dostępem „duo” (Panel admina → testerzy)
 var duoAdmin = () => typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true;
-var DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'jak rozgrzewka, inna pula kart'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
+var DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'odpowiadający ma zawiązane oczy (opaska, szalik – jeśli chcecie), pytający czyta pytanie na głos'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
 var DUO_EXAM_N = 5, DUO_EXAM_PASS = 4, DUO_STREAK = 3, DUO_FAST_S = 20;
 // 🎯 wyzwania dla pary: losowe zasady rundy (1–3), wspólny cel rundy i seria
 var DUO_MODS = { fast: ['⏱️ Szybka runda', `${DUO_FAST_S} s na odpowiedź – po czasie liczy się jako źle`], reverse: ['🔄 Odwrotnie', 'widzisz odpowiedź, a podajesz pytanie'], double: ['✖️2 Podwójne punkty', 'każda dobra odpowiedź liczy się podwójnie'] };
