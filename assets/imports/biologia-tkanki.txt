@@ -23,13 +23,13 @@ Potencjał spoczynkowy – rozkład ładunków na błonie neuronu | na zewnątrz
 Co utrzymuje różnicę stężeń Na⁺ i K⁺ w spoczynku? | pompa sodowo-potasowa (wypompowuje 3 Na⁺ na zewnątrz, wprowadza 2 K⁺ do środka, zużywa ATP)
 Depolaryzacja | otwierają się kanały sodowe → Na⁺ napływa DO komórki → wnętrze staje się dodatnie (+), zewnątrz ujemne (−)
 Repolaryzacja | otwierają się kanały potasowe → K⁺ wypływa NA ZEWNĄTRZ → przywrócenie ładunku: zewnątrz +, wewnątrz −
-Kolejność zdarzeń przy przewodzeniu impulsu | stan spoczynku → depolaryzacja (napływ Na⁺) → repolaryzacja (wypływ K⁺) → powrót do spoczynku (pompa Na⁺/K⁺)
+Kolejność zdarzeń przy przewodzeniu impulsu | stan spoczynku → depolaryzacja (napływ Na⁺) → repolaryzacja (wypływ K⁺) → krótka hiperpolaryzacja → powrót do potencjału spoczynkowego\npompa Na⁺/K⁺ cały czas odtwarza różnicę stężeń jonów
 Przewodzenie ciągłe vs skokowe | ciągłe – we włóknach bez mieliny, impuls przesuwa się po całej błonie (wolniej)\nskokowe – we włóknach z osłonką mielinową, impuls „przeskakuje” między przewężeniami Ranviera (szybciej)
 // ---------- synapsa i neuroprzekaźniki
 Synapsa – definicja | miejsce kontaktu i przekazywania impulsu między neuronem a inną komórką (neuronem, mięśniem, gruczołem)
 Budowa synapsy chemicznej | błona presynaptyczna (z pęcherzykami zawierającymi neuroprzekaźnik)\nszczelina synaptyczna\nbłona postsynaptyczna (z receptorami)
 Jak działa synapsa chemiczna? | impuls dociera do zakończenia aksonu → pęcherzyki uwalniają neuroprzekaźnik do szczeliny → łączy się on z receptorami błony postsynaptycznej → zmiana potencjału w komórce odbierającej
-Neuroprzekaźniki – co trzeba o nich wiedzieć (charakter chemiczny, nazwa, działanie) | substancje chemiczne przekazujące sygnał w synapsie, np.:\nacetylocholina – pobudzająca (m.in. złącze nerwowo-mięśniowe)\nGABA – hamujący\nglutaminian – pobudzający\ndopamina, serotonina, noradrenalina – aminy biogenne
+Neuroprzekaźniki – co trzeba o nich wiedzieć (charakter chemiczny, nazwa, działanie) | substancje chemiczne przekazujące sygnał w synapsie chemicznej\naminokwasy: glutaminian (pobudza), GABA i glicyna (hamują)\nacetylocholina: pobudza mięśnie szkieletowe (złącze nerwowo-mięśniowe), zwalnia pracę serca\naminy biogenne: dopamina, noradrenalina, adrenalina, serotonina\nneuropeptydy: np. endorfiny
 Synapsa pobudzająca vs hamująca | pobudzająca – depolaryzuje błonę postsynaptyczną (ułatwia powstanie impulsu)\nhamująca – hiperpolaryzuje ją (utrudnia powstanie impulsu)
 // ---------- odruch i łuk odruchowy
 Odruch – definicja | automatyczna, utrwalona i powtarzalna reakcja organizmu na bodziec, zachodząca z udziałem układu nerwowego

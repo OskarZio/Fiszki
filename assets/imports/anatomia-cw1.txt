@@ -12,13 +12,13 @@ Części szkieletu kończyn | wolne kończyny górne i dolne
 Kości obręczy barkowej | łopatka i obojczyk
 Kości obręczy miednicznej | kości miedniczne
 Ile kości ma szkielet osiowy? | 80
-Ile kości ma szkielet kończyn (z obręczami)? | 134
+Ile kości ma szkielet kończyn (z obręczami)? | 126 (podręcznikowo; 134 tylko gdy liczy się 8 trzeszczek rąk i stóp)
 Ile kości liczy czaszka z kosteczkami słuchowymi i kością gnykową? | 29
 Z czego składa się klatka piersiowa (25 kości)? | z mostka i żeber
 Ile kości liczy się w kręgosłupie dorosłego? | 26 (24 kręgi + kość krzyżowa + kość guziczna)
 Ile kości mają obręcze barkowe? | 4 (2 łopatki, 2 obojczyki)
 Ile kości mają obręcze miedniczne? | 2 (kości miedniczne)
-Ile kości ma jedna kończyna (wolna) górna lub dolna? | 32 (razem obie: 64)
+Ile kości ma jedna wolna kończyna górna lub dolna? | 30 (32 z 2 trzeszczkami); 4 wolne kończyny razem: 120
 Trzy płaszczyzny ciała | strzałkowa, czołowa, poprzeczna
 Płaszczyzna strzałkowa dzieli ciało na | część prawą i lewą
 Płaszczyzna czołowa dzieli ciało na | część przednią i tylną
