@@ -85,6 +85,11 @@ let fails = 0; const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ')
   check(late, 'szybka runda: po czasie liczy się jako źle');
   await p.evaluate(() => { DUO.modRound = 1; DUO.mod = 'reverse'; DUO.phase = 'play'; DUO.step = { k: 'q', id: DUO.q[0][0], shown: false, t0: Date.now() }; render(); });
   check((await view()).includes('Podaj pytanie'), 'wyzwanie „odwrotnie” pokazuje odpowiedź jako pytanie');
+  const blind = await p.evaluate(() => { const ds = S.decks.slice(-2).map(d => d.id), cs = S.cards.filter(c => c.deckId === ds[1]);
+    IMG['t-img'] = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; noteById(cs[0].noteId).imageId = 't-img'; DATA_VER++;
+    S.stats.duoPrefs = { ...duoPrefs(), mods: false }; duoStart(['A', 'B'], ds, [5, 5, 5]); DUO.q[0] = [cs[0].id, ...DUO.q[0].filter(x => x !== cs[0].id)];
+    DUO.round = 2; DUO.phase = 'intro'; ACTIONS['duo-round'](); return { first: DUO.step.id !== cs[0].id, img: !duoNoImg(cs[0].id) }; });
+  check(blind.img && blind.first, 'runda „na ślepo” pomija pytania z obrazkiem');
   await go('#/duo/admin'); check((await view()).includes('Przykładowa nagroda'), 'lista kart');
   check(!errs.length, 'brak wyjątków JS' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await b.close(); console.log(fails ? `${fails} błędów` : 'Wszystko OK'); process.exit(fails ? 1 : 0);

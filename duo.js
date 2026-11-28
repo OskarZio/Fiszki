@@ -7,7 +7,7 @@
    Va banque: „bezpiecznie” = +1 i karty z puli rundy 2; „va banque” = +2 / −1 i karty z puli rundy 3 (najwyższa stawka). */
 const duoOn = () => (typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true) || (typeof MY_TESTS !== 'undefined' && MY_TESTS.includes('duo'));   // właściciel albo tester z dostępem „duo” (Panel admina → testerzy)
 const duoAdmin = () => typeof IS_ADMIN !== 'undefined' && IS_ADMIN === true;
-const DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'odpowiadający ma zawiązane oczy (opaska, szalik – jeśli chcecie), pytający czyta pytanie na głos'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
+const DUO_ROUNDS = [['Rozgrzewka', 'pytanie → odpowiedź → pytający ocenia'], ['Na ślepo', 'odpowiadający ma zawiązane oczy (jeśli chcecie), pytający czyta pytanie na głos – tylko pytania bez obrazków'], ['Va banque', 'przed pytaniem wybierasz stawkę: bezpiecznie (+1) albo va banque (+2 / −1, najwyższa pula kart)'], ['Egzamin', '5 najczęściej mylonych fiszek, zaliczenie od 4/5']];
 const DUO_EXAM_N = 5, DUO_EXAM_PASS = 4, DUO_STREAK = 3, DUO_FAST_S = 20;
 // 🎯 wyzwania dla pary: losowe zasady rundy (1–3), wspólny cel rundy i seria
 const DUO_MODS = { fast: ['⏱️ Szybka runda', `${DUO_FAST_S} s na odpowiedź – po czasie liczy się jako źle`], reverse: ['🔄 Odwrotnie', 'widzisz odpowiedź, a podajesz pytanie'], double: ['✖️2 Podwójne punkty', 'każda dobra odpowiedź liczy się podwójnie'] };
@@ -66,9 +66,11 @@ function duoExamCards(p) {
   const ids = [...new Set(DUO.q[p])];
   return ids.sort((a, b) => (DUO.miss[b] || 0) - (DUO.miss[a] || 0) || Math.random() - .5).slice(0, DUO_EXAM_N);
 }
+const duoNoImg = id => { const c = cardById(id); return !!c && !/<img/i.test(cardView(c).q); };
 function duoNext() {
   const D = DUO;
   if (D.timeUp && D.round <= 3) { D.phase = 'roundEnd'; return render(); }
+  if (D.round === 2) { const qq = D.q[D.turn], i = qq.findIndex(duoNoImg); if (i > 0) qq.unshift(...qq.splice(i, 1)); }   // „na ślepo”: tylko pytania bez obrazków (z zawiązanymi oczami obrazka nie widać)
   if (D.round <= 2) D.step = { k: 'q', id: D.q[D.turn][0], shown: false, t0: Date.now() };
   else if (D.round === 3) D.step = { k: 'stake', id: D.q[D.turn][0] };
   else { const E = D.exam; if (E.i >= DUO_EXAM_N) return duoExamEnd(); D.step = { k: 'q', id: E.cards[E.p][E.i], shown: false }; }
