@@ -6,9 +6,32 @@
      {sd: id, del: [noteId…]}                 – usunięte fiszki (ukryta)
      {sd: id, members: [...]}                 – nowa lista członków (ukryta)
    Fiszki zachowują swoje id u wszystkich, więc zmiana jednej osoby nadpisuje starszą wersję (nowsze „mod” wygrywa).
-   Zdjęcia nie są przesyłane (za duże na wiadomość) – tekst, luki, skojarzenia tak. */
+   Zdjęcia nie mieszczą się w wiadomości – idą osobno do tabeli shared_images (odczyt po id dla zalogowanych), a odbiorca dociąga brakujące. */
 
-const SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'title', 'created', 'mod'];
+const SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'title', 'created', 'mod', 'imageId', 'backImageId', 'imgSrc', 'boxes', 'hideAll', 'style'];
+// 🖼️ obrazki fiszek do udostępnienia: wysyłka do shared_images (raz na obrazek) i dociąganie brakujących
+const noteImgIds = ns => [...new Set(ns.flatMap(n => [n.imageId, n.backImageId]).filter(id => id && okId(id)))];
+async function imgPublish(ids) {
+  if (!cloudOn()) return;
+  const done = S.stats.imgPub = S.stats.imgPub || {}, todo = ids.filter(id => IMG[id] && !done[id] && okImgData(IMG[id]) && IMG[id].length < 2.9e6);
+  for (let i = 0; i < todo.length; i += 3) {
+    const part = todo.slice(i, i + 3), r = await SB.from('shared_images').upsert(part.map(id => ({ id, data: IMG[id] })), { onConflict: 'id', ignoreDuplicates: true });
+    if (r.error) { console.warn('img publish', r.error.message); return; }
+    part.forEach(id => { done[id] = 1; });
+  }
+  if (todo.length) save();
+}
+async function imgFetchShared(ids) {
+  if (!cloudOn()) return 0; const need = ids.filter(id => okId(id) && !IMG[id]); let n = 0;
+  for (let i = 0; i < need.length; i += 8) {
+    const r = await SB.from('shared_images').select('id,data').in('id', need.slice(i, i + 8)); if (r.error) { console.warn('img fetch', r.error.message); break; }
+    for (const row of r.data || []) { if (!okId(row.id) || !okImgData(row.data)) continue; IMG[row.id] = row.data; await DB.set('img:' + row.id, row.data); n++; }
+  }
+  return n;
+}
+async function imgFetchMissing() { const n = await imgFetchShared([...referencedImages()].filter(id => !IMG[id])); if (n) render(); }
+// obrazki z talii, które udostępniasz (wspólne talie i talie z linkiem) – wysyłane przy synchronizacji
+const sharedImgIds = () => noteImgIds(S.notes.filter(n => { const d = deckById(n.deckId); return d && (d.share?.id || S.stats.deckLinks?.['dl:' + d.id]); }));
 const sharedDecks = () => S.decks.filter(d => d.share?.id);
 const deckByShare = sid => S.decks.find(d => d.share?.id === sid);
 const shareNote = n => Object.fromEntries(SHARE_FIELDS.filter(k => n[k] !== undefined && n[k] !== '').map(k => [k, n[k]]));
@@ -37,10 +60,11 @@ async function sharePush() {
     for (const d of sharedDecks()) {
       const sh = d.share, to = (sh.members || []).filter(u => u !== myId() && fr.has(u)); if (!to.length) continue;
       sh.sent = sh.sent || {};
-      const notes = S.notes.filter(n => n.deckId === d.id && n.type !== 'occl');
+      const notes = S.notes.filter(n => n.deckId === d.id);
       const changed = notes.filter(n => (n.mod || n.created || 0) > (sh.sent[n.id] || 0));
       const ids = new Set(notes.map(n => n.id)), gone = Object.keys(sh.sent).filter(id => !ids.has(id));
       if (!changed.length && !gone.length) continue;
+      await imgPublish(noteImgIds(changed));
       for (const b of shareBundles(changed)) await sendTo(to, { sd: sh.id, notes: b });
       if (gone.length) await sendTo(to, { sd: sh.id, del: gone.slice(0, 120) });
       changed.forEach(n => { sh.sent[n.id] = n.mod || n.created || Date.now(); }); gone.forEach(id => delete sh.sent[id]);
@@ -66,6 +90,7 @@ function shareApply(m) {
     n.mod = x.mod || Date.now(); syncCards(n); sh.sent[n.id] = n.mod;
   }
   for (const id of b.del || []) { const n = noteById(id); if (n && n.deckId === d.id) deleteNote(n, true); delete sh.sent[id]; }
+  if ((b.notes || []).some(x => x.imageId || x.backImageId)) setTimeout(() => imgFetchMissing().catch(() => {}), 500);
   return true;
 }
 function shareScan() {
@@ -96,6 +121,7 @@ async function shareInvite(d, fid) {
   await sendMsg(fid, 'text', { sdi: { id: sh.id, name: d.name, owner: sh.owner, members: sh.members }, text: `👥 Zapraszam Cię do wspólnej talii „${d.name}”` });
   // nowa osoba dostaje od razu wszystkie fiszki
   const notes = S.notes.filter(n => n.deckId === d.id && n.type !== 'occl');
+  await imgPublish(noteImgIds(notes));
   for (const b of shareBundles(notes)) await sendMsg(fid, 'text', { sd: sh.id, notes: b });
   notes.forEach(n => { sh.sent[n.id] = Math.max(sh.sent[n.id] || 0, n.mod || n.created || 0); });
   // pozostali członkowie dowiadują się o nowej osobie
@@ -128,3 +154,8 @@ Object.assign(ACTIONS, {
   'share-accept': el => { const m = MSGS.find(x => x.id === +el.dataset.id); if (m) shareAccept(m); },
   'share-leave': el => { const d = deckById(el.dataset.id); if (!d?.share || !confirm('Opuścić wspólną talię? Fiszki zostaną u Ciebie, ale przestaną się aktualizować.')) return; delete d.share; touch(d); save(); render(); },
 });
+
+// 🖼️ jednorazowo: fiszki z obrazkami i obrazy z lukami wysłane wcześniej bez zdjęć idą do członków ponownie
+on('start', () => { if (S.stats.shareImgV === 1) return; S.stats.shareImgV = 1;
+  for (const d of sharedDecks()) { const sh = d.share; if (!sh.sent) continue; for (const n of S.notes) if (n.deckId === d.id && (n.imageId || n.backImageId || n.type === 'occl')) delete sh.sent[n.id]; }
+  save(); });

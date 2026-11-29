@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '405';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '406';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -7636,6 +7636,8 @@ async function cloudSync(manual) {
       const g = await SB.from('user_images').select('id,data').eq('user_id', uid).in('id', need.slice(i, i + 8)); if (g.error) throw g.error;
       for (const row of g.data || []) { if (!okId(row.id) || !okImgData(row.data)) continue; IMG[row.id] = row.data; await DB.set('img:' + row.id, row.data); }
     }
+    // 🖼️ obrazki z udostępnionych talii: brakujące z cudzych talii z shared_images, własne udostępniane – tam wysyłamy
+    if (typeof imgFetchShared === 'function') { try { await imgFetchShared([...used].filter(id => !IMG[id] && !remote.has(id))); await imgPublish(sharedImgIds()); } catch (e) { console.warn(e); } }
     const up = [...used].filter(id => IMG[id] && !remote.has(id));
     for (let i = 0; i < up.length; i += 4) {
       const u = await SB.from('user_images').upsert(up.slice(i, i + 4).map(id => ({ user_id: uid, id, data: IMG[id] }))); if (u.error) throw u.error;
@@ -10170,9 +10172,32 @@ on('start', () => setTimeout(() => { try { leagueAward(); } catch { /* */ } }, 6
      {sd: id, del: [noteId…]}                 – usunięte fiszki (ukryta)
      {sd: id, members: [...]}                 – nowa lista członków (ukryta)
    Fiszki zachowują swoje id u wszystkich, więc zmiana jednej osoby nadpisuje starszą wersję (nowsze „mod” wygrywa).
-   Zdjęcia nie są przesyłane (za duże na wiadomość) – tekst, luki, skojarzenia tak. */
+   Zdjęcia nie mieszczą się w wiadomości – idą osobno do tabeli shared_images (odczyt po id dla zalogowanych), a odbiorca dociąga brakujące. */
 
-var SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'title', 'created', 'mod'];
+var SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'title', 'created', 'mod', 'imageId', 'backImageId', 'imgSrc', 'boxes', 'hideAll', 'style'];
+// 🖼️ obrazki fiszek do udostępnienia: wysyłka do shared_images (raz na obrazek) i dociąganie brakujących
+var noteImgIds = ns => [...new Set(ns.flatMap(n => [n.imageId, n.backImageId]).filter(id => id && okId(id)))];
+async function imgPublish(ids) {
+  if (!cloudOn()) return;
+  const done = S.stats.imgPub = S.stats.imgPub || {}, todo = ids.filter(id => IMG[id] && !done[id] && okImgData(IMG[id]) && IMG[id].length < 2.9e6);
+  for (let i = 0; i < todo.length; i += 3) {
+    const part = todo.slice(i, i + 3), r = await SB.from('shared_images').upsert(part.map(id => ({ id, data: IMG[id] })), { onConflict: 'id', ignoreDuplicates: true });
+    if (r.error) { console.warn('img publish', r.error.message); return; }
+    part.forEach(id => { done[id] = 1; });
+  }
+  if (todo.length) save();
+}
+async function imgFetchShared(ids) {
+  if (!cloudOn()) return 0; const need = ids.filter(id => okId(id) && !IMG[id]); let n = 0;
+  for (let i = 0; i < need.length; i += 8) {
+    const r = await SB.from('shared_images').select('id,data').in('id', need.slice(i, i + 8)); if (r.error) { console.warn('img fetch', r.error.message); break; }
+    for (const row of r.data || []) { if (!okId(row.id) || !okImgData(row.data)) continue; IMG[row.id] = row.data; await DB.set('img:' + row.id, row.data); n++; }
+  }
+  return n;
+}
+async function imgFetchMissing() { const n = await imgFetchShared([...referencedImages()].filter(id => !IMG[id])); if (n) render(); }
+// obrazki z talii, które udostępniasz (wspólne talie i talie z linkiem) – wysyłane przy synchronizacji
+var sharedImgIds = () => noteImgIds(S.notes.filter(n => { const d = deckById(n.deckId); return d && (d.share?.id || S.stats.deckLinks?.['dl:' + d.id]); }));
 var sharedDecks = () => S.decks.filter(d => d.share?.id);
 var deckByShare = sid => S.decks.find(d => d.share?.id === sid);
 var shareNote = n => Object.fromEntries(SHARE_FIELDS.filter(k => n[k] !== undefined && n[k] !== '').map(k => [k, n[k]]));
@@ -10201,10 +10226,11 @@ async function sharePush() {
     for (const d of sharedDecks()) {
       const sh = d.share, to = (sh.members || []).filter(u => u !== myId() && fr.has(u)); if (!to.length) continue;
       sh.sent = sh.sent || {};
-      const notes = S.notes.filter(n => n.deckId === d.id && n.type !== 'occl');
+      const notes = S.notes.filter(n => n.deckId === d.id);
       const changed = notes.filter(n => (n.mod || n.created || 0) > (sh.sent[n.id] || 0));
       const ids = new Set(notes.map(n => n.id)), gone = Object.keys(sh.sent).filter(id => !ids.has(id));
       if (!changed.length && !gone.length) continue;
+      await imgPublish(noteImgIds(changed));
       for (const b of shareBundles(changed)) await sendTo(to, { sd: sh.id, notes: b });
       if (gone.length) await sendTo(to, { sd: sh.id, del: gone.slice(0, 120) });
       changed.forEach(n => { sh.sent[n.id] = n.mod || n.created || Date.now(); }); gone.forEach(id => delete sh.sent[id]);
@@ -10230,6 +10256,7 @@ function shareApply(m) {
     n.mod = x.mod || Date.now(); syncCards(n); sh.sent[n.id] = n.mod;
   }
   for (const id of b.del || []) { const n = noteById(id); if (n && n.deckId === d.id) deleteNote(n, true); delete sh.sent[id]; }
+  if ((b.notes || []).some(x => x.imageId || x.backImageId)) setTimeout(() => imgFetchMissing().catch(() => {}), 500);
   return true;
 }
 function shareScan() {
@@ -10260,6 +10287,7 @@ async function shareInvite(d, fid) {
   await sendMsg(fid, 'text', { sdi: { id: sh.id, name: d.name, owner: sh.owner, members: sh.members }, text: `👥 Zapraszam Cię do wspólnej talii „${d.name}”` });
   // nowa osoba dostaje od razu wszystkie fiszki
   const notes = S.notes.filter(n => n.deckId === d.id && n.type !== 'occl');
+  await imgPublish(noteImgIds(notes));
   for (const b of shareBundles(notes)) await sendMsg(fid, 'text', { sd: sh.id, notes: b });
   notes.forEach(n => { sh.sent[n.id] = Math.max(sh.sent[n.id] || 0, n.mod || n.created || 0); });
   // pozostali członkowie dowiadują się o nowej osobie
@@ -10292,6 +10320,11 @@ Object.assign(ACTIONS, {
   'share-accept': el => { const m = MSGS.find(x => x.id === +el.dataset.id); if (m) shareAccept(m); },
   'share-leave': el => { const d = deckById(el.dataset.id); if (!d?.share || !confirm('Opuścić wspólną talię? Fiszki zostaną u Ciebie, ale przestaną się aktualizować.')) return; delete d.share; touch(d); save(); render(); },
 });
+
+// 🖼️ jednorazowo: fiszki z obrazkami i obrazy z lukami wysłane wcześniej bez zdjęć idą do członków ponownie
+on('start', () => { if (S.stats.shareImgV === 1) return; S.stats.shareImgV = 1;
+  for (const d of sharedDecks()) { const sh = d.share; if (!sh.sent) continue; for (const n of S.notes) if (n.deckId === d.id && (n.imageId || n.backImageId || n.type === 'occl')) delete sh.sent[n.id]; }
+  save(); });
 ;
 
 /* ===== creatures.js ===== */
@@ -14550,9 +14583,10 @@ document.addEventListener('change', e => { if (e.target.id === 'set-ret') { S.se
    Linie zaczynające się od „//” to komentarze. Import przez: Dodaj → 📥 Pakiet, link #/import?f=assets/imports/plik.txt
    albo wklejenie tekstu. Duplikaty (ta sama strona przednia w tej talii) są pomijane. */
 
-var PACK_IMG_RE = /\[\s*obraz\s*:\s*([^\]]+)\]/gi, PACK_IMG_OK = /^assets\/[\w\-\/.]+\.(webp|png|jpe?g)$/i;
+var PACK_IMG_RE = /\[\s*obraz\s*:\s*([^\]]+)\]/gi, PACK_IMG_OK = /^(assets\/[\w\-\/.]+\.(webp|png|jpe?g)|shared:[A-Za-z0-9_:.-]{1,80})$/i;
 // pobiera obrazek pakietu (ta sama strona) i zapisuje go jak zdjęcie fiszki
-async function packImage(src) { try { const r = await fetch(src); if (!r.ok) return null; const b = await r.blob();
+async function packImage(src) { if (src.startsWith('shared:')) { const id = src.slice(7); if (!IMG[id] && typeof imgFetchShared === 'function') await imgFetchShared([id]); return IMG[id] ? putImage(IMG[id]) : null; }
+  try { const r = await fetch(src); if (!r.ok) return null; const b = await r.blob();
   const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); return await putImage(url); } catch { return null; } }
 function parsePack(text) {
   const out = { deck: '', subject: '', reverse: false, items: [], bad: 0, loose: [], tagCol: -1 };
@@ -14595,7 +14629,7 @@ function importPack(P) {
   const name = P.deck || 'Nowa talia';
   const d = S.decks.find(x => x.name.trim().toLowerCase() === name.toLowerCase()) || newDeck(name);
   if (P.subject && !d.subject) { d.subject = P.subject; touch(d); }
-  const have = new Set(S.notes.filter(n => n.deckId === d.id).map(n => ((n.type === 'cloze' ? n.text : n.front).trim() + (n.imgSrc ? ' ' + n.imgSrc : '')).toLowerCase()));
+  const have = new Set(S.notes.filter(n => n.deckId === d.id).map(n => (String((n.type === 'cloze' ? n.text : n.front) || '').trim() + (n.imgSrc ? ' ' + n.imgSrc : '')).toLowerCase()));
   const imgJobs = [];
   let n = 0, skip = 0;
   for (const x of P.items) {
@@ -14626,9 +14660,14 @@ function deckPackText(d) {
   const cl = t => String(t || '').replace(/\s*\|\s*/g, ' / ').replace(/\r?\n/g, '\\n').trim();
   const ns = S.notes.filter(n => n.deckId === d.id), rev = ns.some(n => n.reverse);
   return ['#fiszki', `#talia: ${d.name.replace(/^(👥|🏫)\s*/, '')}`, ...(d.subject ? [`#przedmiot: ${d.subject}`] : []), ...(rev ? ['#odwrotne: tak'] : []),
-    ...ns.map(n => n.type === 'cloze' ? cl(n.text) : n.front && n.back ? [cl(n.front), cl(n.back), ...(n.hint ? [cl(n.hint)] : []), ...(n.wrong ? ['✗ ' + cl(n.wrong).replace(/\\n/g, '; ')] : [])].join(' | ') : '').filter(Boolean)].join('\n');
+    ...ns.map(n => {
+      const im = id => id && IMG[id] ? `[obraz: shared:${id}] ` : '', src = n.imgSrc && PACK_IMG_OK.test(n.imgSrc) ? `[obraz: ${n.imgSrc}] ` : '';   // 🖼️ obrazki: z pakietu (assets) albo udostępnione (shared_images)
+      if (n.type === 'occl') { const s0 = n.imgSrc && PACK_IMG_OK.test(n.imgSrc) ? n.imgSrc : n.imageId && IMG[n.imageId] ? 'shared:' + n.imageId : ''; if (!s0 || !n.boxes?.length) return '';
+        return `[luki: ${s0} | ${cl(n.title || '').replace(/[\]|]/g, ' ')}] ` + n.boxes.map(b => `${(b.x * 100).toFixed(1)},${(b.y * 100).toFixed(1)},${(b.w * 100).toFixed(1)},${(b.h * 100).toFixed(1)}=${cl(b.label || '').replace(/;/g, ',')}`).join('; '); }
+      return n.type === 'cloze' ? cl(n.text) : (n.front || n.imageId) && n.back ? [(src || im(n.imageId)) + cl(n.front), im(n.backImageId) + cl(n.back), ...(n.hint ? [cl(n.hint)] : []), ...(n.wrong ? ['✗ ' + cl(n.wrong).replace(/\\n/g, '; ')] : [])].join(' | ') : ''; }).filter(Boolean)].join('\n');
 }
 async function deckLink(d) {
+  if (typeof imgPublish === 'function') await imgPublish(noteImgIds(S.notes.filter(n => n.deckId === d.id)));   // 🖼️ obrazki talii – żeby odbiorca je zobaczył
   const z = await packZip(deckPackText(d)), base = location.origin + location.pathname;
   // krótki link (#/t/ID) – talia zapisana w bazie; bez konta / stara baza → długi link z całą talią w adresie
   if (typeof cloudOn === 'function' && cloudOn()) {
@@ -15283,7 +15322,7 @@ viewMore = function () { return prMore0() + `<div class="card small center legal
 if (/(access_token|refresh_token)=/.test(location.hash)) history.replaceState(null, '', location.pathname);
 
 // ---------- 🛠️ Panel hosta: aktualizacja bazy jednym przyciskiem + dane administratora (RODO)
-var DB_VERSION = '2026-11-28a';   // podbijaj razem z public.db_version() w supabase.sql
+var DB_VERSION = '2026-11-29a';   // podbijaj razem z public.db_version() w supabase.sql
 var DB_STATE = null, DB_SQL = '';  // null = nie sprawdzono, 'ok', 'old', 'err'; skrypt pobrany z góry (schowek na iPhonie wymaga kliknięcia bez czekania)
 async function dbCheck(quiet) {
   if (!SB) { DB_STATE = 'err'; return; }

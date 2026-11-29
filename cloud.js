@@ -136,6 +136,8 @@ async function cloudSync(manual) {
       const g = await SB.from('user_images').select('id,data').eq('user_id', uid).in('id', need.slice(i, i + 8)); if (g.error) throw g.error;
       for (const row of g.data || []) { if (!okId(row.id) || !okImgData(row.data)) continue; IMG[row.id] = row.data; await DB.set('img:' + row.id, row.data); }
     }
+    // 🖼️ obrazki z udostępnionych talii: brakujące z cudzych talii z shared_images, własne udostępniane – tam wysyłamy
+    if (typeof imgFetchShared === 'function') { try { await imgFetchShared([...used].filter(id => !IMG[id] && !remote.has(id))); await imgPublish(sharedImgIds()); } catch (e) { console.warn(e); } }
     const up = [...used].filter(id => IMG[id] && !remote.has(id));
     for (let i = 0; i < up.length; i += 4) {
       const u = await SB.from('user_images').upsert(up.slice(i, i + 4).map(id => ({ user_id: uid, id, data: IMG[id] }))); if (u.error) throw u.error;

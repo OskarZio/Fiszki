@@ -10,9 +10,10 @@
    Linie zaczynające się od „//” to komentarze. Import przez: Dodaj → 📥 Pakiet, link #/import?f=assets/imports/plik.txt
    albo wklejenie tekstu. Duplikaty (ta sama strona przednia w tej talii) są pomijane. */
 
-const PACK_IMG_RE = /\[\s*obraz\s*:\s*([^\]]+)\]/gi, PACK_IMG_OK = /^assets\/[\w\-\/.]+\.(webp|png|jpe?g)$/i;
+const PACK_IMG_RE = /\[\s*obraz\s*:\s*([^\]]+)\]/gi, PACK_IMG_OK = /^(assets\/[\w\-\/.]+\.(webp|png|jpe?g)|shared:[A-Za-z0-9_:.-]{1,80})$/i;
 // pobiera obrazek pakietu (ta sama strona) i zapisuje go jak zdjęcie fiszki
-async function packImage(src) { try { const r = await fetch(src); if (!r.ok) return null; const b = await r.blob();
+async function packImage(src) { if (src.startsWith('shared:')) { const id = src.slice(7); if (!IMG[id] && typeof imgFetchShared === 'function') await imgFetchShared([id]); return IMG[id] ? putImage(IMG[id]) : null; }
+  try { const r = await fetch(src); if (!r.ok) return null; const b = await r.blob();
   const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); return await putImage(url); } catch { return null; } }
 function parsePack(text) {
   const out = { deck: '', subject: '', reverse: false, items: [], bad: 0, loose: [], tagCol: -1 };
@@ -55,7 +56,7 @@ function importPack(P) {
   const name = P.deck || 'Nowa talia';
   const d = S.decks.find(x => x.name.trim().toLowerCase() === name.toLowerCase()) || newDeck(name);
   if (P.subject && !d.subject) { d.subject = P.subject; touch(d); }
-  const have = new Set(S.notes.filter(n => n.deckId === d.id).map(n => ((n.type === 'cloze' ? n.text : n.front).trim() + (n.imgSrc ? ' ' + n.imgSrc : '')).toLowerCase()));
+  const have = new Set(S.notes.filter(n => n.deckId === d.id).map(n => (String((n.type === 'cloze' ? n.text : n.front) || '').trim() + (n.imgSrc ? ' ' + n.imgSrc : '')).toLowerCase()));
   const imgJobs = [];
   let n = 0, skip = 0;
   for (const x of P.items) {
@@ -86,9 +87,14 @@ function deckPackText(d) {
   const cl = t => String(t || '').replace(/\s*\|\s*/g, ' / ').replace(/\r?\n/g, '\\n').trim();
   const ns = S.notes.filter(n => n.deckId === d.id), rev = ns.some(n => n.reverse);
   return ['#fiszki', `#talia: ${d.name.replace(/^(👥|🏫)\s*/, '')}`, ...(d.subject ? [`#przedmiot: ${d.subject}`] : []), ...(rev ? ['#odwrotne: tak'] : []),
-    ...ns.map(n => n.type === 'cloze' ? cl(n.text) : n.front && n.back ? [cl(n.front), cl(n.back), ...(n.hint ? [cl(n.hint)] : []), ...(n.wrong ? ['✗ ' + cl(n.wrong).replace(/\\n/g, '; ')] : [])].join(' | ') : '').filter(Boolean)].join('\n');
+    ...ns.map(n => {
+      const im = id => id && IMG[id] ? `[obraz: shared:${id}] ` : '', src = n.imgSrc && PACK_IMG_OK.test(n.imgSrc) ? `[obraz: ${n.imgSrc}] ` : '';   // 🖼️ obrazki: z pakietu (assets) albo udostępnione (shared_images)
+      if (n.type === 'occl') { const s0 = n.imgSrc && PACK_IMG_OK.test(n.imgSrc) ? n.imgSrc : n.imageId && IMG[n.imageId] ? 'shared:' + n.imageId : ''; if (!s0 || !n.boxes?.length) return '';
+        return `[luki: ${s0} | ${cl(n.title || '').replace(/[\]|]/g, ' ')}] ` + n.boxes.map(b => `${(b.x * 100).toFixed(1)},${(b.y * 100).toFixed(1)},${(b.w * 100).toFixed(1)},${(b.h * 100).toFixed(1)}=${cl(b.label || '').replace(/;/g, ',')}`).join('; '); }
+      return n.type === 'cloze' ? cl(n.text) : (n.front || n.imageId) && n.back ? [(src || im(n.imageId)) + cl(n.front), im(n.backImageId) + cl(n.back), ...(n.hint ? [cl(n.hint)] : []), ...(n.wrong ? ['✗ ' + cl(n.wrong).replace(/\\n/g, '; ')] : [])].join(' | ') : ''; }).filter(Boolean)].join('\n');
 }
 async function deckLink(d) {
+  if (typeof imgPublish === 'function') await imgPublish(noteImgIds(S.notes.filter(n => n.deckId === d.id)));   // 🖼️ obrazki talii – żeby odbiorca je zobaczył
   const z = await packZip(deckPackText(d)), base = location.origin + location.pathname;
   // krótki link (#/t/ID) – talia zapisana w bazie; bez konta / stara baza → długi link z całą talią w adresie
   if (typeof cloudOn === 'function' && cloudOn()) {
