@@ -1,49 +1,49 @@
-// Pływanie – kraul na piersiach (kolokwium), same konkrety.
+// Pływanie – kraul na piersiach (kolokwium): metodyka, błędy i najważniejsze zasady – bez liczb.
 #fiszki
 #talia: Pływanie – kraul na piersiach (kolokwium)
 #przedmiot: wf
 // ---------- ogólnie
-Kraul – ogólna charakterystyka | najszybszy, najbardziej ekonomiczny i naturalny styl\nnaprzemianstronna praca KG i KD (ciągłość ruchu)\nciało na piersiach, głowa i barki nad wodą\nwdech przez obrót tułowia i głowy w bok, wydech do wody
-Gdzie wykorzystuje się kraul? | w konkurencji stylu dowolnego, w pływaniu długodystansowym (maraton), w ratownictwie wodnym (szybkie podpłynięcie do tonącego)
-Kąt natarcia w kraulu | niewielki kąt osi ciała z lustrem wody: 0–3°\nprędkość ok. 1,8–2,2 m/s
-Na czym polega naprzemianstronna praca rąk? | gdy jedna ręka wykonuje ruch wiosłujący pod wodą (faza właściwa), druga jest przenoszona nad wodą (faza przygotowawcza)
-// ---------- ręce (KG)
-Udział rąk i nóg w napędzie w kraulu | ręce (KG) – ponad 70% napędu, główny napęd\nnogi (KD) – ok. 25%, głównie stabilizują ciało
-Ruch ręki – faza właściwa (pod wodą) | ręka wchodzi do wody na przedłużeniu barku: dłoń → przedramię → ramię\ndłoń pod kątem ok. 45°, kciukiem w dół\nruch w bok – w dół – w tył, przywodzenie do tułowia\nrotacja ciała do ok. 50°\nkończy się wyprostem w łokciu przy udzie
-Ruch ręki – faza przygotowawcza (nad wodą) | ręka wyjmowana z wody jak „z kieszeni spodni”\nprzenoszona nad wodą zgięta w łokciu (90–120°), rozluźniona\nłokieć najwyżej („wysoki łokieć”), dłoń blisko ciała\nna końcu ręka prostuje się i dłoń pierwsza wchodzi do wody
-Tempo ruchów rąk u sportowców | ok. 55–60 cykli na minutę; pod wodą ok. 0,95 s, nad wodą ok. 0,6 s
-Główne mięśnie pracy rąk w kraulu | najszerszy grzbietu, piersiowy większy, trójgłowy ramienia
-// ---------- nogi (KD)
-Praca nóg w kraulu | naprzemianstronne ruchy z góry na dół i z dołu do góry\nruch zaczyna się w biodrze i przechodzi na kolano i stopę („jak ogon ryby”)
-Faza właściwa vs przygotowawcza nóg | właściwa (napęd) – ruch nogi w dół: zgięcie w biodrze, potem w kolanie, kończy zgięcie podeszwowe stopy\nprzygotowawcza – ruch nogi w górę: prostowanie w biodrze i kolanie
-Tempo i zakres ruchu nóg | ok. 5 uderzeń na sekundę u sportowca\nnajmniejszy zakres – udo, większy – podudzie, największy – stopa
-Główne mięśnie pracy nóg w kraulu | biodrowo-lędźwiowy, czworogłowy uda (w tym prosty uda)
-// ---------- koordynacja i oddech
-Koordynacja sześciouderzeniowa | na 1 pełny cykl ruchu rąk przypada 6 uderzeń nóg
-Kiedy w kraulu wykonuje się wdech? | gdy ręka wiosłująca kończy ruch pod wodą i wychodzi z wody (początek przenoszenia) – ciało jest wtedy obrócone na bok i najszybsze
-Oddychanie w kraulu | wdech krótki ustami (ok. 0,4 s), w bok\nwydech dłuższy (ok. 0,6 s), ustami i nosem, do wody\nnajlepiej wdech i wydech w każdym cyklu
-// ---------- starty
-Fazy skoku startowego | 1. przyjęcie pozycji startowej\n2. faza aktywna (od sygnału do oderwania stóp)\n3. lot\n4. wejście do wody\n5. poślizg\n6. pierwsze ruchy
-Rodzaje startów z platformy | z zamachem (elementarny)\nz przedmachem\nz chwytem (grab-start)
-Pozycja startowa (wspólna) | stopy na szerokość bioder, palce obejmują krawędź słupka\nnogi lekko ugięte, tułów pochylony\ngłowa opuszczona lub lekko uniesiona
-Start z zamachem – istota | po sygnale ręce idą w dół, potem w przód (wdech w czasie zamachu), potem odbicie nogami\nw locie głowa między ramionami
-Start z przedmachem – istota | ręce wykonują krążenie: z przodu w górę, w tył i dołem w przód, potem odbicie
-Start z chwytem (grab-start) – istota | dłonie trzymają przednią krawędź słupka\nzawodnik trzyma się słupka aż do utraty równowagi, dopiero wtedy puszcza i się odbija\nnajczęstszy start w sporcie
-Wejście do wody po starcie | pod kątem ok. 20–30° (przy grab-starcie ok. 10–15°)\nnajpierw ręce, potem głowa, tułów, nogi\nciało wyprostowane i napięte
-Jak długo trwa poślizg po starcie? | aż prędkość spadnie do prędkości pływania na dystansie – wtedy pierwsze ruchy (miękkie, swobodne)
-// ---------- nawroty
-Elementy nawrotu | 1. dopłynięcie do ściany\n2. obrót\n3. odbicie\n4. poślizg
-Nawrót koziołkowy vs płaski | koziołkowy – wdech przed ścianą, obrót jak przewrót w przód, stopy odbijają się od ściany; powszechny w sporcie\npłaski – ręka dotyka ściany, wdech w trakcie obrotu; w pływaniu rekreacyjnym i u dzieci
-Nawrót koziołkowy – przebieg | ok. 1–1,5 m od ściany wdech i ruch ręki rozpoczyna obrót\ngłowa mocno w dół – obrót jak przewrót w przód, potem pół obrotu wokół osi długiej\nnogi przerzucone nad wodą na ścianę\nodbicie (wyprost bioder, kolan, stóp) → poślizg na piersiach → nogi delfinowe lub kraulowe → ruch ręką przy wypłynięciu
-// ---------- błędy – najważniejsze
+Kraul – ogólna charakterystyka | najszybszy i najbardziej ekonomiczny styl\nnaprzemianstronna praca rąk i nóg – ruch ciągły\nciało płasko na piersiach\nwdech w bok przez obrót tułowia i głowy, wydech do wody
+Gdzie wykorzystuje się kraul? | w stylu dowolnym, w pływaniu długodystansowym, w ratownictwie (szybkie dopłynięcie do tonącego)
+Co daje główny napęd w kraulu – ręce czy nogi? | ręce – główny napęd\nnogi – głównie stabilizują ciało i utrzymują je płasko
+// ---------- technika w skrócie
+Praca rąk – w skrócie | pod wodą (faza właściwa): ręka wchodzi przed barkiem, ciągnie wodę pod ciałem do uda, wysoki łokieć\nnad wodą (faza przygotowawcza): ręka wychodzi przy udzie, łokieć najwyżej, ręka rozluźniona wraca do przodu
+Praca nóg – w skrócie | naprzemiennie góra–dół, ruch zaczyna się w biodrze\nnogi prawie proste, luźne stopy\nstopy nie wychodzą nad wodę
+Oddech w kraulu – w skrócie | wdech w bok ustami, gdy ręka wychodzi z wody\nwydech do wody (ustami i nosem)\ngłowa się obraca, a nie unosi
+Koordynacja sześciouderzeniowa | na jeden pełny cykl rąk przypada 6 uderzeń nóg
+// ---------- METODYKA – kolejność
+Kolejność nauczania kraula | 1. oswojenie z wodą i ułożenie ciała (leżenie, poślizgi)\n2. praca nóg\n3. praca rąk\n4. oddychanie\n5. koordynacja całości (ręce + nogi + oddech)
+Zasady nauczania pływania | od łatwego do trudnego\nnajpierw z przyborem (ściana, deska, makaron), potem bez\nnajpierw na miejscu, potem w ruchu\nnajpierw części ruchu, potem całość
+Jakie przybory wykorzystuje się w nauce kraula? | ściana/krawędź basenu, deska, makaron, pomoc partnera
+// ---------- METODYKA – ułożenie ciała
+Ćwiczenia ułożenia ciała – kolejność | 1. leżenie na wodzie trzymając się ściany (ciało wyprostowane)\n2. leżenie z makaronami (w rękach i pod nogami)\n3. leżenie z pomocą partnera (trzyma głowę)\n4. leżenie bez przyborów\n5. poślizg z deską po odbiciu od ściany\n6. poślizg bez przyborów
+Poślizg na piersiach z deską – jak wykonać? | odbicie nogą od ściany\nnogi nie pracują\nciało wyprostowane i rozluźnione, głowa między rękami
+Po co uczy się poślizgów? | uczą płaskiego, opływowego ułożenia ciała i czucia wody – podstawa każdego stylu
+// ---------- METODYKA – nogi
+Ćwiczenia pracy nóg – kolejność | 1. trzymając się ściany – rytmiczna praca nóg, głowa w wodzie\n2. to samo z powolnym wydechem do wody\n3. na plecach z deską na piersiach\n4. poślizg z deską i dołączenie nóg, gdy spada prędkość (też z wydechem)\n5. poślizg bez przyborów i dołączenie nóg\n6. praca nóg na boku z deską za głową
+Praca nóg na boku z deską – jak wykonać? | jedna ręka trzyma deskę przed głową, druga leży wzdłuż tułowia\npłyniemy na boku pracując nogami
+Kiedy w poślizgu dołączamy pracę nóg? | w momencie, gdy prędkość poślizgu zaczyna spadać
+// ---------- METODYKA – ręce
+Ćwiczenia pracy rąk – kolejność | 1. stojąc w lekkim rozkroku z tułowiem pochylonym – naprzemienne ruchy rąk, zagarnianie wody\n2. trzymając się krawędzi w opadzie tułowia – praca prawej, potem lewej ręki\n3. to samo z głową w wodzie i wydechem\n4. na boku z deską za głową – kciuk „rysuje” linię od uda do pachy, łokieć wysoko\n5. to samo drugą ręką\n6. jak wyżej, ale gdy kciuk dojdzie do pachy, ręka idzie w przód i robi ruch pod wodą, koniec z dłonią na udzie\n7. na piersiach z deską z przodu, pracując nogami – 3 ruchy rąk, koniec na boku
+Ćwiczenie „kciuk od uda do pachy” – czego uczy? | uczy przenoszenia ręki nad wodą z wysokim łokciem i ręką blisko ciała
+Ćwiczenie z 3 ruchami rąk i deską – czego uczy? | łączy pracę rąk z pracą nóg i obrotem na bok (przygotowanie do wdechu)
+// ---------- METODYKA – oddech i koordynacja
+Jak uczy się oddychania w kraulu? | wydech do wody przy ścianie (bańki)\npraca nóg z wydechem do wody\nobrót głowy w bok do wdechu na boku z deską\nwdech po stronie ręki, która wychodzi z wody
+Jak uczy się koordynacji całego kraula? | najpierw z deską: ręce + nogi\npotem dodajemy oddech w bok\nna końcu pływanie bez deski na krótkich odcinkach
+// ---------- BŁĘDY i ich poprawianie
 Błędy w ułożeniu ciała (5) | 1. opadające nogi i biodra\n2. głowa za mocno odchylona w tył\n3. głowa za mocno przyciągnięta do mostka\n4. zbyt obszerne boczne ruchy bioder\n5. za wysoko uniesione biodra
-Błędy pracy nóg – KD (5 najważniejszych) | 1. zbyt obszerne ruchy nóg\n2. za duże ugięcie w kolanie\n3. ruch zaczyna się od kolana, a nie od biodra\n4. brak rytmu pracy nóg\n5. sztywne nogi i usztywniony, zgięty grzbietowo staw skokowy (+ wynurzanie całych stóp nad wodę)
-Błędy pracy ramion – KG (5 najważniejszych) | 1. brak „wysokiego łokcia”\n2. zbyt obszerne ruchy ramion na boki\n3. za krótki ruch pod wodą – brak wyprostu w łokciu\n4. ręka wchodzi do wody za blisko głowy (zły kąt wejścia dłoni)\n5. przy wejściu do wody dłoń wyżej niż łokieć (+ brak rytmu ramion)
+Jak poprawiać błędy ułożenia ciała? | poślizgi z deską i bez, głowa w wodzie, wzrok w dno\nleżenie na wodzie z makaronem i z partnerem\nszybsza praca nóg, gdy opadają nogi
+Błędy pracy nóg (5 najważniejszych) | 1. zbyt obszerne ruchy nóg\n2. za duże ugięcie w kolanie („rowerek”)\n3. ruch zaczyna się od kolana, a nie od biodra\n4. brak rytmu pracy nóg\n5. sztywne nogi i stopy (stopa zgięta grzbietowo), wynurzanie całych stóp nad wodę
+Jak poprawiać błędy pracy nóg? | praca nóg przy ścianie i z deską – nogi prawie proste, ruch z biodra\nluźne, wyprostowane stopy\nkrótkie, szybkie, rytmiczne ruchy\nćwiczenia na plecach z deską
+Błędy pracy rąk (5 najważniejszych) | 1. brak „wysokiego łokcia”\n2. zbyt obszerne ruchy ramion na boki\n3. za krótki ruch pod wodą – brak wyprostu w łokciu przy udzie\n4. ręka wchodzi do wody za blisko głowy\n5. dłoń przy wejściu do wody wyżej niż łokieć (+ brak rytmu, zła praca ręki pod wodą)
+Jak poprawiać błędy pracy rąk? | ćwiczenie „kciuk od uda do pachy” – wysoki łokieć\nćwiczenia jednorącz z deską\npilnowanie, by ręka wchodziła przed barkiem i kończyła ruch przy udzie\nćwiczenia przy krawędzi w opadzie tułowia
 Inne błędy w kraulu | brak koordynacji ruchów z oddechem\nunoszenie głowy przy wdechu\nzbyt duża rotacja ciała
-// ---------- metodyka nauczania
-Kolejność nauczania kraula | 1. ułożenie ciała (leżenie, poślizgi)\n2. praca nóg\n3. praca rąk\n4. oddech i koordynacja całości
-Ćwiczenia – ułożenie ciała | leżenie na wodzie trzymając się ściany\nleżenie z makaronami lub z pomocą partnera\nleżenie bez przyborów\npoślizg z deską po odbiciu od ściany, potem bez deski
-Ćwiczenia – praca nóg | praca nóg trzymając się ściany, głowa w wodzie, z wydechem do wody\nna plecach z deską na piersiach\npoślizg z deską i dołączenie nóg\nna boku z deską za głową
-Ćwiczenia – praca rąk | stojąc w pochyleniu – naprzemienne ruchy rąk\ntrzymając się krawędzi – jedna ręka, potem druga, z wydechem do wody\nna boku z deską – kciuk sunie od uda do pachy, łokieć wysoko\nz deską z przodu – 3 ruchy rąk z pracą nóg
+Jak poprawiać błędy oddychania? | wydech do wody przy ścianie\nobrót głowy w bok (jedno oko w wodzie), a nie unoszenie\nwdech po stronie wychodzącej ręki, ćwiczenia na boku z deską
+// ---------- starty i nawroty (krótko)
+Fazy skoku startowego | pozycja startowa → faza aktywna → lot → wejście do wody → poślizg → pierwsze ruchy
+Rodzaje startów z platformy | z zamachem (elementarny)\nz przedmachem\nz chwytem (grab-start)
+Start z chwytem (grab-start) – istota | dłonie trzymają krawędź słupka aż do utraty równowagi, potem odbicie – najczęstszy w sporcie
+Elementy nawrotu | dopłynięcie do ściany → obrót → odbicie → poślizg
+Nawrót koziołkowy vs płaski | koziołkowy – obrót jak przewrót w przód, wdech przed ścianą; w sporcie\npłaski – dotknięcie ściany ręką, wdech w trakcie obrotu; rekreacja i dzieci
 // ---------- przepisy
-Przepisy stylu dowolnego (3 najważniejsze) | 1. można płynąć dowolnym sposobem (w stylu zmiennym – każdym innym niż grzbietowy, klasyczny i motylkowy)\n2. na nawrocie i na mecie dotyka się ściany dowolną częścią ciała\n3. część ciała musi cały czas łamać powierzchnię wody – pod wodą wolno płynąć max 15 m po starcie i nawrocie
+Przepisy stylu dowolnego (3) | 1. można płynąć dowolnym sposobem (w stylu zmiennym – innym niż grzbietowy, klasyczny i motylkowy)\n2. na nawrocie i mecie dotyka się ściany dowolną częścią ciała\n3. ciało musi cały czas łamać powierzchnię wody – pod wodą tylko na krótkim odcinku po starcie i nawrocie (max 15 m)
