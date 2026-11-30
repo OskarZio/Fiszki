@@ -78,3 +78,45 @@ Krzepnięcie krwi – po co? | zapobiega utracie krwi (wykrwawieniu) po uszkodze
 [luki: assets/imports/tkanki-nm/gladkie.webp | Włókno mięśniowe gładkie] 33.7,17.5,39.3,13.2=sarkoplazma; 41.4,32.9,46.0,14.2=jądro komórkowe; 10.3,75.2,34.9,16.3=sarkolema
 [luki: assets/imports/tkanki-nm/sercowe.webp | Włókno tkanki mięśniowej poprzecznie prążkowanej serca] 61.4,18.2,22.7,12.1=wstawka; 61.4,33.0,36.0,11.8=jądro komórkowe; 0.0,24.0,30.4,22.2=miofibryla; 0.0,60.9,38.2,13.2=sarkoplazma; 37.0,60.9,24.9,13.7=sarkolema; 68.1,51.0,30.4,19.5=prążek izotropowy (I, jasny); 50.3,79.8,26.0,19.5=prążek anizotropowy (A, ciemny)
 [luki: assets/imports/tkanki-nm/szkieletowe.webp | Włókno tkanki mięśniowej poprzecznie prążkowanej szkieletowej] 29.2,0.0,24.9,11.4=miofibryla; 52.6,6.0,31.6,13.2=jądro komórkowe; 2.6,17.6,31.6,12.3=sarkoplazma; 23.7,25.6,24.9,12.3=sarkolema; 37.0,33.7,21.6,23.0=prążek izotropowy (I, jasny); 49.2,50.7,29.3,27.5=prążek anizotropowy (A, ciemny)
+// ---------- uzupełnienie: pojęcia, które często padają na sprawdzianie
+Miofilament | nitka białkowa w miofibryli\ncienki: aktyna + tropomiozyna + troponina\ngruby: miozyna
+Miofibryla | pęczek miofilamentów biegnący wzdłuż włókna mięśniowego – zbudowany z szeregu sarkomerów
+Budowa sarkomeru (od brzegu do środka) | linia Z – granica sarkomeru, przyczep aktyny\nprążek I – jasny, sama aktyna\nprążek A – ciemny, miozyna (+ zachodząca aktyna)\nstrefa H – środek prążka A, sama miozyna\nlinia M – środek sarkomeru, łączy miozynę
+Co się dzieje z sarkomerem w czasie skurczu? | skracają się prążek I i strefa H, linie Z zbliżają się do siebie\nprążek A NIE zmienia długości\nfilamenty się nie skracają – aktyna wsuwa się między miozynę (teoria ślizgowa)
+Płytka motoryczna (złącze nerwowo-mięśniowe) | miejsce kontaktu zakończenia neuronu ruchowego z włóknem mięśniowym szkieletowym\nneuroprzekaźnik: acetylocholina
+Jednostka motoryczna | jeden neuron ruchowy + wszystkie włókna mięśniowe, które unerwia – kurczą się razem\nmałe jednostki = precyzyjne ruchy (np. mięśnie oka), duże = siła (np. mięśnie uda)
+Właściwości tkanki mięśniowej | kurczliwość\npobudliwość\nprzewodnictwo (przewodzi pobudzenie)\nsprężystość i rozciągliwość
+// ---------- mechanizm skurczu
+Mechanizm skurczu mięśnia szkieletowego (po kolei) | impuls → płytka motoryczna, wydziela się acetylocholina\n→ depolaryzacja sarkolemy, pobudzenie wchodzi kanalikami T\n→ siateczka sarkoplazmatyczna uwalnia Ca²⁺\n→ Ca²⁺ łączy się z troponiną, tropomiozyna odsłania miejsca na aktynie\n→ główki miozyny tworzą mostki z aktyną i przesuwają ją (zużycie ATP)\n→ sarkomer się skraca
+Rola jonów Ca²⁺ w skurczu | uwalniane z siateczki sarkoplazmatycznej, wiążą troponinę → odsłonięcie miejsc wiązania na aktynie → możliwy skurcz\nrozkurcz: Ca²⁺ wraca do siateczki (pompa wapniowa, zużywa ATP)
+Rola ATP w skurczu | energia do ruchu główek miozyny i do ich odłączenia od aktyny\nenergia do pompowania Ca²⁺ z powrotem (rozkurcz)\nbrak ATP po śmierci → stężenie pośmiertne
+Źródła energii do skurczu | ATP zgromadzone w mięśniu (kilka sekund)\nfosfokreatyna (kilkanaście sekund)\nglikoliza beztlenowa – powstaje kwas mlekowy\noddychanie tlenowe w sarkosomach (długi wysiłek)
+Mioglobina | białko mięśni magazynujące tlen – nadaje czerwony kolor włóknom
+Włókna czerwone (wolnokurczliwe, typ I) vs białe (szybkokurczliwe, typ II) | czerwone: dużo mioglobiny i mitochondriów, praca tlenowa, odporne na zmęczenie (wytrzymałość, np. maratończyk)\nbiałe: mało mioglobiny, praca beztlenowa, szybkie i silne, szybko się męczą (sprint, skoki)
+Rodzaje skurczów mięśnia | izotoniczny – mięsień się skraca, napięcie stałe (np. uginanie ręki)\nizometryczny – napięcie rośnie, długość się nie zmienia (np. trzymanie ciężaru, deska)\npojedynczy – jeden bodziec\ntężcowy – seria szybkich bodźców, skurcze się sumują (tak pracują mięśnie normalnie)
+Co się dzieje z mięśniem szkieletowym pod wpływem treningu siłowego? | przerost (hipertrofia) – włókna stają się grubsze (więcej miofibryli), a nie bardziej liczne
+// ---------- serce – układ bodźcoprzewodzący
+Układ bodźcoprzewodzący serca – elementy po kolei | węzeł zatokowo-przedsionkowy (rozrusznik)\n→ węzeł przedsionkowo-komorowy\n→ pęczek Hisa (odnoga prawa i lewa)\n→ włókna Purkinjego
+Rozrusznik serca | węzeł zatokowo-przedsionkowy – w ścianie prawego przedsionka, nadaje rytm ok. 60–80 /min
+Układ bodźcoprzewodzący – z czego jest zbudowany? | ze zmodyfikowanych komórek mięśnia sercowego, które same wytwarzają i przewodzą impulsy (nie z neuronów)
+// ---------- neurony – przykłady i nerw
+Neurony jednobiegunowe – przykład | rzadkie u człowieka; np. komórki receptorowe (fotoreceptory) siatkówki, neurony u bezkręgowców
+Neurony pseudojednobiegunowe – inna nazwa i przykład | rzekomojednobiegunowe (pozornie jednobiegunowe)\nneurony czuciowe w zwojach rdzeniowych
+Neurony dwubiegunowe – przykład | w siatkówce oka, w nabłonku węchowym, w zwoju ślimaka (słuch)
+Neurony wielobiegunowe – przykład | neurony ruchowe rdzenia kręgowego, neurony piramidalne kory, komórki Purkinjego – najliczniejsze
+Włókno nerwowe | akson (lub dendryt) wraz z otaczającymi go osłonkami
+Osłonka mielinowa – budowa i funkcja | warstwy błony komórek glejowych owinięte wokół aksonu (w OUN oligodendrocyty, obwodowo komórki Schwanna)\nizoluje akson i przyspiesza przewodzenie (skokowe)
+Przewężenie Ranviera | przerwa w osłonce mielinowej między komórkami glejowymi – tu „przeskakuje” impuls
+Budowa nerwu – osłonki łącznotkankowe | śródnerwie – wokół pojedynczego włókna nerwowego\nonerwie – wokół pęczka włókien\nnanerwie – wokół całego nerwu
+Istota szara vs biała | szara – ciała neuronów (perykariony), dendryty, synapsy\nbiała – włókna nerwowe z mieliną (kolor od mieliny)
+Regeneracja tkanki nerwowej | neurony praktycznie się nie dzielą\nw nerwach obwodowych przecięty akson może odrosnąć (prowadzą go komórki Schwanna), jeśli ciało komórki przeżyje\nw OUN regeneracja bardzo słaba – ubytek wypełnia glej (blizna glejowa)
+Bariera krew–mózg | oddziela krew od tkanki nerwowej – tworzą ją ściany naczyń włosowatych i wypustki astrocytów; chroni mózg przed szkodliwymi substancjami
+// ---------- impuls – dopełnienie
+Próg pobudliwości | najmniejsza siła bodźca, która wywołuje impuls (potencjał czynnościowy)
+Zasada „wszystko albo nic” | bodziec poniżej progu – brak impulsu\nbodziec progowy lub silniejszy – pełny impuls o tej samej wielkości
+Okres refrakcji | krótki czas po impulsie, gdy neuron nie reaguje (lub reaguje słabiej) na kolejny bodziec – impuls biegnie tylko w jedną stronę
+Synapsa chemiczna vs elektryczna | chemiczna – przez neuroprzekaźnik, jednokierunkowa, z opóźnieniem (najczęstsza)\nelektryczna – bezpośrednie połączenie (złącza szczelinowe), bardzo szybka, może działać w obie strony (np. w sercu)
+// ---------- odruchy – przykłady
+Odruchy bezwarunkowe – cechy i 5 przykładów | wrodzone, niezmienne, wspólne dla gatunku, ośrodek w rdzeniu lub pniu mózgu\nkolanowy, źreniczny, kaszlu/kichania, połykania, cofnięcia ręki od gorącego (też ssania, mrugania)
+Odruchy warunkowe – cechy i 5 przykładów | nabyte przez powtarzanie skojarzenia bodźca obojętnego z bezwarunkowym, ośrodek w korze mózgu, wygasają bez wzmacniania\nślinienie psa na dzwonek (Pawłow), ślinienie na widok/zapach jedzenia, hamowanie na czerwonym świetle, reakcja na dzwonek telefonu/budzik, start na sygnał u sportowca
+Wygasanie odruchu warunkowego | gdy bodziec warunkowy (np. dzwonek) długo nie jest wzmacniany bezwarunkowym (np. jedzeniem), odruch zanika
