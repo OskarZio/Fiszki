@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '406';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '407';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -17095,7 +17095,7 @@ async function flagsLoad() {
     else { ADMIN_ERR = 'not-logged'; testsSet([]); } } catch (e) { ADMIN_ERR = e.message || 'błąd'; }
 }
 // 🧪 tryby w testach: admin widzi wszystkie, a tester tylko te, które admin mu przydzielił (tabela app_testers)
-var TEST_FEATS = { kumul: '🃏 Kumulacja', skoj: '💡 Powtórka skojarzeń', rys: '✏️ Rysowanie fiszek', karty: '🎴 Starcie talii (karty)', duo: '💞 Duo (beta)' };
+var TEST_FEATS = { kumul: '🃏 Kumulacja', skoj: '💡 Powtórka skojarzeń', rys: '✏️ Rysowanie fiszek', karty: '🎴 Starcie talii (karty)' };
 var MY_TESTS = (() => { try { return JSON.parse(localStorage.getItem('myTests') || '[]'); } catch { return []; } })();
 function testsSet(a) { MY_TESTS = a.filter(f => TEST_FEATS[f]); try { localStorage.setItem('myTests', JSON.stringify(MY_TESTS)); } catch { /* */ } }
 var testOn = f => IS_ADMIN === true || MY_TESTS.includes(f);
@@ -17253,6 +17253,8 @@ Object.assign(ACTIONS, {
 });
 // wybór motywu w Wyglądzie kończy podgląd
 for (const k of ['theme-pick', 'theme-color', 'buy-theme']) { const f0 = ACTIONS[k]; if (f0) ACTIONS[k] = (...a) => { if (THEME_PREVIEW) { THEME_PREVIEW = null; themePreviewBar(); } return f0(...a); }; }
+// 🧹 usunięty tryb: sprzątnij jego dane z urządzenia
+on('start', () => { try { localStorage.removeItem('duoCards'); } catch { /* */ } if (S.stats.duoPrefs) { delete S.stats.duoPrefs; save(); } });
 ;
 
 /* ===== push.js ===== */

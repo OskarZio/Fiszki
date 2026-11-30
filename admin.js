@@ -29,7 +29,7 @@ async function flagsLoad() {
     else { ADMIN_ERR = 'not-logged'; testsSet([]); } } catch (e) { ADMIN_ERR = e.message || 'błąd'; }
 }
 // 🧪 tryby w testach: admin widzi wszystkie, a tester tylko te, które admin mu przydzielił (tabela app_testers)
-const TEST_FEATS = { kumul: '🃏 Kumulacja', skoj: '💡 Powtórka skojarzeń', rys: '✏️ Rysowanie fiszek', karty: '🎴 Starcie talii (karty)', duo: '💞 Duo (beta)' };
+const TEST_FEATS = { kumul: '🃏 Kumulacja', skoj: '💡 Powtórka skojarzeń', rys: '✏️ Rysowanie fiszek', karty: '🎴 Starcie talii (karty)' };
 let MY_TESTS = (() => { try { return JSON.parse(localStorage.getItem('myTests') || '[]'); } catch { return []; } })();
 function testsSet(a) { MY_TESTS = a.filter(f => TEST_FEATS[f]); try { localStorage.setItem('myTests', JSON.stringify(MY_TESTS)); } catch { /* */ } }
 const testOn = f => IS_ADMIN === true || MY_TESTS.includes(f);
@@ -187,3 +187,5 @@ Object.assign(ACTIONS, {
 });
 // wybór motywu w Wyglądzie kończy podgląd
 for (const k of ['theme-pick', 'theme-color', 'buy-theme']) { const f0 = ACTIONS[k]; if (f0) ACTIONS[k] = (...a) => { if (THEME_PREVIEW) { THEME_PREVIEW = null; themePreviewBar(); } return f0(...a); }; }
+// 🧹 usunięty tryb: sprzątnij jego dane z urządzenia
+on('start', () => { try { localStorage.removeItem('duoCards'); } catch { /* */ } if (S.stats.duoPrefs) { delete S.stats.duoPrefs; save(); } });

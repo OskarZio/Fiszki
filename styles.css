@@ -2950,10 +2950,6 @@ img.emo8 { width: 1.2em !important; height: 1.2em !important; max-width: none !i
 .mat-list { display: grid; gap: 10px; margin-top: 12px; } .mat-list > div { display: flex; align-items: center; gap: 12px; } .mat-list span { display: grid; gap: 2px; font-size: 13.5px; } .mat-list small { color: var(--muted); font-size: 12px; }
 .mat-btn { justify-content: flex-start !important; width: 100%; } .mat-btn .mat-ic { width: 40px; height: 40px; }
 /* 🗼 wieża duetu */
-.duo-seg { display: flex; width: 100%; margin-bottom: 10px; } .duo-seg button { flex: 1; }
-.duo-info { text-align: left; margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.4; }
-.duo-floor { display: grid; gap: 10px; justify-items: center; } .duo-fl { font-size: 24px; font-weight: 900; background: linear-gradient(180deg, #fde68a, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.duo-buffs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .duo-buffs span { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px; background: var(--card2); }
 .emo-bar { display: flex; justify-content: center; gap: 8px; margin: 6px 0 2px; } .emo-bar button { width: 44px; height: 44px; min-height: 0 !important; padding: 0 !important; border-radius: 50%; font-size: 22px; background: var(--card2); }
 .mate { position: relative; } .mate-emo { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 30px; z-index: 5; animation: emoPop 2.5s ease-out forwards; pointer-events: none; }
 .mate-emo .emo8 { width: 32px !important; height: 32px !important; }
@@ -3098,8 +3094,6 @@ input[type=range]::-moz-range-progress { height: 8px; border-radius: 99px; backg
 .mini-chat { display: grid; gap: 2px; max-height: 90px; overflow-y: auto; font-size: 13px; margin: 6px 0; padding: 0 4px; } .mini-chat-in input { min-height: 38px; }
 .emo-bar button { width: 48px; height: 48px; } .emo-bar .st-img, .emo-bar img { width: 34px; height: 34px; object-fit: contain; }
 .mate-emo .st-img, .mate-emo img { width: 40px; height: 40px; }
-.duo-vote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .duo-vote button { display: grid; gap: 4px; justify-items: center; padding: 12px 6px !important; min-height: 0; text-align: center; }
-.duo-vote button span { font-size: 26px; } .duo-vote button small { font-size: 12px; line-height: 1.3; } .duo-vote button.on { outline: 3px solid var(--accent); } .duo-vote b { color: #22c55e; }
 .shop-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; } .shop-sub button { display: grid; gap: 3px; padding: 12px 10px !important; text-align: left; min-height: 0; } .shop-sub small { font-size: 12px; color: var(--muted); font-weight: 600; }
 .seg.shop-sub button, .seg.shop-sub button * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
 .seg.shop-sub button { align-content: start; } .seg.shop-sub b { font-size: 15px; } .seg.shop-sub small { line-height: 1.3; }
@@ -3367,7 +3361,6 @@ h1, h2, h3 { letter-spacing: -.01em; }
 button.primary, .btn.primary, .progress > div, .xpbar > div, .ult-fill, .think-bar i, .fj .pbar i, .dq-bar, .hp > div { background-image: none !important; background-color: var(--accent) !important; }
 .xpbar > div::after { display: none !important; }
 .hpbar.boss i, .hpbar.boss.ph1 i, .hp.opp > div { background-image: none !important; background-color: #e5484d !important; }
-.hero-card, .boss-home, .boost-row, .hero-case, .invite-card, .league, .cos-case-card, .skin-case, .region, .duo-floor { background-image: none !important; background-color: color-mix(in srgb, var(--accent) 7%, var(--card)) !important; }
 .coins { background: var(--card2) !important; color: var(--text) !important; border: 1px solid var(--line); box-shadow: none !important; }
 .coins.gold { background: var(--card2) !important; color: #f59e0b !important; }
 .boost-chip, .badge-st, .lv-badge, .lvl, .hdrchip b { background-image: none !important; background-color: var(--card2) !important; color: var(--text) !important; border: 1px solid var(--line); box-shadow: none !important; }
@@ -3387,11 +3380,8 @@ button.primary, .btn.primary, .progress > div, .xpbar > div, .ult-fill, .think-b
 .sync-banner { background-color: #0f2a2a !important; color: #5eead4 !important; border: 4px solid #2dd4bf !important; }
 .qte-banner { background-color: #0c1a2e !important; color: #7dd3fc !important; border: 4px solid #38bdf8 !important; }
 /* głosowanie drużyny – nazwa + liczby */
-.duo-vote button .dv-n { display: block; font-size: 13px; margin-top: 2px; } .duo-vote button small { line-height: 1.3; }
 .bf .ult-banner, .ult-banner, .phase-banner, .sync-banner, .qte-banner { border-radius: 0 !important; text-transform: none !important; font-size: 20px !important; letter-spacing: .5px !important; }
 .boost-row { background: none !important; }
-.duo-saves .ds-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); } .duo-saves .ds-row:first-of-type { border-top: 0; }
-.duo-saves .ds-row b { display: block; font-size: 15px; } .duo-saves .ds-row small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; line-height: 1.3; }
 .ult-btn .ult-n { font-style: normal; background: #f59e0b; color: #1a1c2c; border-radius: 6px; padding: 0 6px; margin-left: 4px; font-size: 12px; font-weight: 900; }
 /* v302: ⚡ supercios – widowisko: błysk, promienie, wielka postać, iskry i wstrząs (pytanie zostaje na miejscu) */
 .bf:has(.ult-show) { animation: ultShake .5s steps(6) 1; }
@@ -4708,31 +4698,3 @@ body.photo-bg #sbar { background: rgba(10,10,14,.86) !important; }
 /* 404 */
 .nf { text-align: center; padding: 48px 16px; display: grid; gap: 8px; justify-items: center; } .nf-n { font: 800 64px/1 Rubik, sans-serif; color: var(--muted); } .nf h2 { margin: 0; }
 
-/* duo mode */
-.duo-setup { display: grid; gap: 10px; } .duo-pl { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--card2); }
-.duo-mins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .duo-mins label { display: grid; gap: 2px; } .duo-mins input { width: 100%; text-align: center; }
-.duo-rules { margin: 4px 0; padding-left: 18px; display: grid; gap: 3px; }
-.duo { display: grid; gap: 12px; } .duo-head { display: flex; align-items: center; gap: 10px; } .duo-head .grow { display: grid; }
-.duo-timer { font: 800 22px Rubik, sans-serif; font-variant-numeric: tabular-nums; } .duo-tu { margin: 0; color: #dc2626; font-weight: 700; }
-.duo-q { display: grid; gap: 12px; text-align: center; } .duo-q > small { color: var(--muted); font-weight: 700; }
-.duo-qt { font-size: clamp(18px, 5vw, 24px); font-weight: 600; } .duo-at { font-size: 18px; color: var(--good, #16a34a); }
-.duo-qt img, .duo-at img { max-width: 100%; max-height: 36dvh; border-radius: 10px; }
-.duo-ok { background: #16a34a !important; color: #fff !important; min-height: 52px; } .duo-bad { background: #dc2626 !important; color: #fff !important; min-height: 52px; }
-.duo-stake { gap: 10px; } .duo-stake button { display: grid; gap: 2px; min-height: 72px; border-radius: 16px; border: 0; font-size: 18px; }
-.duo-stake button small { font-size: 12px; font-weight: 600; opacity: .85; } .duo-safe { background: var(--card2); color: var(--text); }
-.duo-hi { background: linear-gradient(135deg, #e11d48, #9f1239); color: #fff; box-shadow: 0 4px 0 #881337; }
-.duo-draw { display: grid; gap: 12px; padding: 18px 16px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); border: 2px solid; text-align: center; }
-.duo-draw.ok { border-color: #16a34a; } .duo-draw.bad { border-color: #dc2626; } .duo-draw small { color: var(--muted); font-weight: 700; }
-.duo-ct { font-size: 20px; font-weight: 700; margin: 4px 0; } .duo-paused { display: grid; gap: 10px; } .duo-final { font-size: 22px; }
-.duo-form { display: grid; gap: 8px; } .duo-form textarea { width: 100%; }
-.duo-row { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); } .duo-row.off { opacity: .5; } .duo-rc { min-width: 0; font-size: 14px; }
-.duo-row { display: grid; grid-template-columns: auto auto 1fr auto auto auto; align-items: center; } .duo-row .duo-rc { grid-column: 1 / -1; grid-row: 2; padding-top: 4px; }
-.duo-info { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; } .duo-info span { padding: 4px 9px; border-radius: 99px; background: var(--card2); }
-.duo-info .duo-mod { background: color-mix(in srgb, #7c3aed 18%, var(--card2)); }
-.duo-modbox { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, #7c3aed 14%, var(--card2)); } .duo-modbox small { color: var(--muted); }
-.duo-badge { display: block; font-size: 13px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, #f59e0b 18%, var(--card2)); } .duo-badge.team { background: color-mix(in srgb, #16a34a 18%, var(--card2)); }
-.duo-fast { font: 800 26px Rubik, sans-serif; color: #dc2626; font-variant-numeric: tabular-nums; }
-.duo-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .duo-sum span { display: grid; gap: 2px; padding: 10px; border-radius: 14px; background: var(--card2); font-size: 13px; }
-.duo-nocards { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: color-mix(in srgb, #f59e0b 16%, var(--card2)); } .duo-nocards small { color: var(--muted); }
-.duo-paste { gap: 6px; margin: 4px 0; } .duo-paste input { min-width: 0; }
-.duo-badge.learn { background: color-mix(in srgb, #2563eb 14%, var(--card2)); }

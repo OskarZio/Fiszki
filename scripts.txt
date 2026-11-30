@@ -71,4 +71,3 @@ kumul.js
 skoj.js
 rys.js
 karty.js
-duo.js
