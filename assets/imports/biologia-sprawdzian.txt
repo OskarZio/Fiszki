@@ -1,0 +1,39 @@
+// Biologia – pytania ze sprawdzianu (3 zestawy), krótkie odpowiedzi.
+#fiszki
+#talia: Biologia – sprawdzian (pytania z zestawów)
+#przedmiot: bio
+// ---------- zestaw 1
+Z1/1 – Sarkomer | najmniejsza jednostka kurczliwa – odcinek miofibryli między dwiema liniami Z
+Z1/1 – Miofilament | nitka białkowa: cienki (aktyna, tropomiozyna, troponina) albo gruby (miozyna)
+Z1/1 – Miofibryla | pęczek miofilamentów biegnący wzdłuż włókna mięśniowego – szereg sarkomerów
+Z1/1 – Płytka motoryczna | złącze nerwowo-mięśniowe: zakończenie neuronu ruchowego styka się z włóknem mięśniowym\nprzekaźnik: acetylocholina
+Z1/1 – Jednostka motoryczna | jeden neuron ruchowy + wszystkie włókna mięśniowe, które on unerwia (kurczą się razem)
+Z1/2 – Włókno mięśniowe gładkie – budowa | komórka wrzecionowata, 1 jądro w środku\nbrak prążków\nskurcz niezależny od woli, powolny i długotrwały
+Z1/2 – Włókno gładkie – co podpisać na rysunku? | jądro komórkowe, sarkoplazma, sarkolema
+Z1/2 – Gdzie występuje tkanka mięśniowa gładka? | ściany narządów wewnętrznych: naczynia krwionośne, przewód pokarmowy, drogi oddechowe, drogi moczowe, macica
+[luki: assets/imports/tkanki-nm/gladkie.webp | Z1/2 – Włókno mięśniowe gładkie] 33.7,17.5,39.3,13.2=sarkoplazma; 41.4,32.9,46.0,14.2=jądro komórkowe; 10.3,75.2,34.9,16.3=sarkolema
+Z1/3 – Rodzaje neuronów wg liczby wypustek | jednobiegunowe\npseudojednobiegunowe (rzekomojednobiegunowe) – np. czuciowe w zwojach rdzeniowych\ndwubiegunowe – np. siatkówka\nwielobiegunowe – np. ruchowe, najliczniejsze
+Z1/3 – Rodzaje neuronów wg kształtu i wg funkcji | kształt: gwiaździste, piramidalne, komórki Purkinjego\nfunkcja: czuciowe, ruchowe, pośredniczące
+Z1/4 – Spoczynek błony neuronu | zewnątrz +, wewnątrz −\nzewnątrz więcej Na⁺, wewnątrz K⁺\npompa Na⁺/K⁺ utrzymuje różnicę
+Z1/4 – Powstanie impulsu (próg) | bodziec przekracza próg pobudliwości → otwierają się kanały sodowe\nzasada „wszystko albo nic”
+Z1/4 – Depolaryzacja i repolaryzacja | depolaryzacja: Na⁺ wpływa do komórki → wewnątrz +, zewnątrz −\nrepolaryzacja: K⁺ wypływa → wraca zewnątrz +, wewnątrz −\npotem krótka hiperpolaryzacja i spoczynek
+Z1/4 – Jak impuls biegnie wzdłuż włókna? | bez mieliny – ciągle (wolniej)\nz mieliną – skokowo między przewężeniami Ranviera (szybciej)
+// ---------- zestaw 2
+Z2/1 – Włókno mięśnia sercowego | kardiomiocyty rozgałęzione, 1–2 jądra w środku\npoprzecznie prążkowane, połączone wstawkami\nskurcz niezależny od woli, automatyczny, rytmiczny\nregeneracja słaba – blizna
+[luki: assets/imports/tkanki-nm/sercowe.webp | Z2/1 – Włókno mięśnia sercowego] 61.4,18.2,22.7,12.1=wstawka; 61.4,33.0,36.0,11.8=jądro komórkowe; 0.0,24.0,30.4,22.2=miofibryla; 0.0,60.9,38.2,13.2=sarkoplazma; 37.0,60.9,24.9,13.7=sarkolema; 68.1,51.0,30.4,19.5=prążek izotropowy (I, jasny); 50.3,79.8,26.0,19.5=prążek anizotropowy (A, ciemny)
+Z2/2 – Właściwości tkanki mięśniowej | kurczliwość, pobudliwość, przewodnictwo, sprężystość, rozciągliwość
+Z2/2 – Jak budowa tkanki mięśniowej wiąże się z funkcją? | wydłużone komórki (włókna)\nbiałka kurczliwe aktyna i miozyna\ndużo sarkosomów (mitochondriów) – energia do skurczu
+Z2/3 – Komórki glejowe – funkcje | podporowa, odżywcza, ochronna\ntworzą mielinę\nbariera krew–mózg\nfagocytoza
+Z2/3 – Komórki glejowe – rodzaje | OUN: astrocyty, oligodendrocyty, mikroglej, komórki wyściółki\nnerwy obwodowe: komórki Schwanna
+Z2/4 – Odruch bezwarunkowy – cechy | wrodzony, niezmienny, wspólny dla gatunku\nośrodek w rdzeniu lub pniu mózgu
+Z2/4 – Odruch bezwarunkowy – 5 przykładów | kolanowy\nźreniczny\nkaszlu/kichania\npołykania\ncofnięcia ręki od gorącego
+// ---------- zestaw 3
+Z3/1 – Budowa miofibryli (co narysować i podpisać) | linia Z – granica sarkomeru\nprążek I – jasny, aktyna\nprążek A – ciemny, miozyna\nstrefa H – środek A, sama miozyna\nlinia M – środek sarkomeru
+Z3/1 – Co się skraca przy skurczu? | prążek I i strefa H (prążek A bez zmian) – aktyna wsuwa się między miozynę
+[luki: assets/imports/tkanki-nm/szkieletowe.webp | Z3/1 – Włókno mięśnia szkieletowego] 29.2,0.0,24.9,11.4=miofibryla; 52.6,6.0,31.6,13.2=jądro komórkowe; 2.6,17.6,31.6,12.3=sarkoplazma; 23.7,25.6,24.9,12.3=sarkolema; 37.0,33.7,21.6,23.0=prążek izotropowy (I, jasny); 49.2,50.7,29.3,27.5=prążek anizotropowy (A, ciemny)
+Z3/2 – Układ bodźcoprzewodzący serca – co to? | zmodyfikowane komórki mięśnia sercowego, które same wytwarzają i przewodzą impulsy → automatyzm serca\nukład nerwowy tylko przyspiesza lub zwalnia
+Z3/2 – Układ bodźcoprzewodzący – elementy po kolei | węzeł zatokowo-przedsionkowy (rozrusznik)\n→ węzeł przedsionkowo-komorowy\n→ pęczek Hisa\n→ włókna Purkinjego
+Z3/3 – Model komórki nerwowej – co narysować? | perykarion z jądrem\nkrótkie rozgałęzione dendryty\njeden długi akson z osłonką mielinową i przewężeniami Ranviera\nzakończenia aksonu\nstrzałka: dendryt → perykarion → akson
+[luki: assets/imports/tkanki-nm/purkinje.webp | Z3/3 – Neuron (komórka Purkinjego)] 28.1,13.4,33.1,14.8=perykarion (ciało komórki); 0.0,62.0,45.0,38.0=jądro komórkowe; 70.0,70.0,30.0,30.0=dendryt
+Z3/4 – Odruch warunkowy – cechy | nabyty przez powtarzanie skojarzenia bodźca obojętnego z bezwarunkowym\nośrodek w korze mózgu\nwygasa bez wzmacniania
+Z3/4 – Odruch warunkowy – 5 przykładów | ślinienie psa na dzwonek (Pawłow)\nślinienie na widok/zapach jedzenia\nhamowanie na czerwonym świetle\nreakcja na budzik/dzwonek telefonu\nstart sportowca na sygnał
