@@ -1,0 +1,62 @@
+// Lekka atletyka – biegi sprinterskie (kolokwium): technika, nauczanie, przepisy, ćwiczenia.
+#fiszki
+#talia: Lekka atletyka – sprinty (kolokwium)
+#przedmiot: wf
+// ---------- ćwiczenia ogólnorozwojowe
+Ćwiczenia ogólnorozwojowe – definicja | ćwiczenia wszechstronnie oddziałujące na cały organizm\nrozwijają podstawowe cechy motoryczne (siła, szybkość, wytrzymałość, gibkość, koordynacja)\nnie są związane z techniką konkretnej dyscypliny\nstosowane m.in. w rozgrzewce
+Ćwiczenia ogólnorozwojowe – czego NIE robią (pułapka z testu)? | NIE uczą zaawansowanej, specjalistycznej techniki – to rola ćwiczeń specjalnych\nuczą ruchów podstawowych, rozwijają cechy motoryczne, przygotowują organizm do wysiłku
+Podział ćwiczeń w treningu | ogólnorozwojowe – wszechstronne\nukierunkowane – podobne do ruchu docelowego (np. skipy)\nspecjalne – odtwarzają fragmenty techniki konkurencji (np. starty z bloków)
+10 ćwiczeń ogólnorozwojowych kończyn dolnych | przysiady\npółprzysiady z wyskokiem\nwypady w przód\nwypady w bok\nwspięcia na palce\nkrążenia bioder\nkrążenia kolan\nkrążenia stóp\nwymachy nóg w przód, w tył i w bok\npajacyki / podskoki obunóż
+10 ćwiczeń ogólnorozwojowych kończyn górnych | krążenia ramion w przód i w tył\nkrążenia przedramion\nkrążenia nadgarstków\nwymachy ramion skrzyżne przed klatką\nramiona w bok – małe krążenia\nodwodzenie ramion w tył (rozciąganie klatki)\npompki\npompki przy ścianie / na kolanach\nprzyciąganie łokcia za głową\nsplecione dłonie – wyprost ramion nad głową
+Rozgrzewka przed sprintem – części | część ogólna: trucht, ćwiczenia ogólnorozwojowe, rozciąganie dynamiczne\nczęść specjalna: skipy, wieloskoki, rytmy, przebieżki, starty
+// ---------- bieg sprinterski
+Fazy biegu na 100 m | 1. start (reakcja i wyjście z bloków)\n2. bieg ze startu – przyspieszenie\n3. bieg po dystansie – maksymalna prędkość\n4. finisz i rzut na metę
+Fazy kroku biegowego | faza podporu – amortyzacja i odbicie\nfaza lotu – noga wymachowa idzie w przód, odbijająca w tył
+Technika biegu sprinterskiego | lądowanie na przedniej części stopy (śródstopie), nie na pięcie\nwysokie unoszenie kolana nogi wymachowej\npełny wyprost nogi odbijającej\ntułów lekko pochylony, biodra wysoko\nramiona zgięte ok. 90°, pracują przód–tył, nie w poprzek\nrozluźnione barki i twarz
+Od czego zależy prędkość biegu? | od długości i częstotliwości kroków
+Błędy w biegu sprinterskim | „siadanie” – biodra nisko\nlądowanie na piętach\npraca ramion w poprzek ciała\nspięte barki, zaciśnięte pięści, napięta twarz\nza krótkie, niepełne odbicie\nza wczesne prostowanie tułowia po starcie
+// ---------- start niski
+Komendy przy starcie niskim | „Na miejsca!” → „Gotów!” → strzał (sygnał)
+Start niski – pozycja „Na miejsca” | stopy w blokach, kolano nogi zakrocznej na ziemi\nręce tuż za linią startu, na szerokość barków, palce w „mostek” (kciuk + palce)\nplecy proste, głowa przedłużeniem tułowia, wzrok w dół\n5 punktów podparcia: 2 dłonie, 2 stopy, kolano
+Start niski – pozycja „Gotów” | unosimy kolano, biodra nieco wyżej niż barki\nciężar ciała przesunięty na ręce\nkąt w kolanie: przednia noga ok. 90°, tylna ok. 120–130°\n4 punkty podparcia: 2 dłonie, 2 stopy\nzawodnik nieruchomy
+Ile punktów podparcia w starcie niskim? | „Na miejsca” – 5 (2 dłonie, 2 stopy, kolano)\n„Gotów” – 4 (2 dłonie, 2 stopy)
+Start niski – po strzale | mocne odepchnięcie obiema nogami (przednia – pełny wyprost)\nenergiczny, naprzemianstronny wymach ramion\ntułów pochylony, prostuje się stopniowo przez pierwsze 20–30 m\nkroki stopniowo się wydłużają
+Ustawienie bloków startowych (3 rodzaje) | normalne (średnie) – najczęstsze\nwydłużone – bloki daleko od siebie\nskrócone (zbite) – bloki blisko siebie\nprzedni blok ok. 1,5–2 stopy za linią, tylny ok. 1 stopę (długość podudzia) dalej
+Nauczanie startu niskiego – kolejność ćwiczeń | 1. start wysoki na sygnał\n2. wybiegi z opadu tułowia\n3. start z przysiadu podpartego\n4. start niski bez bloków\n5. start niski z bloków na komendy\n6. starty na sygnał w parach / na czas
+Błędy startu niskiego | ręce za szeroko lub na linii\nbiodra za wysoko lub za nisko w „Gotów”\nruch przed sygnałem (falstart)\nzbyt szybkie wyprostowanie tułowia\nkrótkie, „drobne” pierwsze kroki albo za długie
+// ---------- rzut na metę
+Rzut na metę – technika | na ostatnim kroku pochylenie tułowia w przód (wypchnięcie klatki piersiowej), ramiona w tył\nalbo rzut barkiem (skręt tułowia)\nnie zwalniać przed metą – przebiec przez linię
+Co decyduje o przekroczeniu mety? | tułów (korpus) – NIE głowa, szyja, ręce ani nogi
+Nauczanie rzutu na metę | rzut tułowia w marszu, potem w truchcie\nrzut na taśmę po rozbiegu\nfinisz w parach / grupach na sygnał
+// ---------- bieżnia
+Bieżnia stadionu – budowa | 400 m na torze 1\n2 proste i 2 łuki\n6–9 torów, każdy szerokości 1,22 m\nbiegamy przeciwnie do ruchu wskazówek zegara (lewa ręka do środka)\nmeta wspólna – na końcu prostej finiszowej
+Skąd startują biegi? | 100 m i 100/110 m pł – z przedłużenia prostej finiszowej (prosto, bez łuku)\n200 m – na łuku, przesunięte starty (schodkowo)\n400 m – schodkowo, cały bieg torami\n800 m – schodkowo, po pierwszym łuku zejście do toru 1 (linia zejścia)\nwszystkie kończą się na wspólnej mecie
+Dlaczego na 200 i 400 m starty są przesunięte? | tory zewnętrzne na łuku są dłuższe – przesunięcie wyrównuje dystans
+// ---------- sztafety
+Rodzaje sztafet | 4×100 m\n4×400 m\n4×400 m mieszana (2 kobiety + 2 mężczyzn)\n4×200 m, 4×800 m\nsztafeta szwedzka (100+200+300+400 m)
+Strefa zmian w sztafecie | 30 m (od 2018; dawniej 20 m + 10 m rozbiegu)\npałeczka musi zostać przekazana w strefie – liczy się położenie pałeczki, nie zawodnika
+Pałeczka sztafetowa | rura dł. ok. 28–30 cm, ok. 50 g\nzgubioną podnosi zawodnik, który ją upuścił
+Sztafeta 4×100 m – zasady | cały dystans torami\nprzekazanie „bez patrzenia”: odbierający rusza, gdy podający mija znacznik, sygnał „hop”\nbez zmiany ręki: 1. prawa → 2. lewa → 3. prawa → 4. lewa\n1. i 3. biegną łuki (po wewnętrznej), 2. i 4. proste
+Sztafeta 4×400 m – zasady | 1. zmiana i pierwszy łuk 2. zmiany torami, potem zejście do wewnątrz\nprzekazanie „wzrokowe” – odbierający patrzy na podającego\nodbierający ustawiają się w kolejności zawodników
+Techniki przekazania pałeczki | oddolna (z dołu w górę) – pałeczka wkładana od dołu w dłoń\nodgórna (z góry w dół) – odbierający ma dłoń zwróconą w górę, kciuk w bok\nmieszana – łączy obie
+Nauczanie przekazywania pałeczki | przekazywanie w miejscu w szeregu (z sygnałem „hop”)\nw marszu, potem w truchcie\nw biegu w parach\nw strefie zmian z rozbiegiem od znacznika
+// ---------- płotki i niskie przeszkody
+Rytm płotkarski | stała liczba kroków między płotkami – w biegach krótkich 3 kroki\ndo 1. płotka zwykle 8 (lub 7) kroków
+Fazy pokonywania płotka | atak – noga atakująca (wymachowa) prosto w przód, tułów pochylony\nprzeniesienie nogi zakrocznej bokiem, kolano w bok, stopa wywinięta\nlądowanie na przedniej części stopy blisko płotka\nbieg między płotkami
+Płotki – 110 m M i 100 m K | 110 m pł (M): wys. 106,7 cm, 13,72 m do 1., 9,14 m między płotkami\n100 m pł (K): wys. 83,8 cm, 13 m do 1., 8,5 m między\nobie – 10 płotków
+Nauczanie pokonywania niskich przeszkód | bieg przez niskie przeszkody (kartoniki, piankowe płotki, linie) w rytmie 3- i 5-krokowym\nmarsz i trucht obok płotka – przenoszenie nogi zakrocznej\natak nogą wymachową przy ścianie / płotku\nsiad płotkarski i ćwiczenia gibkości\nstopniowe podnoszenie przeszkód
+Błędy przy pokonywaniu płotka | skok nad płotkiem zamiast przebiegnięcia\nza wysoki lot, wyprostowany tułów\natak ugiętą nogą lub z boku\nlądowanie na piętę, zatrzymanie po płotku\nzgubienie rytmu kroków
+Czy przewrócenie płotka dyskwalifikuje? | nie – chyba że celowo ręką/nogą albo noga przechodzi obok płotka poniżej jego wysokości
+// ---------- sędziowanie
+Sędziowie w biegach | sędzia starter (komendy, strzał)\nstarter odwołujący (falstart)\nsędziowie mety i fotokomórka (photo finish)\nchronometrażyści (pomiar czasu)\nsędziowie na trasie (pilnują torów, stref zmian)\nsędzia główny (rozstrzyga protesty)
+Falstart – zasady | ruch po „Gotów” przed sygnałem lub reakcja poniżej 0,1 s (czujniki w blokach)\nod 2010 każdy falstart = dyskwalifikacja zawodnika
+Za co dyskwalifikacja w sprincie? | falstart\nwybiegnięcie ze swojego toru / nadepnięcie wewnętrznej linii na łuku\nprzeszkadzanie innym\nprzekazanie pałeczki poza strefą
+Pomiar czasu | od sygnału (strzału) do chwili, gdy tułów przekroczy linię mety\nelektroniczny – z dokładnością 0,01 s, ręczny – 0,1 s
+Wiatr a rekordy | w biegach do 200 m i płotkach krótkich rekord ważny przy wietrze w plecy do 2,0 m/s
+// ---------- ćwiczenia poprawiające sprint
+Skip A | bieg w miejscu lub w przód z wysokim unoszeniem kolan, praca ramion – technika i częstotliwość
+Skip B | jak skip A, ale z wysunięciem podudzia w przód i „zagarnięciem” stopą w dół i w tył
+Skip C | bieg z piętami do pośladków – szybkie zginanie podudzia
+Wybieg z opadu tułowia | stoimy wyprostowani, pochylamy się sztywno w przód; gdy tracimy równowagę – szybko wybiegamy kilka metrów\nuczy pochylenia i pierwszych kroków startowych
+Ćwiczenia poprawiające sprint (lista) | skip A, B, C\nwieloskoki (krok odbić)\nbieg na prostych nogach (nożyce)\npraca ramion w miejscu\nwybiegi z opadu tułowia\nstarty z różnych pozycji (siad, leżenie przodem/tyłem) na sygnał\nbiegi z przyspieszeniem (rytmy) 30–60 m\nbiegi „z lotu” 20–30 m\npodbiegi, bieg z oporem (guma, sanki)\ndrabinka koordynacyjna
+Ćwiczenia szybkości reakcji | starty na sygnał dźwiękowy, wzrokowy, dotykowy\nstarty z różnych pozycji\nzabawy typu „berek”, „wyścigi” na sygnał
