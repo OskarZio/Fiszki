@@ -3,12 +3,11 @@
 #talia: Lekka atletyka – sprinty (kolokwium)
 #przedmiot: wf
 // ---------- ćwiczenia ogólnorozwojowe
-Ćwiczenia ogólnorozwojowe – definicja | ćwiczenia wszechstronnie oddziałujące na cały organizm\nrozwijają podstawowe cechy motoryczne (siła, szybkość, wytrzymałość, gibkość, koordynacja)\nnie są związane z techniką konkretnej dyscypliny\nstosowane m.in. w rozgrzewce
+Ćwiczenia ogólnorozwojowe (wszechstronne) – definicja | inaczej ćwiczenia wszechstronne – działają na cały organizm i wiele grup mięśni\nrozwijają podstawowe cechy motoryczne (siła, szybkość, wytrzymałość, gibkość, koordynacja)\nnie są podobne do techniki konkretnej konkurencji\nbaza treningu (zwłaszcza dzieci i początkujący), stosowane m.in. w rozgrzewce
 Ćwiczenia ogólnorozwojowe – czego NIE robią (pułapka z testu)? | NIE uczą zaawansowanej, specjalistycznej techniki – to rola ćwiczeń specjalnych\nuczą ruchów podstawowych, rozwijają cechy motoryczne, przygotowują organizm do wysiłku
 Podział ćwiczeń w treningu (4 grupy) | wszechstronne (ogólnorozwojowe) – rozwijają cały organizm i podstawowe cechy motoryczne\nukierunkowane – podobne do ruchu docelowego, przygotowują do niego (np. skipy, wieloskoki)\nspecjalne – odtwarzają fragmenty techniki konkurencji (np. starty z bloków, przekazanie pałeczki)\nstartowe – sama konkurencja w warunkach zawodów (bieg na czas, start kontrolny)
 10 ćwiczeń ogólnorozwojowych kończyn dolnych | przysiady\npółprzysiady z wyskokiem\nwypady w przód\nwypady w bok\nwspięcia na palce\nkrążenia bioder\nkrążenia kolan\nkrążenia stóp\nwymachy nóg w przód, w tył i w bok\npajacyki / podskoki obunóż
 10 ćwiczeń ogólnorozwojowych kończyn górnych | krążenia ramion w przód i w tył\nkrążenia przedramion\nkrążenia nadgarstków\nwymachy ramion skrzyżne przed klatką\nramiona w bok – małe krążenia\nodwodzenie ramion w tył (rozciąganie klatki)\npompki\npompki przy ścianie / na kolanach\nprzyciąganie łokcia za głową\nsplecione dłonie – wyprost ramion nad głową
-Rozgrzewka przed sprintem – części | część ogólna: trucht, ćwiczenia ogólnorozwojowe, rozciąganie dynamiczne\nczęść specjalna: skipy, wieloskoki, rytmy, przebieżki, starty
 // ---------- bieg sprinterski
 Fazy biegu na 100 m | 1. start (reakcja i wyjście z bloków)\n2. bieg ze startu – przyspieszenie\n3. bieg po dystansie – maksymalna prędkość\n4. finisz i rzut na metę
 Fazy kroku biegowego | faza podporu – amortyzacja i odbicie\nfaza lotu – noga wymachowa idzie w przód, odbijająca w tył
@@ -16,11 +15,9 @@ Technika biegu sprinterskiego | lądowanie na przedniej części stopy (śródst
 Od czego zależy prędkość biegu? | od długości i częstotliwości kroków
 Błędy w biegu sprinterskim | „siadanie” – biodra nisko\nlądowanie na piętach\npraca ramion w poprzek ciała\nspięte barki, zaciśnięte pięści, napięta twarz\nza krótkie, niepełne odbicie\nza wczesne prostowanie tułowia po starcie
 // ---------- start niski
-Komendy przy starcie niskim | „Na miejsca!” → „Gotów!” → strzał (sygnał)
 Start niski – pozycja „Na miejsca” | stopy w blokach, kolano nogi zakrocznej na ziemi\nręce tuż za linią startu, na szerokość barków, palce w „mostek” (kciuk + palce)\nplecy proste, głowa przedłużeniem tułowia, wzrok w dół\n5 punktów podparcia: 2 dłonie, 2 stopy, kolano
 Start niski – pozycja „Gotów” | unosimy kolano, biodra nieco wyżej niż barki\nciężar ciała przesunięty na ręce\nkąt w kolanie: przednia noga ok. 90°, tylna ok. 120–130°\n4 punkty podparcia: 2 dłonie, 2 stopy\nzawodnik nieruchomy
 Ile punktów podparcia w starcie niskim? | „Na miejsca” – 5 (2 dłonie, 2 stopy, kolano)\n„Gotów” – 4 (2 dłonie, 2 stopy)
-Start niski – po strzale | mocne odepchnięcie obiema nogami (przednia – pełny wyprost)\nenergiczny, naprzemianstronny wymach ramion\ntułów pochylony, prostuje się stopniowo przez pierwsze 20–30 m\nkroki stopniowo się wydłużają
 Ustawienie bloków startowych (3 rodzaje) | normalne (średnie) – najczęstsze\nwydłużone – bloki daleko od siebie\nskrócone (zbite) – bloki blisko siebie\nprzedni blok ok. 1,5–2 stopy za linią, tylny ok. 1 stopę (długość podudzia) dalej
 Nauczanie startu niskiego – kolejność ćwiczeń | 1. start wysoki na sygnał\n2. wybiegi z opadu tułowia\n3. start z przysiadu podpartego\n4. start niski bez bloków\n5. start niski z bloków na komendy\n6. starty na sygnał w parach / na czas
 Błędy startu niskiego | ręce za szeroko lub na linii\nbiodra za wysoko lub za nisko w „Gotów”\nruch przed sygnałem (falstart)\nzbyt szybkie wyprostowanie tułowia\nkrótkie, „drobne” pierwsze kroki albo za długie
@@ -30,12 +27,7 @@ Co decyduje o przekroczeniu mety? | tułów (korpus) – NIE głowa, szyja, ręc
 Nauczanie rzutu na metę | rzut tułowia w marszu, potem w truchcie\nrzut na taśmę po rozbiegu\nfinisz w parach / grupach na sygnał
 // ---------- bieżnia
 Bieżnia stadionu – budowa | 400 m na torze 1\n2 proste i 2 łuki\n6–9 torów, każdy szerokości 1,22 m\nbiegamy przeciwnie do ruchu wskazówek zegara (lewa ręka do środka)\nmeta wspólna – na końcu prostej finiszowej
-Skąd startują biegi? | A – linia mety: 400 m, 400 m pł, 4×100, 4×400 (schodkowo, torami), 800 m (schodkowo), 10 000 m\nB – przedłużenie prostej finiszowej: 100 m, 100 m pł, 110 m pł (10 m dalej) – prosto, bez łuku\nC – początek drugiego łuku: 200 m (schodkowo), 3000 m, 5000 m\nD – koniec pierwszego łuku: 1500 m; tu też linia zejścia dla 800 m i 4×400 m\nmeta zawsze wspólna – koniec prostej finiszowej
-[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 100 m i 110 m pł? | z przedłużenia prostej finiszowej (punkt B) – cały bieg po prostej
-[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 200 m? | z początku drugiego łuku (punkt C), schodkowo, cały bieg torami – łuk + prosta finiszowa
-[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 400 m i sztafety 4×100 / 4×400? | z linii mety (punkt A), schodkowo – jedno pełne okrążenie
-[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 800 m i gdzie schodzą do środka? | start z linii mety (A), schodkowo; po pierwszym łuku linia zejścia (D) – dalej można biec do toru 1
-[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startują biegi 1500, 3000, 5000 i 10 000 m? | 1500 m – koniec pierwszego łuku (D)\n3000 i 5000 m – początek drugiego łuku (C)\n10 000 m – linia mety (A)\nbiegi długie startują z linii łukowej, bez torów
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startują biegi? | A – linia mety: 400 m, 400 m pł, 4×100, 4×400 (schodkowo, torami), 800 m (schodkowo), 10 000 m\nB – przedłużenie prostej finiszowej: 100 m, 100 m pł, 110 m pł (10 m dalej) – prosto, bez łuku\nC – początek drugiego łuku: 200 m (schodkowo), 3000 m, 5000 m\nD – koniec pierwszego łuku: 1500 m; tu też linia zejścia dla 800 m i 4×400 m (dalej można zbiec do toru 1)\nmeta zawsze wspólna – koniec prostej finiszowej
 [obraz: assets/imports/lekkoatletyka/bieznia.webp] Gdzie są strefy zmian w sztafecie 4×100 m? | po każdych 100 m: przy końcu pierwszego łuku, przy końcu prostej przeciwległej i przy końcu drugiego łuku – każda 30 m
 Dlaczego na 200 i 400 m starty są przesunięte? | tory zewnętrzne na łuku są dłuższe – przesunięcie wyrównuje dystans
 // ---------- sztafety
@@ -45,7 +37,6 @@ Pałeczka sztafetowa | rura dł. ok. 28–30 cm, ok. 50 g\nzgubioną podnosi zaw
 Sztafeta 4×100 m – zasady | cały dystans torami\nprzekazanie „bez patrzenia”: odbierający rusza, gdy podający mija znacznik, sygnał „hop”\nbez zmiany ręki: 1. prawa → 2. lewa → 3. prawa → 4. lewa\n1. i 3. biegną łuki (po wewnętrznej), 2. i 4. proste
 Sztafeta 4×400 m – zasady | 1. zmiana i pierwszy łuk 2. zmiany torami, potem zejście do wewnątrz\nprzekazanie „wzrokowe” – odbierający patrzy na podającego\nodbierający ustawiają się w kolejności zawodników
 Techniki przekazania pałeczki | oddolna (z dołu w górę) – pałeczka wkładana od dołu w dłoń\nodgórna (z góry w dół) – odbierający ma dłoń zwróconą w górę, kciuk w bok\nmieszana – łączy obie
-Nauczanie przekazywania pałeczki | przekazywanie w miejscu w szeregu (z sygnałem „hop”)\nw marszu, potem w truchcie\nw biegu w parach\nw strefie zmian z rozbiegiem od znacznika
 // ---------- płotki i niskie przeszkody
 Rytm płotkarski | stała liczba kroków między płotkami – w biegach krótkich 3 kroki\ndo 1. płotka zwykle 8 (lub 7) kroków
 Fazy pokonywania płotka | atak – noga atakująca (wymachowa) prosto w przód, tułów pochylony\nprzeniesienie nogi zakrocznej bokiem, kolano w bok, stopa wywinięta\nlądowanie na przedniej części stopy blisko płotka\nbieg między płotkami
@@ -76,17 +67,15 @@ Błędy przy przekazywaniu pałeczki | odbierający odwraca się i patrzy (w 4×
 // ---------- metodyka biegu, korekta błędów, zabawy, rozgrzewka
 Nauczanie biegu sprinterskiego – kolejność | 1. praca ramion w miejscu (siad, stojąc)\n2. skipy A, B, C w marszu, potem w biegu\n3. wieloskoki, bieg na prostych nogach\n4. przebieżki na 60–80 m na luzie\n5. rytmy – biegi z przyspieszeniem\n6. biegi „z lotu” i starty, potem bieg na czas
 Ćwiczenia korygujące błędy sprintu | „siadanie” (biodra nisko) – skip A, wieloskoki, bieg pod górę\nlądowanie na piętę – bieg na palcach, skip A, krótkie podskoki\nramiona w poprzek – praca ramion w miejscu przed lustrem / w parach\nspięte barki – biegi rozluźniające, „luźne ręce”\nza wczesny wyprost po starcie – wybiegi z opadu tułowia, bieg z oporem (guma)
-Formy zabawowe w nauce sprintu (dzieci) | berek i jego odmiany\nwyścigi na sygnał z różnych pozycji\n„dzień i noc” – na hasło ucieczka lub pogoń\nsztafety z przeszkodami i pałeczką\nwyścigi rzędów / drużyn
-Przykładowa rozgrzewka przed sprintem (ok. 25 min) | 5 min – trucht\n8 min – ćwiczenia ogólnorozwojowe w marszu/truchcie (krążenia, wymachy, wypady)\n5 min – rozciąganie dynamiczne\n5 min – skipy A, B, C, wieloskoki\n2–3 rytmy po 40–60 m i 2–3 starty
+Formy zabawowe w nauce sprintu (dzieci) | berek i jego odmiany\nwyścigi na sygnał z różnych pozycji\n„dzień i noc” – na hasło ucieczka lub pogoń\nwyścigi rzędów / drużyn
+Rozgrzewka przed sprintem – części i przykład (ok. 25 min) | część ogólna: 5 min truchtu, 8 min ćwiczeń ogólnorozwojowych w marszu/truchcie (krążenia, wymachy, wypady), 5 min rozciągania dynamicznego\nczęść specjalna: 5 min skipów A, B, C i wieloskoków, 2–3 rytmy po 40–60 m, 2–3 starty
 
 // ---------- ćwiczenia wszechstronne
-Ćwiczenia wszechstronne – co to? | inaczej ogólnorozwojowe – działają na cały organizm i wiele grup mięśni\nrozwijają siłę, szybkość, wytrzymałość, gibkość i koordynację\nnie są podobne do techniki konkretnej konkurencji\nbaza dla dalszego treningu, zwłaszcza u dzieci i początkujących
 Cele ćwiczeń wszechstronnych | wszechstronny rozwój fizyczny\nprzygotowanie organizmu do wysiłku (rozgrzewka)\nwzmocnienie mięśni i stawów – zapobieganie urazom\nkorekcja postawy\nnauka podstawowych nawyków ruchowych
 Formy ćwiczeń wszechstronnych | ćwiczenia w miejscu i w marszu/truchcie (krążenia, wymachy, skłony, przysiady)\nz przyborami: piłki lekarskie, skakanki, gumy, laski\nw parach (dźwiganie, przepychanie, rozciąganie)\ngry i zabawy ruchowe\ntor przeszkód, obwód stacyjny
 Przykłady ćwiczeń wszechstronnych tułowia | skłony w przód i w bok\nskrętoskłony\nkrążenia tułowia i bioder\nbrzuszki, deska\nłódka (leżąc przodem – unoszenie rąk i nóg)
-Ćwiczenia ukierunkowane w sprincie – przykłady | skipy A, B, C\nwieloskoki, skoki jednonóż\nbieg na prostych nogach\npodbiegi i bieg z oporem\nrzuty piłką lekarską w przód (siła wybuchowa)
 // ---------- przebieg startu niskiego – całość
-Przebieg startu niskiego (po kolei) | 1. „Na miejsca” – stopy w blokach, kolano na ziemi, ręce za linią, 5 punktów podparcia\n2. „Gotów” – biodra w górę nieco wyżej niż barki, ciężar na ręce, 4 punkty podparcia, bez ruchu\n3. strzał – odepchnięcie obiema nogami, ręce odrywają się od ziemi, energiczny wymach ramion\n4. wybieg z bloków – pochylony tułów, pierwsze kroki krótkie i szybkie\n5. bieg ze startu – tułów stopniowo się prostuje, kroki się wydłużają (ok. 20–30 m)
+Przebieg startu niskiego (po kolei) | komendy: „Na miejsca!” → „Gotów!” → strzał\n1. „Na miejsca” – stopy w blokach, kolano na ziemi\n2. „Gotów” – biodra w górę, bez ruchu\n3. strzał – mocne odepchnięcie obiema nogami (przednia – pełny wyprost), ręce odrywają się od ziemi, energiczny wymach ramion\n4. wybieg z bloków – tułów pochylony, pierwsze kroki krótkie i szybkie\n5. bieg ze startu – tułów prostuje się stopniowo przez ok. 20–30 m, kroki się wydłużają
 Która noga w przednim bloku? | zwykle noga silniejsza, odbijająca (ta, z której wygodniej się odbić)
 // ---------- inne rzeczy, które mogą paść
 Dystanse sprinterskie | 60 m (hala), 100 m, 200 m, 400 m\nbiegi przez płotki: 60 m pł (hala), 100 m pł (K), 110 m pł (M), 400 m pł\nsztafety 4×100 i 4×400 m
