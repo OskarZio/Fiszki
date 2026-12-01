@@ -5,7 +5,7 @@
 // ---------- ćwiczenia ogólnorozwojowe
 Ćwiczenia ogólnorozwojowe – definicja | ćwiczenia wszechstronnie oddziałujące na cały organizm\nrozwijają podstawowe cechy motoryczne (siła, szybkość, wytrzymałość, gibkość, koordynacja)\nnie są związane z techniką konkretnej dyscypliny\nstosowane m.in. w rozgrzewce
 Ćwiczenia ogólnorozwojowe – czego NIE robią (pułapka z testu)? | NIE uczą zaawansowanej, specjalistycznej techniki – to rola ćwiczeń specjalnych\nuczą ruchów podstawowych, rozwijają cechy motoryczne, przygotowują organizm do wysiłku
-Podział ćwiczeń w treningu | ogólnorozwojowe – wszechstronne\nukierunkowane – podobne do ruchu docelowego (np. skipy)\nspecjalne – odtwarzają fragmenty techniki konkurencji (np. starty z bloków)
+Podział ćwiczeń w treningu (4 grupy) | wszechstronne (ogólnorozwojowe) – rozwijają cały organizm i podstawowe cechy motoryczne\nukierunkowane – podobne do ruchu docelowego, przygotowują do niego (np. skipy, wieloskoki)\nspecjalne – odtwarzają fragmenty techniki konkurencji (np. starty z bloków, przekazanie pałeczki)\nstartowe – sama konkurencja w warunkach zawodów (bieg na czas, start kontrolny)
 10 ćwiczeń ogólnorozwojowych kończyn dolnych | przysiady\npółprzysiady z wyskokiem\nwypady w przód\nwypady w bok\nwspięcia na palce\nkrążenia bioder\nkrążenia kolan\nkrążenia stóp\nwymachy nóg w przód, w tył i w bok\npajacyki / podskoki obunóż
 10 ćwiczeń ogólnorozwojowych kończyn górnych | krążenia ramion w przód i w tył\nkrążenia przedramion\nkrążenia nadgarstków\nwymachy ramion skrzyżne przed klatką\nramiona w bok – małe krążenia\nodwodzenie ramion w tył (rozciąganie klatki)\npompki\npompki przy ścianie / na kolanach\nprzyciąganie łokcia za głową\nsplecione dłonie – wyprost ramion nad głową
 Rozgrzewka przed sprintem – części | część ogólna: trucht, ćwiczenia ogólnorozwojowe, rozciąganie dynamiczne\nczęść specjalna: skipy, wieloskoki, rytmy, przebieżki, starty
@@ -78,3 +78,21 @@ Nauczanie biegu sprinterskiego – kolejność | 1. praca ramion w miejscu (siad
 Ćwiczenia korygujące błędy sprintu | „siadanie” (biodra nisko) – skip A, wieloskoki, bieg pod górę\nlądowanie na piętę – bieg na palcach, skip A, krótkie podskoki\nramiona w poprzek – praca ramion w miejscu przed lustrem / w parach\nspięte barki – biegi rozluźniające, „luźne ręce”\nza wczesny wyprost po starcie – wybiegi z opadu tułowia, bieg z oporem (guma)
 Formy zabawowe w nauce sprintu (dzieci) | berek i jego odmiany\nwyścigi na sygnał z różnych pozycji\n„dzień i noc” – na hasło ucieczka lub pogoń\nsztafety z przeszkodami i pałeczką\nwyścigi rzędów / drużyn
 Przykładowa rozgrzewka przed sprintem (ok. 25 min) | 5 min – trucht\n8 min – ćwiczenia ogólnorozwojowe w marszu/truchcie (krążenia, wymachy, wypady)\n5 min – rozciąganie dynamiczne\n5 min – skipy A, B, C, wieloskoki\n2–3 rytmy po 40–60 m i 2–3 starty
+
+// ---------- ćwiczenia wszechstronne
+Ćwiczenia wszechstronne – co to? | inaczej ogólnorozwojowe – działają na cały organizm i wiele grup mięśni\nrozwijają siłę, szybkość, wytrzymałość, gibkość i koordynację\nnie są podobne do techniki konkretnej konkurencji\nbaza dla dalszego treningu, zwłaszcza u dzieci i początkujących
+Cele ćwiczeń wszechstronnych | wszechstronny rozwój fizyczny\nprzygotowanie organizmu do wysiłku (rozgrzewka)\nwzmocnienie mięśni i stawów – zapobieganie urazom\nkorekcja postawy\nnauka podstawowych nawyków ruchowych
+Formy ćwiczeń wszechstronnych | ćwiczenia w miejscu i w marszu/truchcie (krążenia, wymachy, skłony, przysiady)\nz przyborami: piłki lekarskie, skakanki, gumy, laski\nw parach (dźwiganie, przepychanie, rozciąganie)\ngry i zabawy ruchowe\ntor przeszkód, obwód stacyjny
+Przykłady ćwiczeń wszechstronnych tułowia | skłony w przód i w bok\nskrętoskłony\nkrążenia tułowia i bioder\nbrzuszki, deska\nłódka (leżąc przodem – unoszenie rąk i nóg)
+Ćwiczenia ukierunkowane w sprincie – przykłady | skipy A, B, C\nwieloskoki, skoki jednonóż\nbieg na prostych nogach\npodbiegi i bieg z oporem\nrzuty piłką lekarską w przód (siła wybuchowa)
+// ---------- przebieg startu niskiego – całość
+Przebieg startu niskiego (po kolei) | 1. „Na miejsca” – stopy w blokach, kolano na ziemi, ręce za linią, 5 punktów podparcia\n2. „Gotów” – biodra w górę nieco wyżej niż barki, ciężar na ręce, 4 punkty podparcia, bez ruchu\n3. strzał – odepchnięcie obiema nogami, ręce odrywają się od ziemi, energiczny wymach ramion\n4. wybieg z bloków – pochylony tułów, pierwsze kroki krótkie i szybkie\n5. bieg ze startu – tułów stopniowo się prostuje, kroki się wydłużają (ok. 20–30 m)
+Która noga w przednim bloku? | zwykle noga silniejsza, odbijająca (ta, z której wygodniej się odbić)
+// ---------- inne rzeczy, które mogą paść
+Dystanse sprinterskie | 60 m (hala), 100 m, 200 m, 400 m\nbiegi przez płotki: 60 m pł (hala), 100 m pł (K), 110 m pł (M), 400 m pł\nsztafety 4×100 i 4×400 m
+Cechy motoryczne ważne w sprincie | szybkość (reakcji, częstotliwości ruchów, lokomocyjna)\nsiła i moc (siła wybuchowa nóg)\nwytrzymałość szybkościowa (zwłaszcza 200–400 m)\nkoordynacja i gibkość
+Rodzaje szybkości | szybkość reakcji – czas od sygnału do ruchu\nszybkość pojedynczego ruchu\nczęstotliwość ruchów (np. kroków)\nwytrzymałość szybkościowa – utrzymanie dużej prędkości
+Źródło energii w sprincie | beztlenowe – ATP i fosfokreatyna (do ok. 10 s), potem glikoliza beztlenowa (kwas mlekowy) – np. 400 m
+400 m przez płotki – płotki | 10 płotków\nM – 91,4 cm, K – 76,2 cm\n45 m do 1. płotka, 35 m między płotkami, 40 m do mety
+Zasady bezpieczeństwa na bieżni | rozgrzewka przed biegami\nnie przebiegać torów, gdy trwa bieg; nie stać na bieżni\nwracać poza torami / torem zewnętrznym\nodpowiednie obuwie, kolce tylko na bieżnię\nprzerwy na odpoczynek między sprintami
+Metoda treningu szybkości | metoda powtórzeniowa – krótkie odcinki (do ok. 60 m) na maksymalnej prędkości, pełny odpoczynek między powtórzeniami
