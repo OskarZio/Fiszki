@@ -120,3 +120,23 @@ Synapsa chemiczna vs elektryczna | chemiczna – przez neuroprzekaźnik, jednoki
 Odruchy bezwarunkowe – cechy i 5 przykładów | wrodzone, niezmienne, wspólne dla gatunku, ośrodek w rdzeniu lub pniu mózgu\nkolanowy, źreniczny, kaszlu/kichania, połykania, cofnięcia ręki od gorącego (też ssania, mrugania)
 Odruchy warunkowe – cechy i 5 przykładów | nabyte przez powtarzanie skojarzenia bodźca obojętnego z bezwarunkowym, ośrodek w korze mózgu, wygasają bez wzmacniania\nślinienie psa na dzwonek (Pawłow), ślinienie na widok/zapach jedzenia, hamowanie na czerwonym świetle, reakcja na dzwonek telefonu/budzik, start na sygnał u sportowca
 Wygasanie odruchu warunkowego | gdy bodziec warunkowy (np. dzwonek) długo nie jest wzmacniany bezwarunkowym (np. jedzeniem), odruch zanika
+// ---------- ściąga na 20 minut – porównania i pułapki
+Porównanie 3 tkanek mięśniowych – kształt komórek | gładka – wrzecionowate\nszkieletowa – długie, cylindryczne włókna\nsercowa – rozgałęzione kardiomiocyty
+Porównanie 3 tkanek mięśniowych – prążkowanie | gładka – brak prążków\nszkieletowa – prążkowana poprzecznie\nsercowa – prążkowana poprzecznie
+Porównanie 3 tkanek mięśniowych – skurcz | gładka – niezależny od woli, powolny\nszkieletowa – zależny od woli, szybki, męczliwy\nsercowa – niezależny od woli, automatyczny, rytmiczny
+Porównanie 3 tkanek mięśniowych – regeneracja | gładka – dobra (komórki się dzielą)\nszkieletowa – ograniczona (komórki satelitarne)\nsercowa – słaba, powstaje blizna
+Porównanie 3 tkanek mięśniowych – występowanie | gładka – ściany naczyń, przewodu pokarmowego, oskrzeli, pęcherza, macicy\nszkieletowa – mięśnie szkieletu\nsercowa – tylko serce
+W której tkance mięśniowej występują wstawki? | tylko w mięśniu sercowym
+Pochodzenie tkanki mięśniowej i nerwowej | mięśniowa – z mezodermy\nnerwowa – z ektodermy
+Wartość potencjału spoczynkowego neuronu | ok. −70 mV (wnętrze komórki ujemne względem zewnątrz)
+Pompa sodowo-potasowa – ile jonów przenosi? | wyrzuca 3 Na⁺ na zewnątrz, wprowadza 2 K⁺ do środka, zużywa ATP
+Synapsa chemiczna – przebieg (po kolei) | impuls dochodzi do zakończenia aksonu\n→ do kolbki wpływa Ca²⁺\n→ pęcherzyki wylewają neuroprzekaźnik do szczeliny (egzocytoza)\n→ neuroprzekaźnik łączy się z receptorami błony postsynaptycznej\n→ depolaryzacja (pobudzenie) albo hiperpolaryzacja (hamowanie)\n→ neuroprzekaźnik zostaje rozłożony lub wraca do kolbki
+Synapsa chemiczna – cechy | przewodzi tylko w jedną stronę\nopóźnienie synaptyczne\nmoże pobudzać lub hamować\nnajczęstsza u człowieka
+Co rozkłada acetylocholinę w synapsie? | enzym acetylocholinoesteraza – dzięki temu sygnał nie trwa bez końca
+Czy komórki glejowe się dzielą? | tak – w przeciwieństwie do neuronów; jest ich też więcej niż neuronów
+Kierunek przewodzenia impulsu w neuronie | dendryt → perykarion (ciało komórki) → akson → zakończenia aksonu
+Kto tworzy mielinę w OUN, a kto w nerwach obwodowych? | OUN – oligodendrocyty\nnerwy obwodowe – komórki Schwanna
+Pułapka: czy prążek A skraca się w czasie skurczu? | NIE – skracają się prążek I i strefa H; prążek A ma stałą długość
+Pułapka: z czego zbudowany jest układ bodźcoprzewodzący serca? | ze zmodyfikowanych komórek mięśnia sercowego – NIE z neuronów
+Pułapka: gdzie leżą jądra we włóknie szkieletowym? | na obwodzie, pod sarkolemą (w gładkiej i sercowej – w środku)
+Układ nerwowy a praca serca | współczulny (i adrenalina) przyspiesza\nprzywspółczulny (nerw błędny, acetylocholina) zwalnia\nskurczów nie wywołuje – tylko reguluje
