@@ -3,76 +3,76 @@
 #talia: Biologia – tkanka nerwowa i mięśniowa (kolokwium)
 #przedmiot: bio
 // ---------- tkanka nerwowa – ogólnie
-Tkanka nerwowa – pochodzenie | ektodermalne (z ektodermy)
-Tkanka nerwowa – z jakich komórek się składa? | z neuronów (komórek nerwowych) i komórek glejowych (neurogleju)
-Budowa neuronu | perykarion (ciało komórki) z jądrem komórkowym\ndendryty – odbierają i przewodzą impuls DO ciała komórki\nakson (neuryt) – przewodzi impuls OD ciała komórki
-Perykarion | ciało komórki nerwowej – zawiera jądro komórkowe i większość organelli
-Dendryt vs akson | dendryty: zwykle liczne, krótkie, rozgałęzione, przewodzą impuls do perykarionu\nakson: zwykle jeden, długi, przewodzi impuls od perykarionu (do innej komórki)
+Tkanka nerwowa – pochodzenie | ektodermalne (z ektodermy – zewnętrznego listka zarodkowego)\nz ektodermy powstaje cewa nerwowa → mózgowie i rdzeń kręgowy
+Tkanka nerwowa – z jakich komórek się składa? | z neuronów (komórek nerwowych) – odbierają, przewodzą i przetwarzają impulsy\nz komórek glejowych (neurogleju) – podpierają, odżywiają i chronią neurony; jest ich więcej niż neuronów\nprawie brak substancji międzykomórkowej
+Budowa neuronu | perykarion (ciało komórki) z jądrem komórkowym\ndendryty – odbierają i przewodzą impuls DO ciała komórki\nakson (neuryt) – przewodzi impuls OD ciała komórki; odchodzi od wzgórka aksonu\nakson często pokryty osłonką mielinową z przewężeniami Ranviera\nna końcu aksonu – rozgałęzienia końcowe z kolbkami synaptycznymi
+Perykarion | ciało komórki nerwowej – zawiera jądro komórkowe i większość organelli\nma dużo siateczki szorstkiej (ciałka Nissla) – intensywna produkcja białek, m.in. neuroprzekaźników\nod niego odchodzą dendryty i akson
+Dendryt vs akson | dendryty: zwykle liczne, krótkie, rozgałęzione, przewodzą impuls do perykarionu; zwiększają powierzchnię odbioru sygnałów\nakson: zwykle jeden, długi (nawet ponad 1 m), przewodzi impuls od perykarionu do innej komórki; może mieć osłonkę mielinową
 // ---------- podział neuronów
-Podział neuronów ze względu na kształt perykarionu (3 przykłady z zajęć) | gwiaździsty\npiramidalny\nkomórka Purkinjego (gruszkowata)
-Gdzie występują komórki Purkinjego? | w korze móżdżku
-Gdzie występują neurony piramidalne? | w korze mózgu
-Podział neuronów ze względu na liczbę wypustek | jednobiegunowe (1 wypustka)\npseudojednobiegunowe (1 wypustka, która się rozdziela – np. czuciowe w zwojach rdzeniowych)\ndwubiegunowe (2 wypustki – np. w siatkówce)\nwielobiegunowe (wiele wypustek – większość, np. ruchowe)
-Podział neuronów ze względu na funkcję | czuciowe (aferentne) – od receptorów do OUN\nruchowe (eferentne) – z OUN do efektorów (mięśni, gruczołów)\npośredniczące (kojarzeniowe, interneurony) – łączą neurony w OUN
+Podział neuronów ze względu na kształt perykarionu (3 przykłady z zajęć) | gwiaździsty – np. neurony ruchowe rdzenia kręgowego\npiramidalny – kora mózgu\nkomórka Purkinjego (gruszkowata) – kora móżdżku, bardzo rozgałęzione dendryty
+Gdzie występują komórki Purkinjego? | w korze móżdżku – mają gruszkowate ciało i bogate, rozgałęzione drzewko dendrytów; odpowiadają za koordynację ruchów
+Gdzie występują neurony piramidalne? | w korze mózgu (np. w korze ruchowej) – mają trójkątne ciało, jeden długi dendryt szczytowy i długi akson
+Podział neuronów ze względu na liczbę wypustek | jednobiegunowe (1 wypustka) – rzadkie, np. fotoreceptory\npseudojednobiegunowe (rzekomojednobiegunowe) – 1 wypustka, która dzieli się w kształt litery T – np. czuciowe w zwojach rdzeniowych\ndwubiegunowe (2 wypustki) – np. siatkówka, nabłonek węchowy\nwielobiegunowe (wiele dendrytów + 1 akson) – najliczniejsze, np. ruchowe, piramidalne
+Podział neuronów ze względu na funkcję | czuciowe (aferentne, dośrodkowe) – od receptorów do OUN\nruchowe (eferentne, odśrodkowe) – z OUN do efektorów (mięśni, gruczołów)\npośredniczące (kojarzeniowe, interneurony) – łączą neurony w OUN; najliczniejsze
 // ---------- neuroglej
-Komórki neurogleju – funkcje | podporowa (rusztowanie dla neuronów)\nodżywcza i ochronna\ntworzą osłonki mielinowe\nwspółtworzą barierę krew–mózg\nusuwają uszkodzone komórki (fagocytoza)
-Rodzaje komórek glejowych w OUN | astrocyty (podpora, odżywianie, bariera krew–mózg)\noligodendrocyty (mielina w OUN)\nmikroglej (obrona – fagocytoza)\nkomórki wyściółki/ependymy (wyściełają komory mózgu i kanał rdzenia)
-Glej w obwodowym układzie nerwowym | komórki Schwanna – tworzą osłonkę mielinową wokół aksonów nerwów obwodowych
+Komórki neurogleju – funkcje | podporowa (rusztowanie dla neuronów)\nodżywcza – pośredniczą między krwią a neuronami\nochronna i obronna – fagocytoza\ntworzą osłonki mielinowe (izolacja, szybsze przewodzenie)\nwspółtworzą barierę krew–mózg\nutrzymują równowagę jonową wokół neuronów\nwypełniają ubytki po uszkodzeniach (blizna glejowa)\nw przeciwieństwie do neuronów – mogą się dzielić
+Rodzaje komórek glejowych w OUN | astrocyty – gwiaździste, najliczniejsze: podpora, odżywianie, bariera krew–mózg\noligodendrocyty – tworzą mielinę w OUN (jedna komórka osłania kilka aksonów)\nmikroglej – najmniejsze, obrona: fagocytoza (makrofagi OUN)\nkomórki wyściółki (ependymy) – wyściełają komory mózgu i kanał rdzenia, udział w wytwarzaniu płynu mózgowo-rdzeniowego
+Glej w obwodowym układzie nerwowym | komórki Schwanna – tworzą osłonkę mielinową wokół aksonów nerwów obwodowych (jedna komórka – jeden odcinek aksonu); pomagają w regeneracji nerwów\nkomórki satelitarne (płaszczowe) – otaczają ciała neuronów w zwojach
 // ---------- przewodzenie impulsu
-Potencjał spoczynkowy – rozkład ładunków na błonie neuronu | na zewnątrz błony ładunek dodatni (+), wewnątrz ujemny (−)\nna zewnątrz więcej jonów Na⁺, wewnątrz więcej K⁺
+Potencjał spoczynkowy – rozkład ładunków na błonie neuronu | na zewnątrz błony ładunek dodatni (+), wewnątrz ujemny (−) – błona spolaryzowana, ok. −70 mV\nna zewnątrz więcej jonów Na⁺, wewnątrz więcej K⁺\nutrzymuje go pompa Na⁺/K⁺ i różna przepuszczalność błony
 Co utrzymuje różnicę stężeń Na⁺ i K⁺ w spoczynku? | pompa sodowo-potasowa (wypompowuje 3 Na⁺ na zewnątrz, wprowadza 2 K⁺ do środka, zużywa ATP)
-Depolaryzacja | otwierają się kanały sodowe → Na⁺ napływa DO komórki → wnętrze staje się dodatnie (+), zewnątrz ujemne (−)
-Repolaryzacja | otwierają się kanały potasowe → K⁺ wypływa NA ZEWNĄTRZ → przywrócenie ładunku: zewnątrz +, wewnątrz −
+Depolaryzacja | bodziec przekracza próg pobudliwości → otwierają się kanały sodowe → Na⁺ napływa DO komórki → wnętrze staje się dodatnie (+), zewnątrz ujemne (−)\nto jest potencjał czynnościowy (impuls); zasada „wszystko albo nic”
+Repolaryzacja | kanały sodowe się zamykają, otwierają się kanały potasowe → K⁺ wypływa NA ZEWNĄTRZ → przywrócenie ładunku: zewnątrz +, wewnątrz −\nw tym czasie okres refrakcji – neuron nie reaguje na kolejny bodziec
 Kolejność zdarzeń przy przewodzeniu impulsu | stan spoczynku → depolaryzacja (napływ Na⁺) → repolaryzacja (wypływ K⁺) → krótka hiperpolaryzacja → powrót do potencjału spoczynkowego\npompa Na⁺/K⁺ cały czas odtwarza różnicę stężeń jonów
-Przewodzenie ciągłe vs skokowe | ciągłe – we włóknach bez mieliny, impuls przesuwa się po całej błonie (wolniej)\nskokowe – we włóknach z osłonką mielinową, impuls „przeskakuje” między przewężeniami Ranviera (szybciej)
+Przewodzenie ciągłe vs skokowe | ciągłe – we włóknach bez mieliny, impuls przesuwa się po całej błonie odcinek po odcinku (wolniej)\nskokowe – we włóknach z osłonką mielinową, impuls „przeskakuje” między przewężeniami Ranviera (dużo szybciej i oszczędniej energetycznie)
 // ---------- synapsa i neuroprzekaźniki
-Synapsa – definicja | miejsce kontaktu i przekazywania impulsu między neuronem a inną komórką (neuronem, mięśniem, gruczołem)
-Budowa synapsy chemicznej | błona presynaptyczna (z pęcherzykami zawierającymi neuroprzekaźnik)\nszczelina synaptyczna\nbłona postsynaptyczna (z receptorami)
-Jak działa synapsa chemiczna? | impuls dociera do zakończenia aksonu → pęcherzyki uwalniają neuroprzekaźnik do szczeliny → łączy się on z receptorami błony postsynaptycznej → zmiana potencjału w komórce odbierającej
+Synapsa – definicja | miejsce kontaktu i przekazywania impulsu między neuronem a inną komórką (neuronem, mięśniem, gruczołem)\nrodzaje: chemiczna (przez neuroprzekaźnik – najczęstsza) i elektryczna (bezpośrednie połączenie)
+Budowa synapsy chemicznej | błona presynaptyczna – zakończenie aksonu (kolbka) z pęcherzykami zawierającymi neuroprzekaźnik i z mitochondriami\nszczelina synaptyczna – wąska przestrzeń między komórkami\nbłona postsynaptyczna – błona komórki odbierającej, z receptorami dla neuroprzekaźnika
+Jak działa synapsa chemiczna? | impuls dociera do zakończenia aksonu → napływ jonów Ca²⁺ do kolbki → pęcherzyki uwalniają neuroprzekaźnik do szczeliny (egzocytoza) → łączy się on z receptorami błony postsynaptycznej → zmiana potencjału w komórce odbierającej (pobudzenie lub hamowanie) → neuroprzekaźnik jest rozkładany przez enzymy lub wraca do kolbki\nprzewodzi tylko w jedną stronę, z opóźnieniem
 Neuroprzekaźniki – co trzeba o nich wiedzieć (charakter chemiczny, nazwa, działanie) | substancje chemiczne przekazujące sygnał w synapsie chemicznej\naminokwasy: glutaminian (pobudza), GABA i glicyna (hamują)\nacetylocholina: pobudza mięśnie szkieletowe (złącze nerwowo-mięśniowe), zwalnia pracę serca\naminy biogenne: dopamina, noradrenalina, adrenalina, serotonina\nneuropeptydy: np. endorfiny
 Synapsa pobudzająca vs hamująca | pobudzająca – depolaryzuje błonę postsynaptyczną (ułatwia powstanie impulsu)\nhamująca – hiperpolaryzuje ją (utrudnia powstanie impulsu)
 // ---------- odruch i łuk odruchowy
-Odruch – definicja | automatyczna, utrwalona i powtarzalna reakcja organizmu na bodziec, zachodząca z udziałem układu nerwowego
-Rodzaje odruchów | bezwarunkowe: wrodzone i niezmienne (np. kolanowy, ssania, mrugania)\nwarunkowe: nabyte przez uczenie się, mogą wygasać (np. ślinienie na dźwięk dzwonka – Pawłow)
-Łuk odruchowy – elementy (po kolei) | receptor → neuron czuciowy (droga dośrodkowa) → ośrodek w OUN (neuron pośredniczący) → neuron ruchowy (droga odśrodkowa) → efektor
-Receptor vs efektor | receptor – odbiera bodziec\nefektor – wykonuje reakcję (mięsień albo gruczoł)
-Łuk odruchowy trójneuronowy – jakie neurony? | czuciowy → pośredniczący → ruchowy
-Łuk dwuneuronowy (monosynaptyczny) – przykład | odruch kolanowy (neuron czuciowy łączy się bezpośrednio z ruchowym)
+Odruch – definicja | automatyczna, utrwalona i powtarzalna reakcja organizmu na bodziec, zachodząca z udziałem układu nerwowego\ndrogą odruchu jest łuk odruchowy
+Rodzaje odruchów | bezwarunkowe: wrodzone, niezmienne, wspólne dla gatunku, ośrodek w rdzeniu lub pniu mózgu (np. kolanowy, źreniczny, kaszlu, ssania, mrugania)\nwarunkowe: nabyte przez uczenie się (skojarzenie bodźca obojętnego z bezwarunkowym), ośrodek w korze mózgu, wygasają bez wzmacniania (np. ślinienie na dźwięk dzwonka – Pawłow, hamowanie na czerwonym świetle)
+Łuk odruchowy – elementy (po kolei) | receptor (odbiera bodziec) → neuron czuciowy (droga dośrodkowa) → ośrodek w OUN (neuron pośredniczący) → neuron ruchowy (droga odśrodkowa) → efektor (mięsień lub gruczoł – wykonuje reakcję)\nprzerwanie dowolnego elementu = brak odruchu
+Receptor vs efektor | receptor – odbiera bodziec i zamienia go na impuls nerwowy (np. receptory w skórze, siatkówce)\nefektor – wykonuje reakcję: mięsień (skurcz) albo gruczoł (wydzielanie)
+Łuk odruchowy trójneuronowy – jakie neurony? | czuciowy → pośredniczący → ruchowy\ntak działa większość odruchów, np. cofnięcie ręki od gorącego
+Łuk dwuneuronowy (monosynaptyczny) – przykład | odruch kolanowy – neuron czuciowy łączy się bezpośrednio z ruchowym (jedna synapsa w rdzeniu), dlatego jest bardzo szybki
 // ---------- tkanka mięśniowa – ogólnie (strona „Tkanka mięśniowa”)
-Tkanka mięśniowa – pochodzenie | z mezodermy
-Tkanka mięśniowa – kształt komórek | komórki są wydłużone – nazywa się je włóknami mięśniowymi
-Tkanka mięśniowa – substancja międzykomórkowa | brak substancji międzykomórkowej\njej funkcje pełni tkanka łączna: łącznotkankowa śródmięsna
-Czym otoczone są włókna mięśniowe? | błoną (blaszką) podstawną
+Tkanka mięśniowa – pochodzenie | z mezodermy (środkowego listka zarodkowego)
+Tkanka mięśniowa – kształt komórek | komórki są wydłużone – nazywa się je włóknami mięśniowymi\nzawierają białka kurczliwe (aktynę i miozynę), dzięki którym mogą się skracać
+Tkanka mięśniowa – substancja międzykomórkowa | brak substancji międzykomórkowej\njej funkcje pełni tkanka łączna: łącznotkankowa śródmięsna (z naczyniami krwionośnymi i nerwami)
+Czym otoczone są włókna mięśniowe? | błoną (blaszką) podstawną – leży na zewnątrz sarkolemy, a wokół niej tkanka łączna – śródmięsna
 Mięsień szkieletowy – osłonki łącznotkankowe od najmniejszej | śródmięsna – otacza pojedyncze włókno mięśniowe\nomięsna – otacza pęczek włókien\nnamięsna – otacza cały mięsień
 Śródmięsna | osłonka z tkanki łącznej otaczająca pojedyncze włókno mięśniowe
 Omięsna | osłonka z tkanki łącznej otaczająca pęczek włókien mięśniowych
 Namięsna | osłonka z tkanki łącznej otaczająca cały mięsień (brzusiec)
 Budowa mięśnia szkieletowego (od całości do najmniejszej części) | mięsień → pęczek włókien → włókno mięśniowe (komórka) → miofibryle → sarkomery (filamenty aktyny i miozyny)
-Sarkomer | podstawowa jednostka kurczliwa włókna mięśniowego – odcinek miofibryli między dwiema liniami Z
+Sarkomer | podstawowa jednostka kurczliwa włókna mięśniowego – odcinek miofibryli między dwiema liniami Z\nzbudowany z filamentów cienkich (aktyna) i grubych (miozyna); w czasie skurczu się skraca
 Rodzaje tkanki mięśniowej gładkiej (wg rozmieszczenia komórek) | jednostkowa (trzewna) – komórki połączone ze sobą, kurczą się razem (ściany narządów wewnętrznych)\nwielojednostkowa – każda komórka unerwiona osobno, kurczy się niezależnie (np. tęczówka, duże naczynia)
 // ---------- tkanka mięśniowa – rodzaje
-Rodzaje tkanki mięśniowej | gładka\npoprzecznie prążkowana szkieletowa\npoprzecznie prążkowana serca (sercowa)
+Rodzaje tkanki mięśniowej | gładka – narządy wewnętrzne, niezależna od woli\npoprzecznie prążkowana szkieletowa – mięśnie szkieletu, zależna od woli\npoprzecznie prążkowana serca (sercowa) – serce, niezależna od woli, automatyczna
 Komórka mięśniowa – nazewnictwo | sarkolema – błona komórkowa\nsarkoplazma – cytoplazma\nsiateczka sarkoplazmatyczna – siateczka śródplazmatyczna\nsarkosomy – mitochondria\nmiofibryle – pęczki białek kurczliwych
-Prążek izotropowy vs anizotropowy | izotropowy (I) – jasny, tylko filamenty cienkie (aktyna)\nanizotropowy (A) – ciemny, filamenty grube (miozyna) zachodzące na cienkie
+Prążek izotropowy vs anizotropowy | izotropowy (I) – jasny, tylko filamenty cienkie (aktyna); przez środek biegnie linia Z; w skurczu się skraca\nanizotropowy (A) – ciemny, filamenty grube (miozyna) zachodzące na cienkie; w skurczu nie zmienia długości
 // ---------- tkanka mięśniowa gładka
-Tkanka mięśniowa gładka – budowa | komórki wrzecionowate, jednojądrzaste, jądro położone centralnie\nbrak prążkowania\ndługość do ok. 500 µm (w macicy w ciąży)
+Tkanka mięśniowa gładka – budowa | komórki wrzecionowate, jednojądrzaste, jądro położone centralnie (wydłużone)\nbrak prążkowania – aktyna i miozyna nie są ułożone regularnie\ndługość do ok. 500 µm (w macicy w ciąży)\nkomórki połączone ze sobą, otoczone blaszką podstawną
 Tkanka mięśniowa gładka – skurcz i unerwienie | skurcz niezależny od woli, powolny i długotrwały\nunerwienie autonomiczne (wegetatywne)\nnie wszystkie włókna są unerwione – pobudzenie przechodzi z komórki na komórkę
 Gdzie występuje tkanka mięśniowa gładka? | w ścianach narządów wewnętrznych: naczynia krwionośne (żyły, tętnice), drogi oddechowe, przewód pokarmowy, drogi moczowe, macica
 Tkanka mięśniowa gładka – regeneracja | dobra – miocyty zachowują zdolność do podziału, podziały zachodzą pod wpływem czynników wzrostu
 // ---------- tkanka mięśniowa serca
 Tkanka mięśniowa serca – budowa | kardiomiocyty – jedno- lub dwujądrzaste, jądro centralnie\nrozgałęzione, prążkowane poprzecznie, zawierają miofibryle\ndługość do ok. 100 µm, średnica ok. 15 µm\npołączone wstawkami
-Wstawki (tkanka mięśniowa serca) | wyspecjalizowane połączenia międzykomórkowe między kardiomiocytami – umożliwiają szybkie przekazanie pobudzenia i skoordynowany skurcz
-Skurcz mięśnia sercowego | niezależny od woli, rytmiczny, automatyczny
-Automatyzm serca – co go zapewnia? | układ bodźcotwórczo-przewodzący serca (własny automatyzm inicjowania skurczów)
-Rola układu nerwowego w pracy serca | tylko reguluje (przyspiesza lub zwalnia) skurcze, ale ich nie wywołuje
+Wstawki (tkanka mięśniowa serca) | wyspecjalizowane połączenia międzykomórkowe między kardiomiocytami – występują tylko w sercu\nmocno spajają komórki i umożliwiają szybkie przekazanie pobudzenia (złącza szczelinowe) → skoordynowany skurcz całego serca
+Skurcz mięśnia sercowego | niezależny od woli, rytmiczny, automatyczny\npraktycznie niemęczliwy – kardiomiocyty mają bardzo dużo mitochondriów
+Automatyzm serca – co go zapewnia? | układ bodźcotwórczo-przewodzący serca (zmodyfikowane komórki mięśnia sercowego): węzeł zatokowo-przedsionkowy (rozrusznik) → węzeł przedsionkowo-komorowy → pęczek Hisa → włókna Purkinjego
+Rola układu nerwowego w pracy serca | tylko reguluje skurcze, ale ich nie wywołuje\nukład współczulny (i adrenalina) przyspiesza, przywspółczulny (nerw błędny) zwalnia
 Tkanka mięśniowa serca – regeneracja | słaba – kardiomiocyty praktycznie nie dzielą się; uszkodzenie (np. zawał) zastępuje blizna łącznotkankowa
 // ---------- tkanka szkieletowa (dopełnienie)
 Tkanka mięśniowa poprzecznie prążkowana szkieletowa – budowa | długie, cylindryczne włókna (syncytia) – wielojądrzaste, jądra na obwodzie pod sarkolemą\nwyraźne poprzeczne prążkowanie
-Tkanka szkieletowa – skurcz i regeneracja | skurcz zależny od woli, szybki i silny, ale męczliwy\nregeneracja ograniczona – dzięki komórkom satelitarnym
+Tkanka szkieletowa – skurcz i regeneracja | skurcz zależny od woli, szybki i silny, ale męczliwy\nunerwienie somatyczne – przez płytkę motoryczną (acetylocholina)\nregeneracja ograniczona – dzięki komórkom satelitarnym; trening powoduje przerost włókien
 Porównanie 3 tkanek mięśniowych – jądra | gładka – 1 jądro centralnie\nsercowa – 1–2 jądra centralnie\nszkieletowa – wiele jąder na obwodzie
 // ---------- krew (kolokwium poprawka)
-Leukocyty – czym się wyróżniają? | zabijają drobnoustroje (obrona organizmu)
-Krzepnięcie krwi – po co? | zapobiega utracie krwi (wykrwawieniu) po uszkodzeniu naczynia
+Leukocyty – czym się wyróżniają? | białe krwinki – mają jądro, nie mają hemoglobiny\nbronią organizm: zabijają drobnoustroje (fagocytoza, przeciwciała)
+Krzepnięcie krwi – po co? | zapobiega utracie krwi (wykrwawieniu) po uszkodzeniu naczynia\nbiorą w nim udział płytki krwi i fibrynogen, który przechodzi w nici fibryny tworzące skrzep
 // ---------- rysunki z zajęć – obrazy z lukami
 [luki: assets/imports/tkanki-nm/purkinje.webp | Neuron (rysunek: komórka Purkinjego)] 28.1,13.4,33.1,14.8=perykarion (ciało komórki); 0.0,62.0,45.0,38.0=jądro komórkowe; 70.0,70.0,30.0,30.0=dendryt
 [luki: assets/imports/tkanki-nm/gladkie.webp | Włókno mięśniowe gładkie] 33.7,17.5,39.3,13.2=sarkoplazma; 41.4,32.9,46.0,14.2=jądro komórkowe; 10.3,75.2,34.9,16.3=sarkolema
