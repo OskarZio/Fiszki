@@ -30,7 +30,13 @@ Co decyduje o przekroczeniu mety? | tułów (korpus) – NIE głowa, szyja, ręc
 Nauczanie rzutu na metę | rzut tułowia w marszu, potem w truchcie\nrzut na taśmę po rozbiegu\nfinisz w parach / grupach na sygnał
 // ---------- bieżnia
 Bieżnia stadionu – budowa | 400 m na torze 1\n2 proste i 2 łuki\n6–9 torów, każdy szerokości 1,22 m\nbiegamy przeciwnie do ruchu wskazówek zegara (lewa ręka do środka)\nmeta wspólna – na końcu prostej finiszowej
-Skąd startują biegi? | 100 m i 100/110 m pł – z przedłużenia prostej finiszowej (prosto, bez łuku)\n200 m – na łuku, przesunięte starty (schodkowo)\n400 m – schodkowo, cały bieg torami\n800 m – schodkowo, po pierwszym łuku zejście do toru 1 (linia zejścia)\nwszystkie kończą się na wspólnej mecie
+Skąd startują biegi? | A – linia mety: 400 m, 400 m pł, 4×100, 4×400 (schodkowo, torami), 800 m (schodkowo), 10 000 m\nB – przedłużenie prostej finiszowej: 100 m, 100 m pł, 110 m pł (10 m dalej) – prosto, bez łuku\nC – początek drugiego łuku: 200 m (schodkowo), 3000 m, 5000 m\nD – koniec pierwszego łuku: 1500 m; tu też linia zejścia dla 800 m i 4×400 m\nmeta zawsze wspólna – koniec prostej finiszowej
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 100 m i 110 m pł? | z przedłużenia prostej finiszowej (punkt B) – cały bieg po prostej
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 200 m? | z początku drugiego łuku (punkt C), schodkowo, cały bieg torami – łuk + prosta finiszowa
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 400 m i sztafety 4×100 / 4×400? | z linii mety (punkt A), schodkowo – jedno pełne okrążenie
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startuje bieg na 800 m i gdzie schodzą do środka? | start z linii mety (A), schodkowo; po pierwszym łuku linia zejścia (D) – dalej można biec do toru 1
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Skąd startują biegi 1500, 3000, 5000 i 10 000 m? | 1500 m – koniec pierwszego łuku (D)\n3000 i 5000 m – początek drugiego łuku (C)\n10 000 m – linia mety (A)\nbiegi długie startują z linii łukowej, bez torów
+[obraz: assets/imports/lekkoatletyka/bieznia.webp] Gdzie są strefy zmian w sztafecie 4×100 m? | po każdych 100 m: przy końcu pierwszego łuku, przy końcu prostej przeciwległej i przy końcu drugiego łuku – każda 30 m
 Dlaczego na 200 i 400 m starty są przesunięte? | tory zewnętrzne na łuku są dłuższe – przesunięcie wyrównuje dystans
 // ---------- sztafety
 Rodzaje sztafet | 4×100 m\n4×400 m\n4×400 m mieszana (2 kobiety + 2 mężczyzn)\n4×200 m, 4×800 m\nsztafeta szwedzka (100+200+300+400 m)
