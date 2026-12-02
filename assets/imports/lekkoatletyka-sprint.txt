@@ -85,3 +85,8 @@ Rodzaje szybkości | szybkość reakcji – czas od sygnału do ruchu\nszybkoś�
 400 m przez płotki – płotki | 10 płotków\nM – 91,4 cm, K – 76,2 cm\n45 m do 1. płotka, 35 m między płotkami, 40 m do mety
 Zasady bezpieczeństwa na bieżni | rozgrzewka przed biegami\nnie przebiegać torów, gdy trwa bieg; nie stać na bieżni\nwracać poza torami / torem zewnętrznym\nodpowiednie obuwie, kolce tylko na bieżnię\nprzerwy na odpoczynek między sprintami
 Metoda treningu szybkości | metoda powtórzeniowa – krótkie odcinki (do ok. 60 m) na maksymalnej prędkości, pełny odpoczynek między powtórzeniami
+// ---------- sędziowanie – równe czasy i zaokrąglanie
+Dwóch zawodników ma ten sam czas (np. 10,12 s) – kto wygrywa? | o miejscu decyduje kolejność przekroczenia mety tułowiem na zdjęciu z fotokomórki (photo finish), a nie sam czas – mogą mieć ten sam czas i różne miejsca\nsędzia fotokomórki porównuje czasy z dokładnością do 0,001 s\njeśli i tak nie da się rozstrzygnąć – remis (ex aequo), to samo miejsce
+Równy czas na miejscu dającym awans do następnej rundy | najpierw porównanie czasów z dokładnością do 0,001 s\njeśli nadal remis – awansują obaj, gdy są wolne tory\njeśli nie ma miejsca – losowanie
+Zaokrąglanie czasów | elektroniczny (fotokomórka) – do 0,01 s, zawsze w górę (10,111 → 10,12)\nręczny (stoper) – do 0,1 s, zawsze w górę (10,11 → 10,2)
+Od kiedy do kiedy liczy się czas biegu? | od błysku/dymu pistoletu (sygnału startera) do chwili, gdy tułów zawodnika przekroczy pionową płaszczyznę bliższej krawędzi linii mety
