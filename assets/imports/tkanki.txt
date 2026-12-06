@@ -8,79 +8,89 @@ Ważne cechy, po których rozpoznajemy tkankę | Czy komórki mają jądro\nile 
 
 // ================= NABŁONEK =================
 Z czego pochodzi tkanka nabłonkowa? | Ze wszystkich trzech listków zarodkowych – żadna inna tkanka tak nie ma.
-Cechy tkanki nabłonkowej | Komórki ściśle ułożone, wielościenne\nbrak lub bardzo mało substancji międzykomórkowej\nleży na błonie podstawnej\nbiegunowość komórek (część szczytowa, np. z rzęskami, i podstawna)\nnieunaczyniona – naczynia dochodzą tylko do błony podstawnej
-Funkcje nabłonków | Ochrona przed różnymi czynnikami\nizolowanie środowisk (np. bariera krew–mózg)\nwchłanianie (układ pokarmowy) i wymiana gazowa (pęcherzyki płucne)\nwydzielanie – robią to tylko komórki nabłonkowe\nodbieranie bodźców – narządy zmysłów, np. kubki smakowe
-Twory dodatkowe nabłonka | Mikrokosmki – zwiększają powierzchnię wchłaniania (np. kosmki jelita)\nrzęski (witki) – zbudowane z mikrotubul, przesuwają np. śluz w układzie oddechowym
+Cechy tkanki nabłonkowej | Komórki ściśle ułożone, wielościenne, połączone połączeniami międzykomórkowymi (np. desmosomy, połączenia zamykające)\nbrak lub bardzo mało substancji międzykomórkowej\nleży na błonie podstawnej\nbiegunowość komórek (część szczytowa, np. z rzęskami, i podstawna)\nnieunaczyniona – odżywia się przez dyfuzję z tkanki łącznej pod błoną podstawną\nbardzo dobra regeneracja
+Funkcje nabłonków | Ochrona przed czynnikami mechanicznymi, chemicznymi i drobnoustrojami (np. naskórek)\nizolowanie środowisk (np. bariera krew–mózg)\nwchłanianie (jelito) i wymiana gazowa (pęcherzyki płucne)\nwydzielanie – nabłonek gruczołowy (śluz, enzymy, hormony, pot)\nodbieranie bodźców – nabłonek zmysłowy, np. kubki smakowe\ntransport – rzęski przesuwają śluz (drogi oddechowe) i komórkę jajową (jajowód)
+Twory dodatkowe nabłonka | Mikrokosmki – wypustki błony komórkowej, zwiększają powierzchnię wchłaniania (rąbek szczoteczkowy jelita, kanaliki nerkowe)\nrzęski (witki) – zbudowane z mikrotubul (układ 9+2), ruchome; przesuwają np. śluz w drogach oddechowych, komórkę jajową w jajowodzie
 Klasyfikacja nabłonków | Według liczby warstw (jednowarstwowy, wielowarstwowy)\nwedług kształtu komórek (płaski, sześcienny, walcowaty)\nwedług funkcji (np. ochronny, wchłaniający, wydzielniczy, zmysłowy)\ndo każdego umieć podać przykład
-Nabłonek jednowarstwowy płaski – przykład | Śródbłonek naczyń, pęcherzyki płucne, opłucna i otrzewna (mezotelium).
-Nabłonek jednowarstwowy sześcienny – przykład | Kanaliki nerkowe, pęcherzyki tarczycy.
-Nabłonek jednowarstwowy walcowaty – przykład | Jelito (z mikrokosmkami), żołądek.
-Nabłonek wielowarstwowy płaski – przykład | Nierogowaciejący – jama ustna, przełyk; rogowaciejący – naskórek (skóra).
+Nabłonek jednowarstwowy płaski – przykład | Śródbłonek naczyń krwionośnych i chłonnych, pęcherzyki płucne, opłucna, otrzewna i osierdzie (międzybłonek – mezotelium), torebka kłębuszka nerkowego.\nFunkcja: wymiana gazów i substancji (cienki – łatwa dyfuzja)
+Nabłonek jednowarstwowy sześcienny – przykład | Kanaliki nerkowe, pęcherzyki tarczycy, przewody wyprowadzające gruczołów, powierzchnia jajnika.\nFunkcja: wydzielanie i wchłanianie
+Nabłonek jednowarstwowy walcowaty – przykład | Jelito (z mikrokosmkami – rąbek szczoteczkowy, komórki kubkowe wydzielające śluz), żołądek, pęcherzyk żółciowy; z rzęskami – jajowód.\nFunkcja: wchłanianie i wydzielanie
+Nabłonek wielowarstwowy płaski – przykład | Nierogowaciejący – jama ustna, przełyk, pochwa, rogówka (wilgotne powierzchnie)\nrogowaciejący – naskórek (skóra), na powierzchni martwe zrogowaciałe komórki z keratyną.\nFunkcja: ochrona przed uszkodzeniami mechanicznymi i wysychaniem
 Śródbłonek – co to i gdzie? | Nietypowy nabłonek jednowarstwowy płaski wyściełający układ krążenia – od serca aż do naczyń włosowatych.
 Śródbłonek – wygląd | [obraz: assets/imports/tkanki-rys/srodblonek.webp] Płaskie komórki o pofałdowanej błonie komórkowej – komórki się zazębiają, żeby połączenie było mocniejsze.
-Nabłonek wielorzędowy | Wygląda jak wielowarstwowy, ale jest jednowarstwowy – wszystkie komórki dotykają błony podstawnej, a jądra leżą na różnych wysokościach\nnp. układ oddechowy (z rzęskami)
-Nabłonek przejściowy | W pęcherzu moczowym\nzmienna (przejściowa) liczba warstw – zależy od rozciągnięcia\nw warstwie szczytowej mogą być komórki dwujądrowe\nbłona komórkowa w części szczytowej jest nieprzepuszczalna („pancerz” przed moczem)
-Regeneracja nabłonka | Bardzo dobra – nabłonek ciągle się odnawia: w ok. 30 dni organizm wymienia wszystkie komórki nabłonka, a nabłonek jelita co ok. 3 dni.
+Nabłonek wielorzędowy | Wygląda jak wielowarstwowy, ale jest jednowarstwowy – wszystkie komórki dotykają błony podstawnej, ale nie wszystkie sięgają powierzchni, a jądra leżą na różnych wysokościach\nnp. drogi oddechowe – tchawica, oskrzela (z rzęskami i komórkami kubkowymi: oczyszcza powietrze)
+Nabłonek przejściowy | W drogach moczowych: pęcherz moczowy, moczowody, miedniczki nerkowe\nzmienna (przejściowa) liczba warstw i kształt komórek – zależy od rozciągnięcia (pusty pęcherz – więcej warstw, pełny – mniej, komórki spłaszczone)\nw warstwie szczytowej duże komórki, często dwujądrowe (komórki parasolowate)\nbłona komórkowa w części szczytowej jest nieprzepuszczalna („pancerz” przed moczem)
+Regeneracja nabłonka | Bardzo dobra – komórki nabłonka ciągle się dzielą i odnawiają: naskórek wymienia się w ok. 4 tygodnie (ok. 30 dni), nabłonek jelita co ok. 3–5 dni.
 Tkanka nabłonkowa żaby – wygląd (rysunek) | [obraz: assets/imports/tkanki-rys/nablonek-zaby.webp] Wielokątne komórki ściśle przylegające do siebie, każda z jednym okrągłym jądrem w środku, wyraźna błona komórkowa.
 
 // ================= KREW =================
 Czym jest krew? | Tkanką łączną płynną – płynna dzięki osoczu, które jest jej substancją międzykomórkową.
-Skład krwi | Osocze – ok. 55%\nelementy morfotyczne – ok. 45% (erytrocyty, leukocyty, trombocyty)
+Skład krwi | Osocze – ok. 55%\nelementy morfotyczne – ok. 45% (erytrocyty, leukocyty, trombocyty); ten udział to hematokryt\nkrwi w organizmie jest ok. 5–6 l (ok. 7–8% masy ciała)
 Czy wszystkie elementy morfotyczne to komórki? | Nie – trombocyty (płytki krwi) to nie komórki, tylko fragmenty cytoplazmy.
 Skład osocza | Woda – 91–92%\nbiałka – 7–8%: albuminy, globuliny, fibrynogen (krzepnięcie krwi)\ninne składniki 1–2%: gazy, jony, produkty przemiany materii, substancje regulacyjne i odżywcze
 Funkcje krwi – transportowe | Przenosi tlen i CO₂\nsubstancje odżywcze (glukoza, aminokwasy, tłuszcze)\nprodukty przemiany materii do wydalenia (np. mocznik)\nhormony\nciepło
 Funkcje krwi – regulacyjne | Utrzymuje stałe pH\nreguluje ilość wody i ciśnienie osmotyczne\nreguluje temperaturę ciała (rozprowadza ciepło)\nkrzepnięcie – zapobiega utracie krwi
 Funkcje krwi – immunologiczne (obronne) | Leukocyty niszczą drobnoustroje (fagocytoza)\nwytwarzanie przeciwciał (limfocyty B)\nniszczenie zmienionych komórek, np. nowotworowych (limfocyty T, NK)
-Erytrocyt – budowa | Dwuwklęsła soczewka (krążek)\nok. 7 µm\nbez jądra i organelli – ma je na początku, ale się ich pozbywa\nna powierzchni antygeny (grupa krwi)\nwypełniony hemoglobiną
-Erytrocyt – czas życia, gdzie powstaje, rola | Żyje ok. 120 dni\npowstaje w czerwonym szpiku kostnym (jak każdy element krwi)\nrola transportera – przenosi tlen
+Erytrocyt – budowa | Dwuwklęsła soczewka (krążek) – duża powierzchnia do wymiany gazów, elastyczny (przechodzi przez naczynia włosowate)\nok. 7–7,5 µm\nbez jądra i organelli – ma je na początku, ale się ich pozbywa (więcej miejsca na hemoglobinę, nie zużywa tlenu, który przenosi)\nna powierzchni antygeny (grupa krwi AB0, Rh)\nwypełniony hemoglobiną
+Erytrocyt – czas życia, gdzie powstaje, rola | Żyje ok. 120 dni, potem jest rozkładany w śledzionie i wątrobie\npowstaje w czerwonym szpiku kostnym (jak każdy element krwi); wytwarzanie pobudza erytropoetyna z nerek\nrola transportera – przenosi tlen (i część CO₂)
 Erytrocyty – ilość | U mężczyzn ok. 4,5–5,5 mln w 1 µl krwi, u kobiet ok. 4–5 mln w 1 µl – to najliczniejsze komórki krwi.
 Erytrocyty żaby a ssaka | [obraz: assets/imports/tkanki-rys/erytrocyty-zaby.webp] Erytrocyty żaby są owalne i MAJĄ jądro; erytrocyty ssaka są okrągłe (dwuwklęsłe) i NIE mają jądra.
-Hemoglobina – co to? | Białko oddechowe i barwnik krwi – ok. 90% masy erytrocytu.
-Budowa hemoglobiny | Część białkowa – globina\nczęść niebiałkowa – hem, zawierający żelazo (Fe²⁺)
+Hemoglobina – co to? | Białko oddechowe i barwnik krwi (nadaje czerwony kolor) – ok. 90% suchej masy erytrocytu.\nNorma we krwi: kobiety ok. 12–16 g/dl, mężczyźni ok. 14–18 g/dl
+Budowa hemoglobiny | Część białkowa – globina (4 łańcuchy: u dorosłych 2α + 2β)\nczęść niebiałkowa – 4 hemy, każdy z atomem żelaza (Fe²⁺)\njedna cząsteczka wiąże 4 cząsteczki O₂
 Połączenia hemoglobiny z gazami | Nietrwale – z tlenem i z CO₂ (dlatego może je oddawać)\ntrwale – z tlenkiem węgla (czad) → karboksyhemoglobina (zatrucie)
 Rodzaje hemoglobiny i jej znaczenie | HbA – u dorosłych (2α + 2β)\nHbF – płodowa, mocniej wiąże tlen (pobiera go od matki)\nHbA₂ – mała ilość u dorosłych\nformy: oksyhemoglobina (z O₂), karbaminohemoglobina (z CO₂), karboksyhemoglobina (z czadem – trwała), methemoglobina (Fe³⁺ – nie przenosi O₂)\nznaczenie: transport tlenu z płuc do tkanek\ntransport CO₂ z tkanek do płuc\nbufor – utrzymuje stałe pH krwi
 Leukocyty – cechy ogólne | [obraz: assets/imports/tkanki-rys/krew-ssaka.webp] Heterogenna (zróżnicowana) grupa kulistych komórek z jądrem; dzielimy je na granulocyty i agranulocyty.
-Granulocyty – cechy | Ziarnistości w cytoplazmie\nnietypowe, segmentowane jądro\nkrótko żyją (dni)\nneutrofile, eozynofile, bazofile
-Agranulocyty – cechy | Jądro w całości (niepodzielone), bardzo duże\nmogą się dzielić\nżyją długo\nlimfocyty i monocyty
-Neutrofil | 50–75% wszystkich białych krwinek\nśrednica ok. 12 µm\njądro segmentowane (kilka płatów)\nfunkcja: fagocytoza bakterii
-Eozynofil | Kwasochłonny, max. 5% białych krwinek\nok. 14 µm\njądro dwupłatowe\nfunkcja: fagocytoza i niszczenie larw pasożytów
-Bazofil | Zasadochłonny, do 1% białych krwinek\nok. 12 µm\njądro segmentowane, zasłonięte ziarnistościami\nfunkcja: wydziela heparynę (przeciwzakrzepowo) i histaminę
+Granulocyty – cechy | Ziarnistości w cytoplazmie\nnietypowe, segmentowane (płatowate) jądro\nkrótko żyją (kilka dni)\nnie dzielą się\nneutrofile, eozynofile, bazofile (nazwy od barwienia ziarnistości)
+Agranulocyty – cechy | Brak ziarnistości w cytoplazmie\njądro w całości (niepodzielone), bardzo duże\nmogą się dzielić (limfocyty)\nżyją długo (limfocyty pamięci – nawet lata)\nlimfocyty i monocyty
+Neutrofil | Obojętnochłonny, najliczniejsze białe krwinki – 50–70%\nśrednica ok. 10–12 µm\njądro segmentowane (2–5 płatów)\nfunkcja: fagocytoza bakterii – pierwsze przybywają do miejsca zakażenia, martwe tworzą ropę
+Eozynofil | Kwasochłonny (ziarnistości barwią się eozyną na czerwono), 1–5% białych krwinek\nok. 12–14 µm\njądro dwupłatowe (okulary)\nfunkcja: niszczenie pasożytów (larw), udział w reakcjach alergicznych – liczba rośnie przy alergii i pasożytach
+Bazofil | Zasadochłonny (ziarnistości barwią się na granatowo), do 1% białych krwinek – najmniej liczne\nok. 10–12 µm\njądro segmentowane, zasłonięte ziarnistościami\nfunkcja: wydziela heparynę (przeciwzakrzepowo) i histaminę (rozszerza naczynia – reakcje alergiczne, stan zapalny)
 Limfocyty – wygląd | 25–30% leukocytów\nmałe ok. 8 µm albo duże ok. 15 µm\nduże okrągłe jądro, cytoplazma zepchnięta na brzeg (wąski rąbek)\npołowa krąży we krwi, połowa osiada w narządach
-Rodzaje limfocytów i ich rola | Limfocyty T – odpowiedź typu komórkowego (np. niszczą komórki nowotworowe)\nlimfocyty B (szpikozależne) – odpowiedź swoista humoralna, na konkretny antygen (przeciwciała)\nlimfocyty NK (natural killers) – niszczą zmienione komórki
-Monocyty | 4–8% leukocytów\nnajwiększe komórki krwi (ok. 20 µm i więcej)\nduże jądro (nerkowate)\nsą prekursorami makrofagów
-Płytki krwi (trombocyty) | 2–4 µm\nfragmenty cytoplazmy (nie komórki), bez jądra, bezkształtne\nbiorą udział w krzepnięciu krwi
-Hemopoeza | Powstawanie składników krwi (w czerwonym szpiku kostnym); wszystkie powstają z hemocytoblastu – komórki macierzystej.
+Rodzaje limfocytów i ich rola | Limfocyty T (grasiczozależne) – odpowiedź typu komórkowego (np. niszczą komórki zakażone wirusem i nowotworowe, pomocnicze T sterują odpornością)\nlimfocyty B (szpikozależne) – odpowiedź swoista humoralna: zamieniają się w plazmocyty, które wytwarzają przeciwciała na konkretny antygen\nlimfocyty NK (natural killers) – niszczą zmienione komórki bez wcześniejszego kontaktu (odporność nieswoista)
+Monocyty | 2–8% leukocytów\nnajwiększe komórki krwi (ok. 15–20 µm)\nduże jądro nerkowate (fasolkowate)\nkrążą we krwi 1–3 dni, potem wychodzą do tkanek i stają się makrofagami (fagocytoza, prezentowanie antygenów)
+Płytki krwi (trombocyty) | 2–4 µm\nfragmenty cytoplazmy megakariocytów (dużych komórek szpiku) – nie komórki, bez jądra, bezkształtne\n150–400 tys. w 1 µl krwi, żyją ok. 7–10 dni\nbiorą udział w krzepnięciu krwi – tworzą czop płytkowy i uwalniają czynniki krzepnięcia
+Hemopoeza | Powstawanie składników krwi – w czerwonym szpiku kostnym (u dorosłych głównie w kościach płaskich: mostek, miednica, żebra, kręgi); wszystkie powstają z hemocytoblastu – komórki macierzystej.\nLimfocyty dojrzewają też w narządach limfatycznych (T w grasicy)
 
 // ================= TKANKA ŁĄCZNA =================
-Tkanka łączna – cechy | Pochodzi z mezodermy\nma obfitą substancję międzykomórkową\nkomórek jest stosunkowo mało
+Tkanka łączna – cechy | Pochodzi z mezodermy (z mezenchymy)\nma obfitą substancję międzykomórkową (istota podstawowa + włókna)\nkomórek jest stosunkowo mało\nzwykle unaczyniona (wyjątek: chrząstka)\nfunkcje: łączy i podpiera inne tkanki, odżywia, chroni, magazynuje (tłuszcz), transportuje (krew), broni (makrofagi)
 Substancja międzykomórkowa tkanki łącznej | Istota podstawowa – bezpostaciowy żel\nwłókna: kolagenowe, sprężyste, srebrochłonne
-Włókna kolagenowe | Są we wszystkich tkankach łącznych; nadają wytrzymałość.
+Włókna kolagenowe | Zbudowane z kolagenu (najczęstsze białko w organizmie)\nsą we wszystkich tkankach łącznych\ngrube, nierozgałęzione, prawie nierozciągliwe – nadają wytrzymałość na rozciąganie\nnp. ścięgna, więzadła, skóra właściwa, kości
 Włókna sprężyste | Zbudowane z elastyny (białko)\nbiegną w różnych kierunkach, są obok kolagenowych\nodporne na gotowanie\nw strunach głosowych, skórze, małżowinie usznej
-Włókna srebrochłonne | Też zbudowane z kolagenu\npodpora dla komórek – tworzą zrąb (rusztowanie) narządów
-Rodzaje tkanki łącznej | Właściwa: luźna, zbita (np. ścięgna), tłuszczowa, siateczkowa\nszkieletowa: chrzęstna i kostna\npłynna: krew i chłonka
+Włókna srebrochłonne | Cienkie włókna z kolagenu (typu III), tworzące siateczkę; barwią się solami srebra\npodpora dla komórek – tworzą zrąb (rusztowanie) narządów: śledziona, węzły chłonne, wątroba, szpik
+Rodzaje tkanki łącznej | Właściwa: luźna (wiotka – wypełnia przestrzenie między narządami), zbita (np. ścięgna, więzadła, skóra właściwa), tłuszczowa, siateczkowa (zrąb narządów)\nszkieletowa (oporowa): chrzęstna i kostna\npłynna: krew i chłonka
+
+Komórki tkanki łącznej właściwej | fibroblasty – wytwarzają włókna i istotę podstawową (najliczniejsze)
+makrofagi – fagocytoza
+komórki tuczne – wydzielają heparynę i histaminę
+plazmocyty – wytwarzają przeciwciała
+adipocyty – komórki tłuszczowe
+Tkanka tłuszczowa żółta vs brunatna | żółta (biała) – komórki z jedną dużą kroplą tłuszczu, jądro zepchnięte na brzeg (sygnet); magazyn energii, izolacja cieplna, ochrona narządów
+brunatna – wiele małych kropli tłuszczu i dużo mitochondriów; wytwarza ciepło (noworodki, okolica karku i łopatek)
 
 // ================= CHRZĄSTKA =================
-Tkanka chrzęstna – cechy | Sztywna i sprężysta\nbierze udział w kostnieniu\nnie jest unaczyniona
+Tkanka chrzęstna – cechy | Sztywna i sprężysta, odporna na nacisk\nbierze udział w kostnieniu (model przyszłej kości)\nnie jest unaczyniona ani unerwiona – odżywia się przez dyfuzję z ochrzęstnej (błony z tkanki łącznej, która ją pokrywa)\nkomórek mało, dużo substancji międzykomórkowej
 Komórki tkanki chrzęstnej | Chondroblasty – chrząstkotwórcze (budują chrząstkę)\nchondrocyty – dojrzałe komórki, zawsze w jamce chrzęstnej\nchondroklasty – chrząstkogubne (rozkładają chrząstkę)
 Grupa izogeniczna | Kilka chondrocytów powstałych z jednego chondroblastu, leżących razem.
 Substancja międzykomórkowa chrząstki | Włókna kolagenowe (i sprężyste w chrząstce sprężystej) + istota podstawowa.
-Chrząstka szklista | [obraz: assets/imports/tkanki-rys/chrzastka-szklista.webp] W okresie embrionalnym (szkielet zarodka), potem na powierzchni stawów\nwidać głównie grupy izogeniczne chondrocytów w jamkach
-Chrząstka sprężysta | [obraz: assets/imports/tkanki-rys/chrzastka-sprezysta.webp] Elastyczna\nucho zewnętrzne (małżowina), krtań\nmałe grupy izogeniczne (najczęściej 2 chondrocyty) albo 1 chondrocyt\ngęsta sieć włókien sprężystych
-Chrząstka włóknista | [obraz: assets/imports/tkanki-rys/chrzastka-wloknista.webp] Najbardziej wytrzymała\nwięzadła, krążki międzykręgowe (dyski), spojenie łonowe, staw skroniowo-żuchwowy\nwłókna kolagenowe w pęczkach, biegną równolegle, chondrocyty między nimi
-Regeneracja chrząstki | Słaba – chrząstka raczej się degeneruje (nie ma naczyń).
+Chrząstka szklista | [obraz: assets/imports/tkanki-rys/chrzastka-szklista.webp] Najczęstsza; w okresie embrionalnym tworzy szkielet zarodka\nu dorosłych: powierzchnie stawowe, chrząstki żebrowe, nos, tchawica i oskrzela, większość krtani, chrząstka nasadowa (wzrost kości na długość)\nwidać głównie grupy izogeniczne chondrocytów w jamkach, włókien kolagenowych nie widać (macierz gładka, szklista)
+Chrząstka sprężysta | [obraz: assets/imports/tkanki-rys/chrzastka-sprezysta.webp] Elastyczna – po zgięciu wraca do kształtu\nmałżowina uszna, przewód słuchowy zewnętrzny, nagłośnia (krtań)\nmałe grupy izogeniczne (najczęściej 2 chondrocyty) albo 1 chondrocyt\ngęsta sieć włókien sprężystych
+Chrząstka włóknista | [obraz: assets/imports/tkanki-rys/chrzastka-wloknista.webp] Najbardziej wytrzymała na nacisk i rozciąganie\nkrążki międzykręgowe (dyski), spojenie łonowe, łąkotki, przyczepy więzadeł i ścięgien, staw skroniowo-żuchwowy\nwłókna kolagenowe w grubych pęczkach, biegną równolegle, chondrocyty w rzędach między nimi\nnie ma ochrzęstnej
+Regeneracja chrząstki | Słaba – nie ma naczyń, chondrocyty dzielą się bardzo wolno; uszkodzenia (np. chrząstki stawowej) zwykle się nie odbudowują, tylko degenerują (zwyrodnienie stawów)
 Co rysujemy w chrząstce? | Chondrocyt (z jądrem) w jamce chrzęstnej\ngrupa izogeniczna\nw sprężystej – sieć włókien sprężystych\nw włóknistej – równoległe pęczki włókien kolagenowych
 
 // ================= KOŚĆ =================
-Tkanka kostna – cechy | Sole mineralne w substancji międzykomórkowej dają trwałość (twardość)\nobficie unaczyniona i unerwiona\ntworzy szkielet, w kościach jest szpik kostny
-Substancja międzykomórkowa kości | Część organiczna – głównie włókna kolagenowe (elastyczność)\nczęść nieorganiczna – sole mineralne, głównie fosforany wapnia (twardość)
+Tkanka kostna – cechy | Najtwardsza tkanka łączna – sole mineralne w substancji międzykomórkowej dają twardość, kolagen sprężystość\nobficie unaczyniona i unerwiona\ntworzy szkielet (podpora, ochrona narządów, przyczep mięśni), magazyn wapnia i fosforu, w kościach jest szpik kostny (krwiotwórczy)
+Substancja międzykomórkowa kości | Część organiczna (ok. 1/3) – głównie włókna kolagenowe → sprężystość, elastyczność\nczęść nieorganiczna (ok. 2/3) – sole mineralne, głównie fosforany wapnia (hydroksyapatyt) → twardość\nu dzieci więcej części organicznej (kości giętkie), u starszych więcej mineralnej (kości kruche)
 Okostna | Błona pokrywająca kość z zewnątrz; ma dużo komórek kościotwórczych (osteoblastów), naczynia i nerwy\nodżywia kość, odpowiada za wzrost na grubość i gojenie złamań
-Komórki tkanki kostnej | Osteoblasty – kościotwórcze (budują kość)\nosteocyty – dojrzałe, zawsze tylko 1 w jamce kostnej, łączą się kanalikami kostnymi wypustkami cytoplazmatycznymi\nosteoklasty – rozkładają kość (jak makrofagi), mogą mieć kilka jąder
-Kość zbita – budowa | [obraz: assets/imports/tkanki-rys/kosc-zbita.webp] Zbudowana z osteonów\nosteon: kanał Haversa w środku + blaszki kostne systemowe ułożone wokół niego\nmiędzy blaszkami osteocyty w jamkach kostnych\nmiędzy osteonami blaszki międzysystemowe
+Komórki tkanki kostnej | Osteoblasty – kościotwórcze (wytwarzają substancję międzykomórkową), leżą na powierzchni kości\nosteocyty – dojrzałe (z osteoblastów), zawsze tylko 1 w jamce kostnej, łączą się ze sobą wypustkami w kanalikach kostnych\nosteoklasty – rozkładają kość (jak makrofagi, pochodzą z monocytów), duże, wielojądrzaste
+Kość zbita – budowa | [obraz: assets/imports/tkanki-rys/kosc-zbita.webp] Zbudowana z osteonów (systemów Haversa)\nosteon: kanał Haversa w środku + koncentryczne blaszki kostne systemowe wokół niego\nmiędzy blaszkami osteocyty w jamkach kostnych, połączone kanalikami\nmiędzy osteonami blaszki międzysystemowe\nkanały Haversa łączą kanały Volkmanna (poprzeczne)
 Kanał Haversa | Kanał w środku osteonu – biegną w nim naczynia krwionośne i nerwy.
-Kość gąbczasta | Zbudowana z beleczek kostnych, między nimi szpik; jest w nasadach kości długich i wnętrzu kości płaskich.
+Kość gąbczasta | Zbudowana z beleczek kostnych (bez osteonów), ułożonych zgodnie z liniami obciążeń; między nimi czerwony szpik kostny\nw nasadach kości długich i wnętrzu kości płaskich (mostek, kości czaszki, miednica) i krótkich (kręgi)
 Kość zbita a gąbczasta | Zbita – lita, z osteonami, w trzonach i na powierzchni kości; gąbczasta – beleczki, lżejsza, ze szpikiem w środku.
 Regeneracja kości | Dobra – kość ciągle się przebudowuje (osteoklasty rozkładają, osteoblasty budują); złamanie goi się dzięki okostnej: krwiak → kostnina → przebudowa w kość.
-Kość a gospodarka wapniem | Kość to magazyn wapnia (ok. 99% wapnia w organizmie)\ngdy wapnia we krwi jest mało – osteoklasty uwalniają go z kości (parathormon)\ngdy dużo – wapń jest odkładany w kości (kalcytonina)
+Kość a gospodarka wapniem | Kość to magazyn wapnia (ok. 99% wapnia w organizmie) i fosforu\ngdy wapnia we krwi jest mało – parathormon (przytarczyce) pobudza osteoklasty, które uwalniają wapń z kości\ngdy dużo – kalcytonina (tarczyca) hamuje osteoklasty i wapń jest odkładany w kości\nwitamina D zwiększa wchłanianie wapnia w jelicie
+Kostnienie – rodzaje | na podłożu łącznym (bezpośrednie) – kości płaskie czaszki, obojczyk
+na podłożu chrzęstnym (pośrednie) – większość kości: najpierw model z chrząstki szklistej, potem zastępowany kością; wzrost na długość dzięki chrząstce nasadowej
 Co rysujemy w kości zbitej? | Osteon\nkanał Haversa\nblaszki kostne systemowe\nosteocyty w jamkach kostnych\nblaszki kostne międzysystemowe
 
 // ================= ROZPOZNAWANIE – rysunki z zajęć =================
