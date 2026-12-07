@@ -12,7 +12,7 @@ const fmt = s => esc(s).replace(/\n/g, '<br>');
 const MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-const APP_VERSION = '408';   // podbijaj razem z CACHE w sw.js
+const APP_VERSION = '409';   // podbijaj razem z CACHE w sw.js
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -325,7 +325,8 @@ const inDays = n => n === 0 ? 'dziś' : n === 1 ? 'jutro' : `za ${n} dni`;
 function examCardHTML(d) {
   const e = examInfo(d);
   if (!e) return `<details class="exam-set"><summary>🎓 Mam egzamin / kolokwium z tej talii</summary>
-    <label class="field"><span>Data egzaminu</span><input type="date" data-exam="${d.id}" min="${new Date().toISOString().slice(0, 10)}"></label>
+    <label class="field"><span>Data egzaminu</span><input type="date" id="exam-in-${d.id}" min="${new Date().toISOString().slice(0, 10)}"></label>
+    <button class="primary block" data-act="exam-set" data-id="${d.id}" style="margin-bottom:8px">✓ Zapisz datę egzaminu</button>
     <p class="small muted">Aplikacja rozłoży nowe fiszki tak, żebyś zdążył, a każda karta wróci na powtórkę dzień przed egzaminem.</p></details>`;
   if (e.past) return `<div class="exam-box past"><span>🎓 Egzamin był ${fmtDay(e.date)}.</span><button class="sm" data-act="exam-clear" data-id="${d.id}">Usuń datę</button></div>`;
   const pct = e.total ? Math.round(e.learned / e.total * 100) : 0;
@@ -2098,6 +2099,7 @@ const ACTIONS = {
     SESSION.editHint = false; SESSION.hintDraft = null; SESSION.hint = true; toast(n.hint || n.hintImg ? '💡 Skojarzenie zapisane' : 'Usunięto skojarzenie', 1600); render();
   },
   'exam-mock': el => { const id = el.dataset.id, ids = shuffle(S.cards.filter(c => c.deckId === id && !c.sus && c.srs.state !== 'new').map(c => c.id)).slice(0, 20); if (!ids.length) return; SESSION = null; go(`#/study/${id}/type?cram=list&ids=${ids.join(',')}`); },
+  'exam-set': el => { const d = deckById(el.dataset.id), v = document.getElementById('exam-in-' + el.dataset.id)?.value; if (!d) return; if (!v) return toast('Najpierw wybierz datę'); d.exam = v; touch(d); save(); toast('🎓 Plan nauki do egzaminu gotowy'); render(); },
   'exam-clear': el => { const d = deckById(el.dataset.id); if (!d) return; delete d.exam; touch(d); save(); render(); },
   'pt-toggle': el => { const s = SESSION; if (!s?.pts) return; const i = +el.dataset.i; s.pts.has(i) ? s.pts.delete(i) : s.pts.add(i); render(); },
   'cram-img': el => { const d = el.dataset.id || 'all'; SESSION = null; dropSess(); go(`#/study/${d}/flip?cram=img`); },
