@@ -1,0 +1,101 @@
+// Anatomia – układ ruchu: szkielet. Jedna fiszka = jeden fakt.
+#fiszki
+#talia: Anatomia – układ ruchu: szkielet
+#przedmiot: med
+// ---------- układ ruchu
+Do czego służy układ ruchu? | Umożliwia poruszanie się, utrzymanie postawy i wykonywanie ruchów.
+Co jest bierną częścią układu ruchu? | Szkielet.
+Co jest czynną częścią układu ruchu? | Mięśnie szkieletowe – kurczą się i pociągają kości.
+// ---------- budowa szkieletu
+Z czego zbudowany jest szkielet? | Z kości, chrząstek i połączeń między kośćmi.
+Ile kości ma dorosły człowiek? | Około 206 (liczba może się nieco różnić, np. przez dodatkowe małe kości).
+// ---------- funkcje szkieletu
+Na czym polega podporowa funkcja szkieletu? | Szkielet nadaje ciału kształt i jest jego rusztowaniem.
+Na czym polega ochronna funkcja szkieletu? | Kości osłaniają narządy wewnętrzne, np. czaszka chroni mózg.
+Co chroni kręgosłup? | Rdzeń kręgowy.
+Co chroni klatka piersiowa? | Serce i płuca.
+Co chroni czaszka? | Mózg.
+Na czym polega ruchowa funkcja szkieletu? | Kości działają jak dźwignie poruszane skurczami mięśni.
+Na czym polega krwiotwórcza funkcja szkieletu? | W czerwonym szpiku kostnym powstają erytrocyty, leukocyty i płytki krwi.
+Na czym polega magazynująca funkcja szkieletu? | Kości magazynują sole wapnia i fosforu i uwalniają je do krwi w razie potrzeby.
+// ---------- budowa kości
+Co nadaje kościom twardość? | Sole mineralne.
+Co nadaje kościom sprężystość? | Substancje organiczne, głównie kolagen.
+Tkanka kostna zbita – gdzie występuje? | Tworzy twardą, zewnętrzną część kości; jest gruba w trzonach kości długich.
+Tkanka kostna gąbczasta – gdzie występuje? | W nasadach kości długich i wewnątrz kości płaskich.
+Jaką zaletę daje beleczkowa budowa kości gąbczastej? | Wytrzymałość przy małej masie.
+Co to jest okostna? | Błona pokrywająca powierzchnię kości (poza miejscami pokrytymi chrząstką).
+Co zawiera okostna? | Naczynia krwionośne i nerwy.
+Jaka jest funkcja okostnej? | Odżywia kość, odpowiada za jej regenerację i przyrost na grubość.
+Jaka jest funkcja szpiku czerwonego? | Wytwarza komórki krwi.
+Z czego zbudowany jest głównie szpik żółty? | Z tkanki tłuszczowej – stanowi zapas energii.
+Co dzieje się ze szpikiem czerwonym u dorosłych? | Część szpiku czerwonego zostaje zastąpiona szpikiem żółtym.
+Gdzie znajduje się chrząstka stawowa? | Pokrywa końce kości w stawie.
+Jaka jest funkcja chrząstki stawowej? | Zmniejsza tarcie i amortyzuje.
+// ---------- kształty kości
+Przykład kości długiej | Kość udowa (też kość ramienna).
+Przykład kości krótkiej | Kości nadgarstka.
+Przykład kości płaskiej | Łopatka (też mostek, kości sklepienia czaszki).
+Przykład kości różnokształtnej | Kręg.
+Z czego zbudowana jest kość długa? | Z trzonu i dwóch nasad.
+Jaka tkanka przeważa w trzonie kości długiej? | Tkanka kostna zbita.
+Jaka tkanka przeważa w nasadach kości długiej? | Tkanka kostna gąbczasta.
+// ---------- połączenia kości
+Połączenie nieruchome – cecha | Kości są ściśle ze sobą połączone, bez ruchu.
+Przykład połączenia nieruchomego | Szwy czaszki (chronią mózg).
+Połączenie półruchome – cecha | Kości łączy chrząstka lub tkanka łączna; możliwe są niewielkie ruchy.
+Przykład połączenia półruchomego | Trzony kręgów połączone krążkami międzykręgowymi.
+Jak inaczej nazywa się połączenia ruchome kości? | Stawy.
+Czym pokryte są końce kości w stawie? | Chrząstką stawową.
+Co otacza staw? | Torebka stawowa.
+Co znajduje się w jamie stawowej? | Maź stawowa.
+Jaka jest funkcja mazi stawowej? | Zmniejsza tarcie.
+Jaka jest funkcja więzadeł? | Łączą kości i ograniczają nadmierne ruchy w stawie.
+Jaki ruch umożliwia staw zawiasowy? | Zginanie i prostowanie.
+Przykład stawu zawiasowego | Staw łokciowy (też kolanowy).
+Jaki ruch umożliwia staw kulisty? | Ruch w wielu kierunkach.
+Przykład stawu kulistego | Staw ramienny (też biodrowy).
+Jaki ruch umożliwia staw obrotowy? | Obracanie – np. obracanie głowy.
+Gdzie znajduje się staw obrotowy umożliwiający obracanie głowy? | Między 1. a 2. kręgiem szyjnym.
+// ---------- czaszka
+Z jakich części składa się czaszka? | Z mózgoczaszki i trzewioczaszki.
+Jaka jest funkcja mózgoczaszki? | Chroni mózg.
+Jaka jest funkcja trzewioczaszki? | Jest rusztowaniem twarzy i osłania początek układu oddechowego i pokarmowego.
+Jak połączone są kości czaszki? | Nieruchomymi szwami.
+Która kość czaszki jest ruchoma? | Żuchwa.
+// ---------- kręgosłup
+Ile kręgów szyjnych ma kręgosłup? | 7.
+Ile kręgów piersiowych ma kręgosłup? | 12.
+Ile kręgów lędźwiowych ma kręgosłup? | 5.
+Ile kręgów tworzy kość krzyżową? | 5 zrośniętych kręgów.
+Ile kręgów tworzy kość guziczną? | Zwykle 4–5 zrośniętych kręgów.
+Co otaczają kręgi? | Kanał kręgowy, w którym leży rdzeń kręgowy.
+Jaka jest funkcja krążków międzykręgowych? | Amortyzują wstrząsy i umożliwiają ruchy kręgosłupa.
+Z jakiej tkanki zbudowane są krążki międzykręgowe? | Z tkanki chrzęstnej.
+Co poza amortyzacją robią krążki międzykręgowe? | Utrzymują kręgi w odstępach od siebie.
+Po co są naturalne krzywizny kręgosłupa? | Pomagają utrzymać równowagę i łagodzą wstrząsy przy chodzeniu.
+Czy kręgosłup noworodka ma krzywizny jak u dorosłego? | Nie – jest łagodnie wygięty jednym łukiem.
+Kiedy kształtują się krzywizny kręgosłupa? | Wraz z rozwojem dziecka – przy unoszeniu głowy, siadaniu i chodzeniu.
+// ---------- klatka piersiowa
+Z czego zbudowana jest klatka piersiowa? | Z żeber, mostka i kręgów piersiowych.
+Jaka jest funkcja klatki piersiowej (poza ochroną)? | Uczestniczy w oddychaniu.
+Żebra prawdziwe – jak łączą się z mostkiem? | Bezpośrednio, przez własne chrząstki.
+Żebra rzekome – jak łączą się z mostkiem? | Ich chrząstki łączą się z chrząstką wyższego żebra.
+Żebra wolne – jak łączą się z mostkiem? | Nie łączą się z mostkiem.
+// ---------- szkielet kończyn
+Co obejmuje szkielet kończyn? | Obręcze i kości kończyn.
+Jaka jest funkcja obręczy barkowej? | Łączy kończyny górne z tułowiem.
+Jakie kości tworzą obręcz barkową (kończyny górnej)? | Łopatka i obojczyk.
+// ---------- choroby i urazy
+Osteoporoza | Zmniejszona gęstość kości – większa podatność na złamania.
+Krzywica | Zaburzenie mineralizacji kości u dzieci, m.in. z niedoboru witaminy D.
+Wady postawy | Nieprawidłowe ustawienie kręgosłupa lub kończyn.
+Co sprzyja wadom postawy? | Zła pozycja ciała i słabe mięśnie.
+Złamanie | Przerwanie ciągłości kości.
+Zwichnięcie | Przemieszczenie powierzchni stawowych względem siebie.
+Skręcenie | Uszkodzenie tkanek wokół stawu (głównie więzadeł) bez trwałego przemieszczenia powierzchni stawowych.
+Dyskopatia | Choroba krążków międzykręgowych – ból i ograniczenie ruchu.
+// ---------- z zadań
+Jaką tkanką zbudowany jest brzusiec mięśnia dwugłowego? | Tkanką mięśniową poprzecznie prążkowaną szkieletową.
+Jaką tkanką zbudowane są ścięgna? | Tkanką łączną właściwą zbitą (włóknistą).
+Jakim stawem jest staw między głową kości ramiennej a łopatką? | Stawem kulistym (staw ramienny).
