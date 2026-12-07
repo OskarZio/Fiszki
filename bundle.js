@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '407';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '408';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -7889,6 +7889,7 @@ async function cloudCheck() {
 
 Object.assign(ACTIONS, {
   'cloud-check': () => cloudCheck(),
+  'acc-skip': () => { try { sessionStorage.setItem('authSkip', '1'); } catch { /* */ } AUTH_SKIP_MEM = true; authGate(); render(); },
   'acc-mode': () => { AUTH_MODE = authMode() === 'reg' ? 'login' : 'reg'; const g = document.getElementById('auth-gate'); if (g) { g.remove(); authGate(); } else render(); },
   'acc-login': async () => {
     takeNick();
@@ -7940,9 +7941,10 @@ Object.assign(ACTIONS, {
 
 // 🚪 konto wymagane od początku: dopóki nie jesteś zalogowany, aplikację zasłania ekran logowania / rejestracji
 // (gdy serwer jest niedostępny – np. brak internetu – nie blokujemy, żeby dało się uczyć offline)
-var AUTH_SENT = '';
+var AUTH_SENT = '', AUTH_SKIP_MEM = false;
 function authGate() {
-  const need = !!SB && !SB_USER && !SESS_NET_FAIL, ov = document.getElementById('auth-gate');   // bez internetu (a z zapisaną sesją) nie zasłaniamy aplikacji
+  let skip = false; try { skip = sessionStorage.getItem('authSkip') === '1'; } catch { /* */ }
+  const need = !!SB && !SB_USER && !SESS_NET_FAIL && !skip && !AUTH_SKIP_MEM, ov = document.getElementById('auth-gate');   // bez internetu (a z zapisaną sesją) nie zasłaniamy aplikacji
   document.body.classList.toggle('auth-locked', need);
   if (!need) { ov?.remove(); return; }
   const pend = typeof pendGet === 'function' ? pendGet() : null;
@@ -7950,7 +7952,8 @@ function authGate() {
     ${pend ? `<div class="card auth-pend"><b>📚 Ktoś udostępnił Ci talię${pend.name ? ` „${esc(pend.name)}”` : ''}${pend.n ? ` (${pend.n} ${plural(pend.n, 'fiszka', 'fiszki', 'fiszek')})` : ''}</b><p class="small" style="margin:6px 0 0">${authMode() === 'reg' ? 'Załóż konto' : 'Zaloguj się'} – talia od razu doda się do Twoich zestawów.</p></div>`
       : `<p class="muted">Załóż konto albo zaloguj się, żeby zacząć. Fiszki, postęp i kryształy będą na każdym Twoim urządzeniu.</p>`}
     ${AUTH_SENT ? `<div class="card auth-sent"><b>📧 Sprawdź skrzynkę</b><p class="small" style="margin:6px 0">Wysłaliśmy link na <b>${esc(AUTH_SENT)}</b>. Kliknij go na tym urządzeniu, a zalogujesz się automatycznie. Nie ma maila? Zajrzyj do spamu.</p><button class="sm" data-act="acc-resend">Wyślij ponownie</button></div>` : ''}
-    ${accountCardHTML()}</div>`;
+    ${accountCardHTML()}
+    ${S.notes.length ? `<button class="block" data-act="acc-skip" style="min-height:50px;margin-top:12px">📚 Ucz się bez logowania (fiszki z tego telefonu)</button>` : ''}</div>`;
   if (ov) { if (!ov.contains(document.activeElement)) ov.innerHTML = html; return; }
   const d = document.createElement('div'); d.id = 'auth-gate'; d.innerHTML = html; document.body.append(d);
 }
