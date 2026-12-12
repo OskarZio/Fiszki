@@ -1,0 +1,110 @@
+// Biologia – komórka (rozdz. 3.1–3.4 z podręcznika: budowa komórki, błony, transport, jądro)
+#fiszki
+#talia: Biologia – komórka: budowa, błony, transport
+#przedmiot: bio
+// ---------- 3.1 komórka – ogólnie
+Co to jest komórka? | Podstawowa jednostka budulcowa i funkcjonalna organizmu, zdolna do wykonywania czynności życiowych.
+Jakie są poziomy organizacji komórkowej organizmów? | 1. organizmy jednokomórkowe\n2. formy kolonijne\n3. organizmy wielokomórkowe (plechowe i tkankowe)
+Organizmy jednokomórkowe – co to i przykłady? | Zbudowane z jednej komórki, która wykonuje wszystkie czynności życiowe.\nnp. bakterie, protisty, grzyby, rośliny pierwotnie wodne (np. E. coli)
+Formy kolonijne – co to? | Zespoły komórek połączonych ścianami komórkowymi lub galaretowatymi otoczkami. Stadium pośrednie między jedno- a wielokomórkowymi.\nKażda komórka kolonii może żyć samodzielnie, zwykle wyglądają tak samo.\nnp. kolonia okrzemek (protisty)
+Jak powstają kolonie? | 1. przez nierozdzielenie się komórek potomnych po podziale komórki macierzystej\n2. przez łączenie się komórek w większe grupy
+Organizmy wielokomórkowe – co to? | Zbudowane z wielu zależnych od siebie komórek. Dzielą się na plechowe i tkankowe.
+Organizmy plechowe vs tkankowe | Plechowe – ciało niezróżnicowane lub słabo zróżnicowane na tkanki (protisty, grzyby, rośliny pierwotnie wodne; np. rozłożek czerniejący).\nTkankowe – ciało wyraźnie zróżnicowane na tkanki o odmiennej budowie i funkcji (rośliny pierwotnie lądowe, zwierzęta; np. drzewołaz niebieski).
+Rośliny pierwotnie wodne – co to? | Organizmy jednokomórkowe lub plechowe o spornej pozycji systematycznej (część badaczy zalicza je do roślin, część do protistów), np. zielenice.
+Główne kryterium podziału komórek? | Obecność lub brak jądra komórkowego → komórki prokariotyczne i eukariotyczne.
+Komórki prokariotyczne – cechy i przykłady | Bezjądrowe. Materiał genetyczny: kolista (kuliście zamknięta) cząsteczka DNA leżąca bezpośrednio w cytozolu.\nKomórki bakterii i archeowców.
+Komórki eukariotyczne – cechy i przykłady | Jądrowe. Materiał genetyczny: liniowe cząsteczki DNA w jądrze, oddzielone od cytozolu otoczką jądrową.\nKomórki roślinne, zwierzęce i grzybowe.
+Dlaczego komórki są małe? | Małe komórki mają większy stosunek powierzchni do objętości → wymiana substancji z otoczeniem jest wydajniejsza.
+Policz stosunek powierzchni do objętości: sześcian 1 cm i 2 cm | 1 cm: P = 1×1×6 = 6 cm², V = 1 cm³ → 6 : 1\n2 cm: P = 2×2×6 = 24 cm², V = 8 cm³ → 3 : 1\nMniejsza komórka wymienia substancje efektywniej.
+// ---------- komórka zwierzęca – organelle
+Komórka zwierzęca – cechy ogólne | Eukariotyczna, oddzielona od otoczenia tylko błoną komórkową (brak ściany), ma lizosomy, materiał zapasowy to głównie glikogen.
+Jądro komórkowe – funkcja | Zawiera DNA – materiał genetyczny odpowiedzialny za cechy organizmu i ich dziedziczenie. Kontroluje większość procesów życiowych i umożliwia podział komórki.
+Mitochondrium – funkcja | Zachodzi w nim m.in. oddychanie tlenowe – uwalnianie energii ze związków organicznych potrzebnej komórce (powstaje ATP).
+Cytozol – co to? | Wodny, koloidalny roztwór różnych substancji, w którym znajdują się włókna cytoszkieletu.
+Cytoplazma – co to? | Cytozol + wszystkie organelle (poza jądrem).
+Lizosom – funkcja | Trawienie wewnątrzkomórkowe.
+Peroksysom – funkcja | Reakcje utleniania różnych związków oraz neutralizacja reaktywnych form tlenu.
+Siateczka śródplazmatyczna gładka – funkcja | Synteza lipidów, magazynowanie jonów, neutralizowanie substancji toksycznych.
+Siateczka śródplazmatyczna szorstka – budowa i funkcja | Na jej powierzchni są rybosomy. Synteza niektórych białek, np. wydzielniczych i błonowych.
+Rybosomy – budowa i funkcja | Zbudowane z rRNA i białek. Przeprowadzają syntezę białek.\n(są też u bakterii)
+Aparat Golgiego – funkcja | Modyfikowanie, sortowanie i transportowanie białek.
+Wakuola w komórce zwierzęcej | Niewyspecjalizowany, pojawiający się okresowo pęcherzyk, który magazynuje różne substancje.
+Centrosom – funkcja | Uczestniczy m.in. w podziałach komórek.
+Błona komórkowa – funkcja (ogólnie) | Oddziela wnętrze komórki od środowiska zewnętrznego.
+// ---------- komórka prokariotyczna
+Komórka prokariotyczna – budowa ogólna | Brak jądra. Otacza ją błona komórkowa (może tworzyć wpuklenia zwiększające powierzchnię – oddychanie tlenowe, fotosynteza). Większość ma ścianę komórkową.
+Rzęska bakterii | Białkowy twór umożliwiający aktywny ruch bakterii.
+Otoczka śluzowa | Otacza niektóre bakterie, zbudowana głównie z polisacharydów.
+Ściana komórkowa bakterii | Występuje u większości bakterii, zbudowana m.in. z mureiny.
+Błona komórkowa bakterii – funkcje | Transport substancji między komórką a środowiskiem. Tworzy wewnątrzkomórkowe wpuklenia, w których zachodzi oddychanie tlenowe.
+Błona zewnętrzna u bakterii | Dodatkowa błona na powierzchni ściany komórkowej u niektórych bakterii (auto- i heterotroficznych).
+Plazmid | Mała kolista cząsteczka DNA. Geny przydatne, ale nie zawsze niezbędne do życia, np. geny oporności na antybiotyki.
+Chromosom bakteryjny | Koliście zamknięta cząsteczka DNA, zawiera zwykle wszystkie geny niezbędne do funkcjonowania komórki.
+Nukleoid | Obszar cytozolu bakterii zawierający chromosom bakteryjny (pełni funkcję jądra).
+Tylakoidy (chromatofory) u bakterii | Struktury połączone lub nie z błoną komórkową, zawierające barwniki fotosyntetyczne. Tylko u autotroficznych bakterii fotosyntetyzujących – umożliwiają fotosyntezę.
+// ---------- porównanie komórek (tabela)
+Ściana komórkowa – z czego u bakterii, roślin, grzybów? A u zwierząt? | Bakterie – mureina\nRośliny – celuloza\nGrzyby – chityna\nZwierzęta – brak ściany
+Czego NIE mają bakterie (z tabeli porównania)? | Jądra (jest nukleoid), cytoszkieletu, mitochondriów (funkcję pełnią wpuklenia błony), chloroplastów (u niektórych – tylakoidy), siateczki śródplazmatycznej, aparatu Golgiego, lizosomów, peroksysomów, wakuoli.
+Co mają WSZYSTKIE komórki (bakteryjna, zwierzęca, roślinna, grzybowa)? | Błonę komórkową, cytozol, rybosomy.
+Chloroplasty – w których komórkach? | Tylko w roślinnych (nie ma ich u zwierząt, grzybów ani bakterii).
+Lizosomy – w których komórkach? | W zwierzęcych. U roślin ich funkcję pełnią wakuole lityczne. Brak u bakterii (i grzybów wg tabeli).
+Wakuole – w których komórkach? | Roślinne i grzybowe – tak. Zwierzęce – pojawiają się okresowo. Bakterie – brak.
+Przykłady komórek z tabeli porównawczej | Bakteryjna – Helicobacter pylori\nZwierzęca – leukocyt ssaka\nRoślinna – komórki miękiszu asymilacyjnego\nGrzybowa – drożdże piekarnicze
+// ---------- komórki wyspecjalizowane
+Co to jest specjalizacja komórek? | Przystosowanie budowy i właściwości komórek do pełnienia określonych funkcji w organizmie.
+Neurony – przystosowania | Przewodzą impulsy. Wydłużony kształt, liczne wypustki (nawet 1 m), łączą się w gęstą sieć.
+Krwinki czerwone – przystosowania | Transport tlenu. U ssaków brak jądra i większości organelli → wypełnione hemoglobiną. Dwuwklęsły kształt zwiększa powierzchnię wymiany gazowej.
+Człony rurek sitowych – przystosowania | Przewodzą asymilaty (produkty fotosyntezy). Wydłużone, brak większości organelli, w ścianach pola sitowe (otwory), łączą się w rurki sitowe.
+Człony naczyń – przystosowania | Przewodzą wodę z solami mineralnymi. Wydłużone, silnie zdrewniałe ściany, martwe (bez protoplastu), łączą się w naczynia.
+// ---------- 3.2 błony biologiczne
+Błona komórkowa vs błony śródplazmatyczne | Błona komórkowa oddziela komórkę od otoczenia. Błony śródplazmatyczne tworzą wewnątrz komórki odrębne przedziały. Prokarioty mają zwykle tylko błonę komórkową, eukarioty – obie.
+Funkcje błon biologicznych (3) | 1. naturalna bariera ochronna (zmiany składu chemicznego, uszkodzenia mechaniczne, drobnoustroje)\n2. odbierają sygnały z otoczenia i przekazują je do wnętrza\n3. pośredniczą w wymianie substancji
+Z czego zbudowane są błony? | Głównie z białek i lipidów → błony białkowo-lipidowe.
+Dwuwarstwa lipidowa – budowa | Głównie fosfolipidy (mniej glikolipidów). Hydrofobowe ogony do środka dwuwarstwy, hydrofilowe głowy na zewnątrz – w stronę wody.
+Cholesterol w błonie | Tylko w błonie komórek zwierzęcych. Wbudowuje się między ogony kwasów tłuszczowych → uszczelnia dwuwarstwę i zmniejsza jej płynność.\n(u bakterii, roślin i grzybów brak – mogą być inne lipidy izoprenowe)
+Model płynnej mozaiki | Model budowy błony: dwuwarstwa lipidowa to „morze”, a białka to pływające w nim „góry lodowe”.
+Jakie białka wchodzą w skład błon? | Białka proste, lipoproteiny i glikoproteiny.
+Białka integralne | Mają części hydrofobowe wnikające w dwuwarstwę i hydrofilowe kontaktujące się z wodą po jednej lub obu stronach (mogą przebijać błonę – transbłonowe – lub nie).
+Białka powierzchniowe (peryferyczne) | Hydrofilowe, nie wnikają w dwuwarstwę, luźno związane z białkami integralnymi (wiązania jonowe i wodorowe).
+Dlaczego białka integralne mają fragmenty hydrofobowe? | Bo wnikają do hydrofobowego wnętrza dwuwarstwy lipidowej – fragment hydrofobowy łączy się z ogonami lipidów.
+Podział białek błonowych ze względu na funkcję (4) | 1. transportujące – wymiana substancji\n2. kotwiczące – wytrzymałość mechaniczna błony\n3. receptorowe – odbierają sygnały\n4. enzymatyczne – przyspieszają reakcje
+Właściwości błon (3) | 1. płynność\n2. asymetria\n3. półprzepuszczalność (selektywna przepuszczalność)
+Płynność błon – od czego zależy? | Od rodzaju fosfolipidów:\nkrótkie i nienasycone łańcuchy → większa płynność (są wygięte, nie przylegają)\ndługie i nasycone łańcuchy oraz steroidy → mniejsza płynność (proste, ściśle przylegają)
+Płynność a przepuszczalność | Im płynniejsza błona – tym większa przepuszczalność (szybszy transport). Im mniej płynna – tym większa spójność i szczelność.
+Asymetria błon – co to? | Każda z dwóch warstw ma inny skład lipidów i białek. Np. zewnętrzna warstwa błony komórek zwierzęcych jest bogata w glikolipidy i glikoproteiny.
+Glikokaliks – co to i funkcja? | Silnie uwodniony płaszcz cukrowy z łańcuchów glikolipidów i glikoprotein na zewnętrznej powierzchni błony komórek zwierzęcych. Chroni przed uszkodzeniami chemicznymi i mechanicznymi, umożliwia rozpoznawanie się komórek.
+Antygeny powierzchniowe | Glikolipidy i glikoproteiny błony znakujące komórki, żeby układ odpornościowy nie uznał ich za obce. Np. antygeny A i B krwinek → grupy krwi AB0.
+Dlaczego zróżnicowanie antygenów chroni populację? | Bakteria z antygenem podobnym do A rozwinie się u osób z grupą A lub AB (nie rozpozna jej układ odpornościowy), ale osoby z grupą 0 i B ją zwalczą – nie zachoruje cała populacja.
+// ---------- 3.3 transport
+Transport przez białka błonowe – rodzaje | Bierny – przez białka kanałowe lub nośnikowe.\nCzynny – przez białka nośnikowe lub pompy.
+Białka kanałowe | Tworzą hydrofilowe kanały otwierane/zamykane sygnałami. Zgodnie z gradientem stężeń przechodzą jony (K⁺, Na⁺) i małe polarne cząsteczki (H₂O).
+Białka nośnikowe | Wiążą substancję po jednej stronie, zmieniają kształt i uwalniają ją po drugiej. Przenoszą jony i małe polarne cząsteczki (glukoza, aminokwasy) – zgodnie z gradientem (biernie) lub wbrew niemu (czynnie – energia z gradientu jonów wytworzonego przez pompy).
+Pompy | Zawsze przenoszą substancje (głównie jony) wbrew gradientowi stężeń – transport czynny. Źródło energii: zwykle ATP.
+Transport bierny vs czynny – 2 różnice | Bierny: zgodnie z gradientem stężeń, bez nakładu energii.\nCzynny: wbrew gradientowi, wymaga energii (ATP).
+Uniport | Przenoszenie jednej substancji zgodnie z gradientem jej stężenia – transport bierny.
+Transport sprzężony – co to? | Jednoczesne przenoszenie dwóch różnych substancji, transport czynny. Rodzaje: symport i antyport.
+Symport vs antyport | Symport – dwie substancje w tym samym kierunku.\nAntyport – dwie substancje w przeciwnych kierunkach.
+Roztwór izotoniczny – co się dzieje z komórkami? | Ilość wody wpływającej = wypływającej (osmoza pozornie nie zachodzi).\nZwierzęca i roślinna – bez zmian, turgor bez zmian.
+Roztwór hipotoniczny – co się dzieje z komórkami? | Woda wpływa do komórki.\nZwierzęca – pęcznieje i pęka.\nRoślinna – lekko pęcznieje, wakuola się powiększa, turgor rośnie (ściana chroni przed pęknięciem).
+Roztwór hipertoniczny – co się dzieje z komórkami? | Woda wypływa z komórki.\nZwierzęca – kurczy się i rozpada.\nRoślinna – kształt bez zmian, wakuola się zmniejsza, protoplast odstaje od ściany (plazmoliza), turgor maleje.
+Turgor | Stan jędrności komórki roślinnej – woda wpływa do niej, aż ściana komórkowa nie pozwoli na dalsze pęcznienie.
+Plazmoliza | Odstawanie protoplastu od ściany komórkowej w wyniku osmotycznego odpływu wody (komórka roślinna w roztworze hipertonicznym).
+Deplazmoliza | Powrót splazmolizowanej komórki do stanu sprzed plazmolizy po umieszczeniu jej w roztworze hipotonicznym (np. w wodzie destylowanej).
+Doświadczenie: plazmoliza i deplazmoliza w skórce cebuli – przebieg | Etap I: skórka cebuli w 15% roztworze sacharozy → plazmoliza.\nEtap II: z jednej strony szkiełka kropla wody destylowanej, z drugiej bibuła (wciąga wodę pod szkiełko) → deplazmoliza.
+Aktywność osmotyczna – co to? | Zdolność substancji do wywoływania osmozy. Mają ją substancje osmotycznie czynne (rozpuszczalne w wodzie), nie mają – osmotycznie bierne (nierozpuszczalne).
+Aktywność osmotyczna – od największej do braku | Największa: jony (Na⁺, K⁺) i małe związki rozpuszczalne (glukoza, sacharoza) – roztwór rzeczywisty.\nMniejsza: rozpuszczalne związki wielkocząsteczkowe (niektóre białka) – roztwór koloidalny.\nBrak: związki nierozpuszczalne (skrobia, oleje) – zawiesiny i emulsje.
+Doświadczenie: glukoza vs skrobia w lejku z błoną półprzepuszczalną | Glukoza (osmotycznie czynna) – woda wpływa do roztworu, poziom w lejku się podnosi.\nSkrobia (osmotycznie bierna) – woda przepływa w obu kierunkach tak samo, poziom się nie podnosi.
+Osmoza vs dyfuzja – podobieństwo i różnica | Podobieństwo: oba to transport bierny (zgodnie z gradientem, bez energii).\nRóżnica: osmoza to ruch wody przez błonę półprzepuszczalną; dyfuzja to ruch cząsteczek substancji rozpuszczonej (np. sacharozy), także bez błony.
+Transport pęcherzykowy – co to i co przenosi? | Przenoszenie substancji w pęcherzykach z fragmentów błon. Przenosi substancje wielkocząsteczkowe (np. białka) i całe struktury (np. mniejsze komórki), które nie przejdą przez białka błonowe.
+Endocytoza vs egzocytoza | Endocytoza – z otoczenia do wnętrza komórki.\nEgzocytoza – z komórki na zewnątrz (pęcherzyk zlewa się z błoną i uwalnia zawartość).
+Fagocytoza vs pinocytoza | Fagocytoza – pobieranie drobnych nierozpuszczalnych cząstek (bakterie, szczątki organiczne).\nPinocytoza – pobieranie małych kropli płynu z substancjami rozpuszczonymi.
+Jak transport pęcherzykowy zmienia powierzchnię błony? | Oddzielanie pęcherzyków (endocytoza) – zmniejsza powierzchnię błony.\nZlewanie pęcherzyków (egzocytoza) – zwiększa powierzchnię błony.
+Jaka cecha błony pozwala pęcherzykom zlewać się z błoną komórkową? | Płynność błony (i podobna budowa wszystkich błon biologicznych).
+// ---------- 3.4 jądro komórkowe
+Gdzie występuje jądro komórkowe? Ile ich bywa? | Tylko w komórkach eukariotycznych. Zwykle jedno, ale są komórki dwujądrowe i wielojądrowe (komórczaki).
+Komórczaki – rodzaje | Cenocyty – wielokrotne podziały jądra bez podziału cytoplazmy (np. strzępki niektórych grzybów).\nSyncytia – zlanie się wielu jednojądrowych komórek (np. włókna mięśni szkieletowych człowieka).
+Które komórki eukariotyczne nie mają jądra? | Np. krwinki czerwone ssaków – jądro zanika podczas specjalizacji.
+Budowa jądra komórkowego | Otoczka jądrowa (2 błony: wewnętrzna i zewnętrzna) z porami jądrowymi; wnętrze: chromatyna, macierz jądrowa, nukleoplazma, jąderko.
+Pory jądrowe | Białkowe kompleksy w otoczce jądrowej z kanałami do transportu substancji między jądrem a cytoplazmą.
+Chromatyna | Kompleks DNA i histonów budujący chromosomy. Między podziałami – cienkie, długie nici; podczas podziału – grube, krótkie, pałeczkowate chromosomy.
+Macierz jądrowa | Sieć białkowych włókien tworzących szkielet jądra – stabilizuje jądro.
