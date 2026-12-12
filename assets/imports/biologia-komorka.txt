@@ -45,7 +45,7 @@ Tylakoidy (chromatofory) u bakterii | Struktury połączone lub nie z błoną ko
 // ---------- porównanie komórek (tabela)
 Ściana komórkowa – z czego u bakterii, roślin, grzybów? A u zwierząt? | Bakterie – mureina\nRośliny – celuloza\nGrzyby – chityna\nZwierzęta – brak ściany
 Czego NIE mają bakterie (z tabeli porównania)? | Jądra (jest nukleoid), cytoszkieletu, mitochondriów (funkcję pełnią wpuklenia błony), chloroplastów (u niektórych – tylakoidy), siateczki śródplazmatycznej, aparatu Golgiego, lizosomów, peroksysomów, wakuoli.
-Co mają WSZYSTKIE komórki (bakteryjna, zwierzęca, roślinna, grzybowa)? | Błonę komórkową, cytozol, rybosomy.
+Cechy wspólne komórek bakteryjnych i eukariotycznych (4) | 1. błona komórkowa (a często też ściana)\n2. cytozol\n3. DNA jako materiał genetyczny\n4. rybosomy – na nich zachodzi synteza białek
 Chloroplasty – w których komórkach? | Tylko w roślinnych (nie ma ich u zwierząt, grzybów ani bakterii).
 Lizosomy – w których komórkach? | W zwierzęcych. U roślin ich funkcję pełnią wakuole lityczne. Brak u bakterii (i grzybów wg tabeli).
 Wakuole – w których komórkach? | Roślinne i grzybowe – tak. Zwierzęce – pojawiają się okresowo. Bakterie – brak.
@@ -108,3 +108,76 @@ Budowa jądra komórkowego | Otoczka jądrowa (2 błony: wewnętrzna i zewnętrz
 Pory jądrowe | Białkowe kompleksy w otoczce jądrowej z kanałami do transportu substancji między jądrem a cytoplazmą.
 Chromatyna | Kompleks DNA i histonów budujący chromosomy. Między podziałami – cienkie, długie nici; podczas podziału – grube, krótkie, pałeczkowate chromosomy.
 Macierz jądrowa | Sieć białkowych włókien tworzących szkielet jądra – stabilizuje jądro.
+// ---------- komórka roślinna i grzybowa
+Komórka roślinna – cechy ogólne | Ściana komórkowa głównie z celulozy, duża centralna wakuola, plastydy (np. chloroplasty). Materiał zapasowy: skrobia.
+Komórka grzybowa – cechy ogólne | Ściana komórkowa głównie z chityny. Materiał zapasowy: glikogen.
+Materiał zapasowy: zwierzęta, rośliny, grzyby | Zwierzęta – glikogen\nRośliny – skrobia\nGrzyby – glikogen
+Ściana komórkowa roślin – funkcje | Nadaje komórce kształt, chroni przed uszkodzeniami mechanicznymi i wnikaniem drobnoustrojów chorobotwórczych. Zbudowana głównie z celulozy.
+Chloroplast – funkcja (ogólnie) | Zachodzi w nim fotosynteza – z prostych związków nieorganicznych powstają związki organiczne.
+Jaki to rodzaj komórki: ściana z celulozy, duża wakuola, chloroplasty z ziarnami skrobi (barwi się jodyną na granatowo)? | Komórka roślinna. Argumenty: ściana komórkowa z celulozy, duża wakuola, chloroplasty, skrobia jako materiał zapasowy.
+// ---------- bakteria vs eukariota – różnice
+Różnice: bakteria vs eukariota – ściana komórkowa | Bakterie – z peptydoglikanu mureiny.\nEukarioty – z polisacharydów: celuloza (rośliny), chityna (grzyby).
+Różnice: bakteria vs eukariota – DNA | Bakterie – koliste DNA, bezpośrednio w cytozolu, związane z białkami podobnymi do histonów (chromosom bakteryjny).\nEukarioty – liniowe DNA w jądrze (oddzielone otoczką), nawinięte na histony (chromosom eukariotyczny).
+Różnice: bakteria vs eukariota – błony śródplazmatyczne | Bakterie – brak systemu błon śródplazmatycznych (brak jądra i organelli otoczonych błoną).\nEukarioty – liczne błony dzielące komórkę na przedziały (kompartmenty).
+Różnice: bakteria vs eukariota – rybosomy | Bakterie – rybosomy tylko w cytozolu (70 S).\nEukarioty – w cytozolu i na siateczce (większe, 80 S) oraz w mitochondriach i plastydach (podobne do prokariotycznych).
+// ---------- przedziały komórkowe
+Przedziały komórkowe (kompartmenty) – co to? | Współpracujące ze sobą obszary komórki ograniczone błonami biologicznymi (organelle otoczone błoną i oddzielone błonami obszary cytozolu).
+Kompartmentacja – co to i po co? | Podział komórki eukariotycznej na przedziały. Zapewnia przestrzenny rozdział procesów metabolicznych – komórka działa bez zakłóceń (np. w chloroplastach synteza, w mitochondriach rozkład związków organicznych).
+pH przedziałów komórkowych | Lizosom 4,7 (najkwaśniejszy)\npęcherzyk transportujący 5,5\naparat Golgiego 6–6,7\nperoksysom 7\ncytozol, siateczka, jądro 7,2\nmitochondrium 8 (najbardziej zasadowe)
+Dlaczego różne pH w przedziałach jest ważne? | Od pH zależy działanie enzymów – białek przyspieszających procesy metaboliczne. Każdy przedział ma warunki dla swoich enzymów.
+Dlaczego duże komórki miałyby słaby transport substancji z otoczeniem? | Bo wraz ze wzrostem rozmiaru objętość rośnie szybciej niż powierzchnia – stosunek powierzchni do objętości maleje, więc za mało błony przypada na wnętrze komórki.
+// ---------- transport – szczegóły
+Transport błonowy – co to? | Wymiana substancji między komórką a otoczeniem przez błony.
+Transport bierny – drogi | 1. dyfuzja prosta – bezpośrednio przez dwuwarstwę lipidową\n2. dyfuzja ułatwiona – z udziałem białek kanałowych lub nośnikowych
+Dyfuzja prosta – co to i co przechodzi? | Transport bezpośrednio przez dwuwarstwę lipidową, zgodnie z gradientem, bez energii. Zależy od wielkości i polarności cząsteczek: małe niepolarne (O₂, CO₂) – bez przeszkód; małe polarne (woda, glicerol) – w ograniczonym stopniu.
+Osmoza – definicja | Odmiana dyfuzji prostej: przenikanie wody (rozpuszczalnika) przez błonę półprzepuszczalną z roztworu mniej stężonego (hipotonicznego) do bardziej stężonego (hipertonicznego) – aż do wyrównania stężeń.
+Kanały jonowe – przykład | Kanały potasowe w błonach neuronów – selektywny transport bierny jonów. Białka kanału mają ładunek ujemny, a średnica poru jest dopasowana do jonów K⁺.
+Transport bierny z udziałem białek nośnikowych – przykład | Transport glukozy przez błonę krwinek czerwonych: białko wiąże glukozę, zmienia strukturę przestrzenną i uwalnia ją po drugiej stronie.
+Transport czynny – za pomocą czego? | Pomp oraz białek nośnikowych symportowych i antyportowych.
+Pompa protonowa | Komórki roślinne. Czynnie wypompowuje jony H⁺ na zewnątrz komórki, energia z rozkładu ATP.
+Przenośnik symportowy sacharoza–H⁺ | Komórki roślinne. Wprowadza sacharozę razem z H⁺ do komórki, wykorzystując gradient H⁺ z pompy protonowej. Sacharoza – czynnie, H⁺ – biernie.
+Pompa sodowo-potasowa | Czynnie wypompowuje 3 Na⁺ na zewnątrz, wprowadza 2 K⁺ do komórki. Energia z rozkładu ATP.
+Przenośnik symportowy glukoza–Na⁺ | Komórki zwierzęce, np. nabłonek jelita cienkiego. Wprowadza glukozę ze światła jelita razem z Na⁺, wykorzystując gradient Na⁺ z pompy sodowo-potasowej. Glukoza – czynnie, Na⁺ – biernie.
+// ---------- jądro – szczegóły
+Funkcje jądra komórkowego (2) | 1. kontrola większości procesów życiowych komórki (przez kontrolę syntezy białek)\n2. powielanie i przekazywanie materiału genetycznego do komórek i organizmów potomnych
+Nukleoplazma | Koloidalny roztwór w jądrze, zawiera m.in. RNA oraz białka enzymatyczne i regulatorowe.
+Jąderko | Nieobłoniona, zwykle kulista struktura w jądrze: chromatyna jąderkowa, RNA, białka. Powstaje tu rRNA, które łączy się z białkami w podjednostki rybosomów.
+Geny – co to? | Odcinki DNA w chromosomach, w których zapisana jest informacja genetyczna. Nie opuszczają jądra – są wzorcem do syntezy mRNA, tRNA i rRNA.
+Ekspresja genów – co to i gdzie? | Ciąg procesów od syntezy RNA do syntezy białka.\n1. w jądrze: powstaje mRNA, tRNA i podjednostki rybosomów → przez pory do cytoplazmy\n2. w cytoplazmie: na podstawie mRNA, z udziałem tRNA i rybosomów, powstaje białko
+Rola mRNA, tRNA i rybosomu w syntezie białka | mRNA – informacja o kolejności aminokwasów (struktura pierwszorzędowa)\ntRNA – przynosi aminokwasy\nrybosom – łączy aminokwasy w odpowiedniej kolejności
+Dlaczego prawie cały transport jądro–cytoplazma idzie przez pory? | Bo otoczka jądrowa to dwie błony – podwójna bariera uniemożliwia swobodny przepływ substancji.
+Od czego zależy liczba porów jądrowych? | Od aktywności metabolicznej komórki – komórki bardzo aktywne mają dużo więcej porów.
+Co przechodzi przez pory z jądra do cytoplazmy, a co odwrotnie? | Z jądra: mRNA, tRNA, podjednostki rybosomów.\nDo jądra: histony, enzymy, białka rybosomalne, wolne nukleotydy.
+Jądrowy kompleks porowy (NPC) | Budowa poru jądrowego – z białek nukleoporyn (ok. 1000 cząsteczek, 30 rodzajów). Zaburzenia transportu jądrowego → choroby neurodegeneracyjne: SM, SLA, Alzheimer, Parkinson, Huntington.
+// ---------- mitochondria, chloroplasty, endosymbioza
+Organelle półautonomiczne – które i co to znaczy? | Mitochondria i chloroplasty. Częściowo niezależne od jądra: część białek kodują ich własne geny (wytwarzane na ich rybosomach w matriks/stromie), resztę geny jądrowe (rybosomy cytoplazmatyczne). Dzielą się niezależnie od jądra.
+Syntaza ATP | Enzym błonowy w mitochondriach (oddychanie tlenowe) i chloroplastach (fotosynteza). Z wielu podjednostek – część kodują geny jądrowe, część organellowe.
+Grzebienie mitochondrialne a aktywność komórki | Im bardziej aktywna metabolicznie komórka, tym więcej grzebieni (większa powierzchnia wewnętrznej błony → więcej oddychania i ATP).
+Chloroplast – budowa | 2 błony chloroplastowe z przestrzenią międzybłonową; wnętrze – stroma (enzymy, rybosomy, cpDNA, ziarna skrobi); w stromie tylakoidy (gran i stromy).
+Tylakoidy gran vs tylakoidy stromy | Tylakoidy gran – błoniaste woreczki ułożone w stosy (grana).\nTylakoidy stromy – błoniaste kanaliki łączące grana.\nPowstają z wpuklenia wewnętrznej błony chloroplastu.
+Co jest w błonach tylakoidów? | Barwniki fotosyntetyczne (chlorofile i karotenoidy), przenośniki elektronów, syntaza ATP.
+Gdzie występują chloroplasty? Co w nich zachodzi? | We wszystkich komórkach eukariotycznych fotoautotroficznych (u roślin – miękisz asymilacyjny liści i zielone łodygi). Fotosynteza: węglowodany z CO₂ i wody z udziałem energii świetlnej.
+Obserwacje mikroskopowe plastydów | Chloroplasty – w skrętnicy (helikalnie skręcony chloroplast).\nChromoplasty – w miąższu owocu jarzębiny.
+Teoria endosymbiozy – główna teza | Mitochondria i chloroplasty pochodzą od wolno żyjących bakterii, wchłoniętych ok. 1,5 mld lat temu przez komórkę heterotroficzną (fagocytoza) – nie zostały strawione, stały się symbiontami, a potem organellami.
+Teoria endosymbiozy – etapy powstania mitochondriów | 1. przodek: heterotroficzny prokariont (archeowiec)\n2. wchłonął tlenowe proteobakterie, nie strawił – symbioza (bakterie dają ATP, zyskują ochronę)\n3. bakterie → mitochondria, powstaje otoczka jądrowa → heterotroficzna komórka eukariotyczna\n4. z niej – komórki zwierzęce i grzybowe
+Argumenty za endosymbiozą mitochondriów i chloroplastów | Mają własne koliste DNA, własne rybosomy podobne do prokariotycznych (70 S), dzielą się niezależnie od jądra, mają 2 błony.
+Costasiella kuroshimae | Ślimak morski – przykład współczesnej endosymbiozy: nie trawi chloroplastów zjedzonych glonów, wbudowuje je w komórki i przez jakiś czas prowadzi fotosyntezę.
+// ---------- rybosomy, Golgi, wakuole
+Rybosomy – budowa szczegółowo | Nieobłonione, z 2 podjednostek (dużej i małej) – kompleksy nukleoproteinowe z rRNA i białek. Podjednostki łączą się tylko na czas syntezy białka.
+Współczynnik sedymentacji | Określa szybkość opadania cząstek podczas wirowania; jednostka – svedberg (S). Służy do porównywania wielkości rybosomów.
+Rybosomy 80 S, 70 S, 55–80 S – gdzie? | 80 S – cytoplazmatyczne, tylko u eukariontów\n70 S – prokarioty i chloroplasty\n55–80 S – mitochondria
+Rybosomy organellowe | Mitochondrialne i chloroplastowe – syntezują białka kodowane przez DNA tych organelli. Przypominają rybosomy prokariotyczne → argument za endosymbiozą.
+Co powstaje na rybosomach wolnych, a co na związanych z siateczką? | Wolne (cytozolowe): białka cytozolu, jądra, peroksysomów, część białek mitochondriów i chloroplastów.\nZwiązane z siateczką: białka wydzielane poza komórkę, białka większości błon, białka siateczki, Golgiego, lizosomów i wakuol.
+Aparat Golgiego – budowa | Stos 3–20 błoniastych cystern połączonych pęcherzykami transportującymi. Strefa wejściowa (cis) – od strony siateczki; strefa wyjściowa (trans) – od strony błony komórkowej.
+Aparat Golgiego – droga substancji | 1. od siateczki odrywają się pęcherzyki → do Golgiego\n2. łączą się ze strefą cis, zawartość wpada do cystern\n3. modyfikacja i sortowanie\n4. ze strefy trans odrywają się pęcherzyki → do błony komórkowej albo tworzą lizosomy (zwierzęta) / wakuole (rośliny)
+Wakuola roślinna – budowa | Pęcherzyk otoczony jedną błoną – tonoplastem, wypełniony sokiem komórkowym (wodny roztwór substancji).
+Funkcje wakuol roślinnych | Utrzymanie turgoru (uwodnienia), magazyn jonów (K⁺, Ca²⁺, Na⁺, Cl⁻, NO₃⁻) i substancji zapasowych (cukry, białka), produktów ubocznych (kryształy szczawianu wapnia), gromadzenie flawonoidów, alkaloidów i garbników.
+Flawonoidy vs alkaloidy i garbniki | Flawonoidy – barwią kwiaty i owoce (przyciągają zapylaczy i roznosicieli nasion).\nAlkaloidy i garbniki – obronne: trujące, odstraszające zapachem lub smakiem (przeciw roślinożercom i drobnoustrojom).
+Wakuole lityczne | W komórkach roślin, zawierają enzymy trawienne – degradują zużyte organelle (jak lizosomy); dzięki nim powstają martwe tkanki, np. drewno.
+Dlaczego wakuola roślinna może magazynować substancje osmotycznie czynne? | Duże stężenie (glukoza, fruktoza, sacharoza) wciąga wodę, wakuola pęcznieje, turgor rośnie – a sztywna ściana chroni komórkę przed pęknięciem. Komórka zwierzęca by pękła.
+// ---------- cytozol i cytoszkielet
+Cytozol – skład | Wodny koloidalny roztwór substancji nieorganicznych i organicznych (głównie rozpuszczalnych białek) + nierozpuszczalne białka tworzące cytoszkielet.
+Cytoszkielet – gdzie i z czego? | We wszystkich komórkach eukariotycznych. Filamenty aktynowe (7 nm), filamenty pośrednie (10 nm), mikrotubule (25 nm).
+Filamenty aktynowe (mikrofilamenty) – budowa i funkcje | Z aktyny, najwięcej pod błoną (wytrzymałość, zmiany kształtu). Funkcje: podział cytoplazmy u zwierząt (pierścień kurczliwy), ruch pełzakowaty, skurcz mięśni, ruch organelli (np. chloroplastów), otaczanie pokarmu przy fagocytozie, ruch cytozolu.
+Ruch cytozolu w komórkach roślinnych | Odbywa się wokół wakuol – jednokierunkowo lub naprzemiennie; umożliwia transport substancji między organellami.
+Filamenty pośrednie – budowa i funkcja | Z różnych białek, m.in. keratyny. Sztywne i wytrzymałe – funkcja wzmacniająca (odporność na rozciąganie). Sieć wokół jądra aż do błony, dobrze rozwinięta w nabłonku; wchodzą w skład macierzy jądrowej.
