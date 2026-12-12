@@ -264,3 +264,62 @@ Anafaza I | Chromosomy homologiczne rozchodzą się losowo do biegunów – po j
 Telofaza I | Chromosomy częściowo dekondensują, odtwarzają się otoczki jądrowe i jąderka, zachodzi cytokineza.
 Zmiany liczby chromosomów (n) i DNA (c) w mejozie | G₁: 2n, 2c\nS: replikacja → 2n, 4c\nG₂: 2n, 4c\npo I podziale: 1n, 2c (redukcja chromosomów)\npo II podziale: 1n, 1c (chromatydy → chromosomy potomne)
 Znaczenie mejozy (3) | 1. rozmnażanie płciowe – wytwarzanie gamet\n2. stała liczba chromosomów w pokoleniach – gamety i mejospory mają połowę chromosomów\n3. zróżnicowanie genetyczne – crossing-over i losowa segregacja chromosomów
+
+// ---------- Mitoza, n i c, mejoza II, ER, AG, mikrotubule, apoptoza ----------
+Mitoza – gdzie zachodzi i co daje? | W fazie M cyklu, m.in. w komórkach somatycznych (ciała) zwierząt i roślin → wzrost organizmu.\nDaje 2 komórki potomne o NIEZMIENIONEJ liczbie chromosomów.
+Fazy mitozy (4) | Profaza → metafaza → anafaza → telofaza.
+Profaza mitozy – co się dzieje? | • kondensacja chromosomów (każdy z 2 chromatyd)\n• zanikają otoczka jądrowa i jąderko\n• powstaje wrzeciono kariokinetyczne (podziałowe) z mikrotubul\n• chromosomy przyczepiają się do włókien wrzeciona centromerami
+Wrzeciono kariokinetyczne – z czego i po co? | Z mikrotubul. Umożliwia kontrolowane przemieszczanie chromosomów podczas podziału. Chromosomy przyczepiają się do niego w centromerach.
+Metafaza mitozy – co się dzieje? | • chromosomy maksymalnie skondensowane (krótkie, grube, dobrze widoczne w mikroskopie optycznym)\n• ustawiają się w płaszczyźnie równikowej → płytka metafazowa
+Anafaza mitozy – co się dzieje? | • podział centromerów → każda chromatyda staje się osobnym chromosomem (chromosom potomny)\n• skracanie włókien wrzeciona → chromosomy potomne wędrują do przeciwległych biegunów
+Chromosom potomny – co to? | Chromatyda oddzielona od siostrzanej po podziale centromeru (w anafazie) – od tej chwili osobny chromosom.
+Telofaza mitozy – co się dzieje? | • dekondensacja (rozluźnienie) chromosomów\n• odtwarza się otoczka jądrowa, formuje się jąderko\n• zanika wrzeciono\n• na biegunach tworzą się 2 jądra potomne
+Symbole n i c – co oznaczają? | n – liczba chromosomów w pojedynczym zestawie.\nc – ilość DNA w pojedynczym zestawie.
+Niedzieląca się komórka haploidalna vs diploidalna – zapis n, c | Haploidalna: 1 zestaw → 1n, 1c.\nDiploidalna: 2 zestawy (pary homologiczne) → 2n, 2c.
+Zmiany n i c w cyklu komórkowym z mitozą (komórka diploidalna) | G₁: 2n 2c\nS: replikacja → 2n, 2c→4c\nG₂: 2n 4c\nM: każda komórka potomna dostaje po 1 chromatydzie z każdego chromosomu → 2n 2c
+Co dzieje się z n i c w fazie S? | Replikacja DNA: każdy chromosom ma teraz 2 identyczne cząsteczki DNA (chromatydy). Liczba chromosomów bez zmian (2n), ilość DNA się podwaja (2c → 4c).
+Faza G₁ – co się dzieje? | Komórka rośnie i przygotowuje się do kolejnej fazy, m.in. syntetyzuje enzymy potrzebne do replikacji DNA.
+Faza S – co się dzieje? | Replikacja DNA (podwojenie ilości) i synteza histonów. Nowe DNA łączy się z histonami → każda komórka potomna dostanie materiał identyczny z macierzystą.
+Faza G₂ – co się dzieje? | Nasilona synteza białek (bez histonów – te powstały w S), m.in. białek do podziału. Dzielą się organelle półautonomiczne (mitochondria, plastydy).
+Mitoza vs cytokineza (w fazie M) | Mitoza – podział JĄDRA na 2 jądra identyczne genetycznie.\nCytokineza – podział CYTOPLAZMY → 2 komórki potomne.
+Znaczenie mitozy (4) | • wzrost i rozwój organizmu\n• regeneracja (np. gojenie ran)\n• wymiana zużytych komórek (np. naskórka)\n• rozmnażanie bezpłciowe (niektóre protisty, grzyby, rośliny)
+Podział prosty bakterii | Nie jest mitozą (brak jądra, DNA w cytozolu). DNA replikuje się przed podziałem, kopie są rozdzielane do komórek potomnych.\nBrak centrosomów i wrzeciona – kopie DNA przyczepione do błony/ściany w różnych miejscach odsuwają się podczas wzrostu komórki.
+Apoptoza – co to? | Genetycznie zaprogramowana (programowana) śmierć komórki. Naturalny proces regulujący liczbę komórek w organizmach wielokomórkowych.
+Apoptoza – co umożliwia? (4 + przykłady) | • usuwanie zbędnych struktur – zanik ogona kijanki\n• eliminację niepotrzebnych komórek – obumieranie części neuronów w rozwoju zarodka\n• kształtowanie części ciała – zanik błony pławnej między palcami u ssaków\n• eliminację komórek uszkodzonych (zakażonych, wadliwych komórek odpornościowych)
+Allele – co to? | Wersje tego samego genu. Chromosomy homologiczne mają te same geny, ale ich allele mogą się różnić (np. A, B, C vs a, b, c).
+Crossing-over – skutek | Wymiana fragmentów chromatyd między chromosomami homologicznymi → chromosomy o nowej kombinacji alleli → zróżnicowanie genetyczne osobników w gatunku.
+II podział mejotyczny – co przed nim i co daje? | Przed nim NIE ma replikacji DNA. Dzielą się obie komórki z I podziału → 4 komórki potomne, każda z pojedynczym zestawem chromosomów (n).
+Profaza II | • ponowna kondensacja chromosomów\n• zanikają otoczka jądrowa i jąderko\n• formuje się wrzeciono
+Metafaza II | • chromosomy ustawiają się w płaszczyźnie równikowej\n• mikrotubule wrzeciona przyczepiają się do centromerów
+Anafaza II | • włókna wrzeciona się skracają\n• centromery się dzielą → chromatydy (jako chromosomy potomne) wędrują do biegunów
+Telofaza II | • chromosomy się rozluźniają\n• odtwarzają się otoczka jądrowa i jąderko\n• cytokineza
+Anafaza I vs anafaza II – co rozchodzi się do biegunów? | Anafaza I: całe chromosomy homologiczne (centromery się NIE dzielą).\nAnafaza II (i mitoza): chromatydy – po podziale centromerów.
+Dlaczego podczas mitozy i mejozy zanika jąderko? | W jąderku powstaje rRNA dzięki rozluźnionej chromatynie. Na początku podziału chromatyna kondensuje się w chromosomy metafazowe → informacja genetyczna nie jest odczytywana → jąderko zanika.
+Skąd zróżnicowanie genetyczne w mejozie i po co ono? | Crossing-over (profaza I) + losowe rozchodzenie się chromosomów (anafaza I).\nPo co: w każdym pokoleniu nowe kombinacje alleli → część potomstwa przetrwa zmiany środowiska (spadek tlenu, zasolenie, nowy drapieżnik).
+Mitoza vs mejoza – porównanie | Mitoza: komórki 2n i 1n; 1 podział; 2 komórki; ta sama liczba chromosomów i kombinacja alleli; wzrost, gojenie, odnowa tkanek.\nMejoza: tylko komórki 2n; 2 podziały; 4 komórki; liczba chromosomów o połowę mniejsza, nowa kombinacja alleli; rozmnażanie płciowe (stała liczba chromosomów w gatunku).
+Siateczka śródplazmatyczna (ER) – co to i skąd? | System błon w postaci spłaszczonych cystern i rozgałęzionych kanalików. Powstaje z zewnętrznej błony otoczki jądrowej, rozciąga się po całej komórce.\nRER – z rybosomami, SER – bez.
+Struktury otoczone jedną błoną – które i jak współpracują? | Siateczka śródplazmatyczna, aparat Golgiego, lizosomy, peroksysomy, wakuole. Tworzą system przedziałów kontaktujących się pęcherzykami transportującymi.
+RER – jakie białka powstają na jej rybosomach? (3) | • integralne białka błonowe (wbudowywane w błonę siateczki podczas syntezy)\n• białka kierowane poza komórkę (wydzielnicze)\n• białka pozostające we wnętrzu (świetle) organelli
+Modyfikacje białek w RER | Dołączanie reszt kwasów tłuszczowych (zakotwiczenie białka w błonie), grup hydroksylowych, cukrów.
+Gdzie jest dużo RER i dlaczego? | W komórkach wydzielniczych (np. trzustki – enzymy trawienne, hormony), bo RER produkuje białka wydzielnicze, które przez AG idą poza komórkę.
+SER – co syntetyzuje? | Lipidy: triglicerydy (tłuszcze właściwe), fosfolipidy, cholesterol i jego pochodne (hormony steroidowe, sole żółciowe, witamina D₃).
+SER – inne funkcje (wątroba, mięśnie) | Wątroba: neutralizacja i usuwanie szkodliwych substancji (np. alkoholu etylowego).\nWłókna mięśniowe: magazyn jonów Ca²⁺ potrzebnych do skurczu.
+Flipazy | Enzymy przenoszące nowe fosfolipidy z zewnętrznej (cytozolowej) monowarstwy błony siateczki do wewnętrznej.
+Jak powstaje kropla tłuszczu w SER? | Tłuszcze właściwe syntetyzowane między 2 monowarstwami błony → kropla rośnie i się odrywa. Otoczona monowarstwą fosfolipidową (bo tłuszcz jest hydrofobowy).
+Sekwencja sygnałowa | Krótki końcowy fragment białka, który kieruje je do konkretnego organellum (jądro, mitochondria, chloroplasty, peroksysomy). Brak sekwencji → białko zostaje w cytozolu.
+Jak białko trafia do jądra? | Receptor w cytozolu rozpoznaje sekwencję sygnałową → kompleks białko–receptor przechodzi przez por jądrowy → w jądrze białko się odłącza → receptor wraca do cytozolu.
+Aparat Golgiego – strefa cis i trans | Cis (wejściowa) – od strony ER, odbiera pęcherzyki z siateczki.\nTrans (wyjściowa) – od strony błony komórkowej, oddzielają się pęcherzyki do błony albo tworzące lizosomy (zwierzęta) / wakuole (rośliny).\nAG = 3–20 cystern w stosie.
+Aparat Golgiego – rośliny vs zwierzęta | Rośliny: w cysternach powstają polisacharydy ściany (pektyny, hemicelulozy).\nZwierzęta: szczególnie rozwinięty w komórkach wydzielniczych (gruczoły dokrewne – tarczyca; zewnątrzwydzielnicze – ślinianki).
+Mikrotubule – budowa | Długie rurki z białka tubuliny (dimery). Dynamiczne: polimeryzacja (wydłużanie) i depolimeryzacja (skracanie, zanik). U zwierząt ośrodek formowania – centrosom przy jądrze.
+Funkcje mikrotubul (4) | • utrzymują organelle na miejscu\n• szlaki transportu wewnątrzkomórkowego\n• wrzeciono podziałowe\n• rusztowanie rzęsek i wici
+Transport po mikrotubulach – jak i przykład? | Białka transportujące łączą się z mikrotubulą i przenoszą pęcherzyki z substancjami. Np. transport neuroprzekaźników w neuronach.
+Centriole | Struktury w centrosomie – ośrodki organizacji mikrotubul w komórkach zwierzęcych (zbudowane z mikrotubul).
+Średnice włókien cytoszkieletu | Mikrotubula ~25 nm > filament pośredni ~10 nm > filament aktynowy ~7 nm.
+Endosymbioza chloroplastów – przebieg | Heterotroficzny eukariont (już z mitochondriami) wchłonął sinice, ale ich nie strawił → symbioza (sinice dają związki organiczne, dostają ochronę) → sinice stały się chloroplastami → autotroficzna komórka, przodek roślin.
+Wodniczki protistów – rodzaje | • pokarmowe – trawienie pokarmu\n• tętniące – osmoregulacja (usuwanie nadmiaru wody)
+Wodniczki tętniące – u kogo i dlaczego? | U protistów słodkowodnych bez ściany komórkowej. Żyją w środowisku hipotonicznym → woda napływa osmotycznie → groziłoby pęknięcie → wodniczki zbierają i wyrzucają nadmiar wody.
+Budowa wodniczki tętniącej | Najprostsze – zwykły pęcherzyk. Bardziej złożone: kanały doprowadzające wodę + kanał wyrzutowy otwierający się na zewnątrz (np. pantofelek).
+Kryształy szczawianu wapnia – gdzie i jak obserwować? | W wakuolach komórek roślinnych (uboczny produkt przemiany materii). Preparat z suchego zewnętrznego liścia cebuli lub liścia bluszczu pod mikroskopem.
+Związek budowy z funkcją RER (polecenie) | Rybosomy na powierzchni → synteza białek; białka wnikają do wnętrza/błony siateczki, są modyfikowane i w pęcherzykach trafiają do AG. Duża powierzchnia cystern = dużo rybosomów.
+Powiązania ER – aparat Golgiego – błona komórkowa (polecenie) | ER produkuje białka i lipidy → pęcherzyki do strefy cis AG → modyfikacja, sortowanie → pęcherzyki ze strefy trans → fuzja z błoną (egzocytoza, wbudowanie składników błony).
+Funkcja lizosomów u protistów (polecenie) | Trawienie wewnątrzkomórkowe pokarmu – lizosomy łączą się z wodniczkami pokarmowymi (oraz trawią zużyte organelle).
