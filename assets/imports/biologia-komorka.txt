@@ -181,3 +181,86 @@ Cytoszkielet – gdzie i z czego? | We wszystkich komórkach eukariotycznych. Fi
 Filamenty aktynowe (mikrofilamenty) – budowa i funkcje | Z aktyny, najwięcej pod błoną (wytrzymałość, zmiany kształtu). Funkcje: podział cytoplazmy u zwierząt (pierścień kurczliwy), ruch pełzakowaty, skurcz mięśni, ruch organelli (np. chloroplastów), otaczanie pokarmu przy fagocytozie, ruch cytozolu.
 Ruch cytozolu w komórkach roślinnych | Odbywa się wokół wakuol – jednokierunkowo lub naprzemiennie; umożliwia transport substancji między organellami.
 Filamenty pośrednie – budowa i funkcja | Z różnych białek, m.in. keratyny. Sztywne i wytrzymałe – funkcja wzmacniająca (odporność na rozciąganie). Sieć wokół jądra aż do błony, dobrze rozwinięta w nabłonku; wchodzą w skład macierzy jądrowej.
+// ---------- mitochondria – szczegóły
+Mitochondrium – budowa | Kształt owalny lub kulisty. 2 błony z przestrzenią międzybłonową: zewnętrzna gładka, wewnętrzna pofałdowana w grzebienie. Wnętrze – matriks (enzymy, rybosomy, mtDNA).
+Co jest w wewnętrznej błonie mitochondrium? | Przenośniki elektronów tworzące łańcuch oddechowy oraz syntaza ATP.
+Oddychanie tlenowe – na czym polega i gdzie? | Uwalnianie energii ze związków organicznych i magazynowanie jej w ATP. Główne etapy – w mitochondriach (we wszystkich komórkach eukariotycznych oddychających tlenowo).
+Od czego zależy liczba i rozmieszczenie mitochondriów? | Od zapotrzebowania na energię – im większe, tym więcej mitochondriów i większa powierzchnia wewnętrznej błony. Leżą tam, gdzie potrzeba energii, np. u plemnika – u podstawy wici.
+// ---------- plastydy
+Plastydy – co to i rodzaje | Organelle roślin i niektórych protistów.\nBarwne: etioplasty, chloroplasty, chromoplasty.\nBezbarwne: leukoplasty.\nPowstają z proplastydów, mogą się dzielić.
+Cechy wspólne wszystkich plastydów | 2 błony oddzielone przestrzenią międzybłonową, własne (plastydowe) DNA i rybosomy.
+Przekształcanie się plastydów | Proplastydy → w świetle chloroplasty, w ciemności etioplasty (te w świetle → chloroplasty). Leukoplasty mogą przejść w chloroplasty, chloroplasty w chromoplasty (np. dojrzewanie owoców).
+Chloroplasty – gdzie, barwniki, funkcja | Miękisz asymilacyjny (liście, niezdrewniałe łodygi). Zielony chlorofil + żółte i pomarańczowe karotenoidy. Fotosynteza.
+Etioplasty | W liściach i łodygach roślin, które rosły w ciemności. Żółty barwnik, który w świetle zmienia się w chlorofil.
+Chromoplasty | W kwiatach i owocach. Żółte i pomarańczowe karotenoidy. Przywabiają zapylaczy i zwierzęta rozsiewające nasiona.
+Leukoplasty | Bezbarwne, w miąższu spichrzowym (nasiona, bulwy, kłącza, korzenie). Magazynują skrobię (amyloplasty) lub tłuszcze (elajoplasty).
+Rodzaje plastydów i ich funkcje (polecenie) | Chloroplasty – fotosynteza\nChromoplasty – barwa kwiatów i owoców, przywabianie zwierząt\nLeukoplasty – magazyn skrobi/tłuszczu\nEtioplasty – w ciemności, zawiązek chloroplastów
+// ---------- lizosomy, peroksysomy, Golgi
+Lizosomy – budowa i gdzie występują? | Niewielkie pęcherzyki otoczone jedną błoną, u zwierząt i wielu protistów. Zawierają enzymy rozkładające złożone związki organiczne (białka, lipidy) na prostsze.
+Dlaczego wnętrze lizosomu jest kwaśne? | Enzymy lizosomalne działają tylko w pH ≈ 5 – pompy protonowe w błonie (z energią ATP) wpompowują H⁺ z cytozolu do lizosomu.
+Jak komórka chroni się przed własnymi enzymami lizosomalnymi? | Błonę lizosomu od wewnątrz pokrywa warstwa cukrów odpornych na enzymy, a w obojętnym cytozolu (pH 7,2) enzymy tracą aktywność.
+Co trawią lizosomy i co dzieje się z produktami? | Uszkodzone organelle i składniki pobrane przez endocytozę. Produkty (aminokwasy, cukry proste, nukleotydy) → do cytozolu (nowe syntezy lub wyrzucenie z komórki). Niestrawione resztki – usuwane egzocytozą.
+Gdzie lizosomów jest najwięcej? | U organizmów z trawieniem wewnątrzkomórkowym (niektóre bezkręgowce, protisty – fagocytoza, pinocytoza) i w komórkach żernych kręgowców, np. leukocytach fagocytujących drobnoustroje.
+Peroksysomy – budowa, pochodzenie | Drobne pęcherzyki z jedną błoną we wszystkich komórkach eukariotycznych. Powstają z gładkiej siateczki, enzymy z wolnych rybosomów cytoplazmatycznych.
+Peroksysomy – jakie reakcje? | Reakcje z udziałem tlenu, m.in. wytwarzanie mieliny (otoczki neuronów) i neutralizacja substancji szkodliwych (alkohol etylowy, leki).
+Katalaza | Enzym peroksysomów rozkładający szkodliwy nadtlenek wodoru: 2 H₂O₂ → 2 H₂O + O₂. Bardzo aktywna – ok. 6 mln cząsteczek H₂O₂ na minutę.
+Dlaczego H₂O₂ jest groźny? | To reaktywna forma tlenu – uszkadza lipidy błon, białka i kwasy nukleinowe, co może prowadzić do poważnych chorób.
+Aparat Golgiego – jakie procesy zachodzą w nim z białkami? | Modyfikacja (np. przyłączanie cukrów), sortowanie i pakowanie białek do pęcherzyków transportujących. To główny szlak białek od siateczki szorstkiej do miejsc przeznaczenia.
+Losy pęcherzyków z aparatu Golgiego | 5a – przekształcają się w lizosomy lub wakuole.\n5b – zlewają się z błoną komórkową: rośnie powierzchnia błony i zachodzi wydzielanie (sekrecja) białek.
+// ---------- ściana komórkowa
+Ściana komórkowa – u kogo i z czego? | Bakterie – mureina, grzyby – chityna, rośliny – celuloza, także niektóre protisty. Jest wytrzymała i elastyczna – chroni i pozwala rosnąć.
+Funkcje ściany komórkowej (4) | 1. nadaje kształt\n2. chroni przed uszkodzeniami mechanicznymi\n3. chroni przed pęknięciem w roztworze hipotonicznym\n4. chroni przed drobnoustrojami chorobotwórczymi
+Protoplast | Część komórki ograniczona błoną komórkową (leży pod ścianą komórkową).
+Celuloza w ścianie – budowa | Nierozgałęzione łańcuchy z kilku–kilkunastu tysięcy reszt glukozy (wiązania 1,4-β-glikozydowe). Synteza – enzym w błonie komórkowej. Łańcuchy łączą się wiązaniami wodorowymi w mikrofibryle celulozowe.
+Budowa ściany komórkowej roślin (polecenie) | Szkielet z wiązek mikrofibryli celulozowych + macierz między nimi: hemicelulozy, pektyny, białka i woda. Sąsiednie ściany spaja blaszka środkowa z pektyn.
+Hemicelulozy i pektyny | Rozgałęzione polisacharydy, krótsze od celulozy. Syntetyzowane w aparacie Golgiego, transportowane do ściany w pęcherzykach.
+Białka w ścianie komórkowej | Jest ich dużo mniej niż polisacharydów; funkcje budulcowe i enzymatyczne, m.in. enzymy wytwarzające kutynę, ligninę i suberynę.
+Modyfikacje ścian komórkowych | Powlekanie (adkrustacja) i wysycanie (inkrustacja) – np. kutyną, ligniną, suberyną.
+Kutyna, lignina, suberyna | Kutyna – w kutykuli na skórce pędu, chroni przed utratą wody.\nLignina – w drewnie, wzmacnia i umożliwia pionowy transport wody.\nSuberyna – w korkowicy, chroni przed temperaturą, utratą wody i urazami.
+Ściana pierwotna vs wtórna | Pierwotna – cienka, delikatna, w młodych rosnących komórkach (ok. 5% celulozy, 30% hemiceluloz i pektyn, 5% białek, 60% wody); na skórce pędu powleczona kutyną.\nWtórna – gruba, wytrzymała, więcej celulozy, mniej białek i wody; w drewnie wysycona ligniną, w korkowicy powleczona suberyną.
+Ściana komórkowa bakterii – budowa | Mureina – peptydoglikan z sacharydów NAG (N-acetyloglukozamina) i NAM (kwas N-acetylomuraminowy) ułożonych naprzemiennie w łańcuchy, połączonych tetra- i pentapeptydami. Sztywna, chroni przed pęknięciem w środowisku hipotonicznym.
+Połączenia międzykomórkowe – po co? | Zapewniają spójność (integralność) tkanek i kontakt między komórkami.
+Blaszka środkowa | Z pektyn, spaja ściany pierwotne sąsiednich komórek roślinnych. Gdy się rozpuszcza – komórki się rozsuwają (np. dojrzewające owoce miękną).
+Plazmodesmy | Cienkie pasma cytoplazmy otoczone błoną, przechodzące przez jamki w ścianach – łączą cytozol i siateczki sąsiednich komórek roślinnych. Transport jonów i małych cząsteczek (mogą przechodzić też wirusy).
+Jak połączone są komórki tkanek roślinnych? (polecenie) | Blaszką środkową (spaja ściany) i plazmodesmami (łączą cytoplazmę).
+// ---------- rzęski, wici, cytozol
+Rzęski prokariotyczne vs eukariotyczne – budowa | Prokarioty: ciałko podstawowe, hak i białkowe włókno.\nEukarioty: wypustki cytoplazmy okryte błoną, trzon z mikrotubul wyrastających z ciałka podstawowego.
+Budowa rzęski/wici eukariotycznej | Trzon: 9 par mikrotubul na obwodzie + 1 para w centrum (9×2 + 2).\nCiałko podstawowe: 9 trypletów mikrotubul.
+Rzęski vs wici u eukariontów | Ten sam plan budowy. Rzęski – krótkie i liczne (np. orzęski). Wici – długie i nieliczne, zwykle 1–2 (np. wiciowce).
+Obserwacja ruchu cytozolu – na czym? jak przyspieszyć? | Liście moczarki kanadyjskiej. Zanurzyć w ciepłej wodzie (ok. 37°C) i podgrzać pod żarówką 100 W (ok. 60 min) – cytoplazma porusza się szybciej.
+Znaczenie mikrotubul w komórce (polecenie) | Budują wrzeciono podziałowe (rozdział chromosomów), rzęski i wici (ruch), centrosom; utrzymują kształt i transport wewnątrz komórki.
+Znaczenie porów jądrowych (polecenie) | Umożliwiają kontrolowany transport między jądrem a cytoplazmą (mRNA, tRNA, podjednostki rybosomów na zewnątrz; białka i nukleotydy do środka) mimo podwójnej otoczki.
+// ---------- chromatyna i chromosomy
+Kondensacja chromatyny – kiedy największa i po co? | Podczas podziału komórki – dzięki temu materiał genetyczny jest dokładnie rozdzielany do komórek potomnych.
+Kiedy DNA jest wolne (bez histonów)? | Podczas replikacji (faza S) i odczytywania informacji genetycznej (fazy G₁, G₂, G₀).
+Nukleosom | Rdzeń z 8 cząsteczek histonów owinięty DNA. Histon łącznikowy zapobiega rozwinięciu nukleosomu i stabilizuje włókno 30 nm.
+Hierarchiczny model upakowania chromatyny – etapy | 1. wolne DNA (kilka cm)\n2. sznur nukleosomów (ok. 7× krótszy)\n3. włókno chromatyny 30 nm (ok. 40×)\n4. pętle przyczepione do macierzy jądrowej – jądro interfazowe (ok. 1700×)\n5. chromosom metafazowy – pętle wokół rdzenia z białek macierzy (ok. 12 tys.×)
+Chromosom metafazowy – budowa | 2 chromatydy siostrzane (każda z 1 cząsteczką DNA, identyczne – powstały w replikacji), połączone centromerem; ramiona chromosomu. Najbardziej skondensowana postać chromatyny.
+Ile chromosomów ma komórka człowieka? | Komórki ciała – 46 (diploidalne, 2n: zestaw od matki i od ojca). Gamety – 23 (haploidalne).
+Chromosomy homologiczne | Odpowiadające sobie chromosomy z dwóch zestawów (od matki i ojca) – ta sama wielkość, geny dla tych samych cech. Wyjątek: chromosomy płci X i Y.
+Kariotyp | Zestaw chromosomów komórki (np. kariotyp komórki ciała mężczyzny: 22 pary + XY).
+// ---------- cykl komórkowy
+Cykl komórkowy – definicja | Ogół procesów wzrostu i podziału komórki – od jej powstania do podziału na dwie komórki potomne.
+Etapy cyklu komórkowego | Interfaza – komórka rośnie, powiela organelle, podwaja DNA.\nFaza M – podział: kariokineza (podział jądra) + cytokineza (podział cytoplazmy).
+Mitoza a kariokineza | Mitoza to kariokineza zachodząca w cyklu komórkowym. Innym rodzajem kariokinezy jest mejoza.
+Punkty kontrolne cyklu komórkowego | Momenty, w których komórka sprawdza poprawność procesu (STOP!):\nG₁ – uszkodzony DNA, niesprzyjające otoczenie\nS – nieukończona replikacja\nG₂ – uszkodzony DNA lub nieukończona replikacja\nM – chromosomy źle przyłączone do wrzeciona
+Białko p53 – rola | Białko regulatorowe cyklu: przy uszkodzeniu DNA zatrzymuje cykl (czas na naprawę); gdy naprawa się nie uda – kieruje komórkę na apoptozę.
+Faza G₀ | Wyjście komórki z cyklu komórkowego (przestaje się dzielić).
+Transformacja nowotworowa – przyczyna i skutek | Brak lub wadliwe p53 → komórka dzieli się mimo uszkodzonego DNA → przemiana w komórkę nowotworową, dzielącą się nadmiernie i bez kontroli → tkanka nowotworowa.
+Wrzeciono kariokinetyczne – rośliny vs zwierzęta | Rośliny – zwykle bez centrosomu, wrzeciono tworzą białka motoryczne.\nZwierzęta – centrosom podwaja się w interfazie, w mitozie tworzy włókna wrzeciona, w cytokinezie trafia do komórek potomnych.
+Cytokineza w komórce zwierzęcej | Zaczyna się w anafazie. Filamenty aktynowe i miozynowe tworzą pierścień kurczliwy pod błoną → bruzda podziałowa → zaciśnięcie i rozdział cytoplazmy.
+Cytokineza w komórce roślinnej | Zaczyna się na początku telofazy. Wrzeciono cytokinetyczne; w płaszczyźnie równikowej pęcherzyki Golgiego (pektyny, hemicelulozy) zlewają się w przegrodę komórkową → łączy się z błoną → blaszka środkowa → nowe ściany po obu stronach.
+// ---------- mejoza
+Mejoza – definicja | Podział jądra, w którym z 1 komórki diploidalnej (2n) powstają 4 komórki haploidalne (n) – podział redukcyjny.
+Co umożliwia mejoza? | U zwierząt – wytwarzanie gamet.\nU roślin i grzybów – wytwarzanie mejospor (zarodników).
+W jakich komórkach zachodzi mitoza, a w jakich mejoza? | Obie tylko u eukariontów. Mitoza – w diploidalnych i haploidalnych. Mejoza – tylko w diploidalnych.
+Interfaza a mejoza | Przed mejozą jest interfaza (G₁, S, G₂). Między I a II podziałem mejotycznym interfazy nie ma – dlatego rozpoczęcie mejozy = wyjście z cyklu komórkowego.
+Ciekawostka: mejoza u kobiet | Może trwać ponad 40 lat – zaczyna się przed urodzeniem, zatrzymuje na początku i jest kontynuowana tuż przed każdą owulacją.
+Profaza I – co się dzieje? | Zanika otoczka i jąderko, formuje się wrzeciono, chromosomy kondensują. Chromosomy homologiczne łączą się w pary (koniugacja) → biwalenty (tetrady chromatyd). Zachodzi crossing-over, potem homologi zaczynają się rozdzielać.
+Koniugacja, biwalent, tetrada | Koniugacja – łączenie się chromosomów homologicznych w pary.\nBiwalent (tetrada chromatyd) – para homologów = 4 chromatydy.
+Crossing-over | Wymiana odcinków chromatyd między chromosomami homologicznymi w biwalencie (profaza I) – nowe kombinacje alleli, źródło zmienności.
+Metafaza I | Biwalenty ustawiają się w płaszczyźnie równikowej, włókna wrzeciona łączą się z centromerami.
+Anafaza I | Chromosomy homologiczne rozchodzą się losowo do biegunów – po jednym z każdej pary (każdy nadal z 2 chromatyd).
+Telofaza I | Chromosomy częściowo dekondensują, odtwarzają się otoczki jądrowe i jąderka, zachodzi cytokineza.
+Zmiany liczby chromosomów (n) i DNA (c) w mejozie | G₁: 2n, 2c\nS: replikacja → 2n, 4c\nG₂: 2n, 4c\npo I podziale: 1n, 2c (redukcja chromosomów)\npo II podziale: 1n, 1c (chromatydy → chromosomy potomne)
+Znaczenie mejozy (3) | 1. rozmnażanie płciowe – wytwarzanie gamet\n2. stała liczba chromosomów w pokoleniach – gamety i mejospory mają połowę chromosomów\n3. zróżnicowanie genetyczne – crossing-over i losowa segregacja chromosomów
