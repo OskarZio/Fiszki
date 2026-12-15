@@ -1,0 +1,30 @@
+#fiszki
+#talia: Komórka 3: jądro i chromatyna
+#przedmiot: bio
+Gdzie występuje jądro komórkowe? Ile ich bywa? | Tylko w komórkach eukariotycznych. Zwykle jedno, ale są komórki dwujądrowe i wielojądrowe (komórczaki).
+Komórczaki – rodzaje | Cenocyty – wielokrotne podziały jądra bez podziału cytoplazmy (np. strzępki niektórych grzybów).\nSyncytia – zlanie się wielu jednojądrowych komórek (np. włókna mięśni szkieletowych człowieka).
+Które komórki eukariotyczne nie mają jądra? | Np. krwinki czerwone ssaków – jądro zanika podczas specjalizacji.
+Budowa jądra komórkowego | Otoczka jądrowa (2 błony: wewnętrzna i zewnętrzna) z porami jądrowymi; wnętrze: chromatyna, macierz jądrowa, nukleoplazma, jąderko.
+Pory jądrowe | Białkowe kompleksy w otoczce jądrowej z kanałami do transportu substancji między jądrem a cytoplazmą.
+Chromatyna | Kompleks DNA i histonów budujący chromosomy. Między podziałami – cienkie, długie nici; podczas podziału – grube, krótkie, pałeczkowate chromosomy.
+Macierz jądrowa | Sieć białkowych włókien tworzących szkielet jądra – stabilizuje jądro.
+Funkcje jądra komórkowego (2) | 1. kontrola większości procesów życiowych komórki (przez kontrolę syntezy białek)\n2. powielanie i przekazywanie materiału genetycznego do komórek i organizmów potomnych
+Nukleoplazma | Koloidalny roztwór w jądrze, zawiera m.in. RNA oraz białka enzymatyczne i regulatorowe.
+Jąderko | Nieobłoniona, zwykle kulista struktura w jądrze: chromatyna jąderkowa, RNA, białka. Powstaje tu rRNA, które łączy się z białkami w podjednostki rybosomów.
+Geny – co to? | Odcinki DNA w chromosomach, w których zapisana jest informacja genetyczna. Nie opuszczają jądra – są wzorcem do syntezy mRNA, tRNA i rRNA.
+Ekspresja genów – co to i gdzie? | Ciąg procesów od syntezy RNA do syntezy białka.\n1. w jądrze: powstaje mRNA, tRNA i podjednostki rybosomów → przez pory do cytoplazmy\n2. w cytoplazmie: na podstawie mRNA, z udziałem tRNA i rybosomów, powstaje białko
+Rola mRNA, tRNA i rybosomu w syntezie białka | mRNA – informacja o kolejności aminokwasów (struktura pierwszorzędowa)\ntRNA – przynosi aminokwasy\nrybosom – łączy aminokwasy w odpowiedniej kolejności
+Dlaczego prawie cały transport jądro–cytoplazma idzie przez pory? | Bo otoczka jądrowa to dwie błony – podwójna bariera uniemożliwia swobodny przepływ substancji.
+Od czego zależy liczba porów jądrowych? | Od aktywności metabolicznej komórki – komórki bardzo aktywne mają dużo więcej porów.
+Co przechodzi przez pory z jądra do cytoplazmy, a co odwrotnie? | Z jądra: mRNA, tRNA, podjednostki rybosomów.\nDo jądra: histony, enzymy, białka rybosomalne, wolne nukleotydy.
+Jądrowy kompleks porowy (NPC) | Budowa poru jądrowego – z białek nukleoporyn (ok. 1000 cząsteczek, 30 rodzajów). Zaburzenia transportu jądrowego → choroby neurodegeneracyjne: SM, SLA, Alzheimer, Parkinson, Huntington.
+Kondensacja chromatyny – kiedy największa i po co? | Podczas podziału komórki – dzięki temu materiał genetyczny jest dokładnie rozdzielany do komórek potomnych.
+Kiedy DNA jest wolne (bez histonów)? | Podczas replikacji (faza S) i odczytywania informacji genetycznej (fazy G₁, G₂, G₀).
+Nukleosom | Rdzeń z 8 cząsteczek histonów owinięty DNA. Histon łącznikowy zapobiega rozwinięciu nukleosomu i stabilizuje włókno 30 nm.
+Hierarchiczny model upakowania chromatyny – etapy | 1. wolne DNA (kilka cm)\n2. sznur nukleosomów (ok. 7× krótszy)\n3. włókno chromatyny 30 nm (ok. 40×)\n4. pętle przyczepione do macierzy jądrowej – jądro interfazowe (ok. 1700×)\n5. chromosom metafazowy – pętle wokół rdzenia z białek macierzy (ok. 12 tys.×)
+Chromosom metafazowy – budowa | 2 chromatydy siostrzane (każda z 1 cząsteczką DNA, identyczne – powstały w replikacji), połączone centromerem; ramiona chromosomu. Najbardziej skondensowana postać chromatyny.
+Ile chromosomów ma komórka człowieka? | Komórki ciała – 46 (diploidalne, 2n: zestaw od matki i od ojca). Gamety – 23 (haploidalne).
+Chromosomy homologiczne | Odpowiadające sobie chromosomy z dwóch zestawów (od matki i ojca) – ta sama wielkość, geny dla tych samych cech. Wyjątek: chromosomy płci X i Y.
+Kariotyp | Zestaw chromosomów komórki (np. kariotyp komórki ciała mężczyzny: 22 pary + XY).
+Sekwencja sygnałowa | Krótki końcowy fragment białka, który kieruje je do konkretnego organellum (jądro, mitochondria, chloroplasty, peroksysomy). Brak sekwencji → białko zostaje w cytozolu.
+Jak białko trafia do jądra? | Receptor w cytozolu rozpoznaje sekwencję sygnałową → kompleks białko–receptor przechodzi przez por jądrowy → w jądrze białko się odłącza → receptor wraca do cytozolu.

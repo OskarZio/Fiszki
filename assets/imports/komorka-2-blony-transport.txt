@@ -1,0 +1,61 @@
+#fiszki
+#talia: Komórka 2: błony i transport
+#przedmiot: bio
+Błona komórkowa vs błony śródplazmatyczne | Błona komórkowa oddziela komórkę od otoczenia. Błony śródplazmatyczne tworzą wewnątrz komórki odrębne przedziały. Prokarioty mają zwykle tylko błonę komórkową, eukarioty – obie.
+Funkcje błon biologicznych (3) | 1. naturalna bariera ochronna (zmiany składu chemicznego, uszkodzenia mechaniczne, drobnoustroje)\n2. odbierają sygnały z otoczenia i przekazują je do wnętrza\n3. pośredniczą w wymianie substancji
+Z czego zbudowane są błony? | Głównie z białek i lipidów → błony białkowo-lipidowe.
+Dwuwarstwa lipidowa – budowa | Głównie fosfolipidy (mniej glikolipidów). Hydrofobowe ogony do środka dwuwarstwy, hydrofilowe głowy na zewnątrz – w stronę wody.
+Cholesterol w błonie | Tylko w błonie komórek zwierzęcych. Wbudowuje się między ogony kwasów tłuszczowych → uszczelnia dwuwarstwę i zmniejsza jej płynność.\n(u bakterii, roślin i grzybów brak – mogą być inne lipidy izoprenowe)
+Model płynnej mozaiki | Model budowy błony: dwuwarstwa lipidowa to „morze”, a białka to pływające w nim „góry lodowe”.
+Jakie białka wchodzą w skład błon? | Białka proste, lipoproteiny i glikoproteiny.
+Białka integralne | Mają części hydrofobowe wnikające w dwuwarstwę i hydrofilowe kontaktujące się z wodą po jednej lub obu stronach (mogą przebijać błonę – transbłonowe – lub nie).
+Białka powierzchniowe (peryferyczne) | Hydrofilowe, nie wnikają w dwuwarstwę, luźno związane z białkami integralnymi (wiązania jonowe i wodorowe).
+Dlaczego białka integralne mają fragmenty hydrofobowe? | Bo wnikają do hydrofobowego wnętrza dwuwarstwy lipidowej – fragment hydrofobowy łączy się z ogonami lipidów.
+Podział białek błonowych ze względu na funkcję (4) | 1. transportujące – wymiana substancji\n2. kotwiczące – wytrzymałość mechaniczna błony\n3. receptorowe – odbierają sygnały\n4. enzymatyczne – przyspieszają reakcje
+Właściwości błon (3) | 1. płynność\n2. asymetria\n3. półprzepuszczalność (selektywna przepuszczalność)
+Płynność błon – od czego zależy? | Od rodzaju fosfolipidów:\nkrótkie i nienasycone łańcuchy → większa płynność (są wygięte, nie przylegają)\ndługie i nasycone łańcuchy oraz steroidy → mniejsza płynność (proste, ściśle przylegają)
+Płynność a przepuszczalność | Im płynniejsza błona – tym większa przepuszczalność (szybszy transport). Im mniej płynna – tym większa spójność i szczelność.
+Asymetria błon – co to? | Każda z dwóch warstw ma inny skład lipidów i białek. Np. zewnętrzna warstwa błony komórek zwierzęcych jest bogata w glikolipidy i glikoproteiny.
+Glikokaliks – co to i funkcja? | Silnie uwodniony płaszcz cukrowy z łańcuchów glikolipidów i glikoprotein na zewnętrznej powierzchni błony komórek zwierzęcych. Chroni przed uszkodzeniami chemicznymi i mechanicznymi, umożliwia rozpoznawanie się komórek.
+Antygeny powierzchniowe | Glikolipidy i glikoproteiny błony znakujące komórki, żeby układ odpornościowy nie uznał ich za obce. Np. antygeny A i B krwinek → grupy krwi AB0.
+Dlaczego zróżnicowanie antygenów chroni populację? | Bakteria z antygenem podobnym do A rozwinie się u osób z grupą A lub AB (nie rozpozna jej układ odpornościowy), ale osoby z grupą 0 i B ją zwalczą – nie zachoruje cała populacja.
+Transport przez białka błonowe – rodzaje | Bierny – przez białka kanałowe lub nośnikowe.\nCzynny – przez białka nośnikowe lub pompy.
+Białka kanałowe | Tworzą hydrofilowe kanały otwierane/zamykane sygnałami. Zgodnie z gradientem stężeń przechodzą jony (K⁺, Na⁺) i małe polarne cząsteczki (H₂O).
+Białka nośnikowe | Wiążą substancję po jednej stronie, zmieniają kształt i uwalniają ją po drugiej. Przenoszą jony i małe polarne cząsteczki (glukoza, aminokwasy) – zgodnie z gradientem (biernie) lub wbrew niemu (czynnie – energia z gradientu jonów wytworzonego przez pompy).
+Pompy | Zawsze przenoszą substancje (głównie jony) wbrew gradientowi stężeń – transport czynny. Źródło energii: zwykle ATP.
+Transport bierny vs czynny – 2 różnice | Bierny: zgodnie z gradientem stężeń, bez nakładu energii.\nCzynny: wbrew gradientowi, wymaga energii (ATP).
+Uniport | Przenoszenie jednej substancji zgodnie z gradientem jej stężenia – transport bierny.
+Transport sprzężony – co to? | Jednoczesne przenoszenie dwóch różnych substancji, transport czynny. Rodzaje: symport i antyport.
+Symport vs antyport | Symport – dwie substancje w tym samym kierunku.\nAntyport – dwie substancje w przeciwnych kierunkach.
+Roztwór izotoniczny – co się dzieje z komórkami? | Ilość wody wpływającej = wypływającej (osmoza pozornie nie zachodzi).\nZwierzęca i roślinna – bez zmian, turgor bez zmian.
+Roztwór hipotoniczny – co się dzieje z komórkami? | Woda wpływa do komórki.\nZwierzęca – pęcznieje i pęka.\nRoślinna – lekko pęcznieje, wakuola się powiększa, turgor rośnie (ściana chroni przed pęknięciem).
+Roztwór hipertoniczny – co się dzieje z komórkami? | Woda wypływa z komórki.\nZwierzęca – kurczy się i rozpada.\nRoślinna – kształt bez zmian, wakuola się zmniejsza, protoplast odstaje od ściany (plazmoliza), turgor maleje.
+Turgor | Stan jędrności komórki roślinnej – woda wpływa do niej, aż ściana komórkowa nie pozwoli na dalsze pęcznienie.
+Plazmoliza | Odstawanie protoplastu od ściany komórkowej w wyniku osmotycznego odpływu wody (komórka roślinna w roztworze hipertonicznym).
+Deplazmoliza | Powrót splazmolizowanej komórki do stanu sprzed plazmolizy po umieszczeniu jej w roztworze hipotonicznym (np. w wodzie destylowanej).
+Doświadczenie: plazmoliza i deplazmoliza w skórce cebuli – przebieg | Etap I: skórka cebuli w 15% roztworze sacharozy → plazmoliza.\nEtap II: z jednej strony szkiełka kropla wody destylowanej, z drugiej bibuła (wciąga wodę pod szkiełko) → deplazmoliza.
+Aktywność osmotyczna – co to? | Zdolność substancji do wywoływania osmozy. Mają ją substancje osmotycznie czynne (rozpuszczalne w wodzie), nie mają – osmotycznie bierne (nierozpuszczalne).
+Aktywność osmotyczna – od największej do braku | Największa: jony (Na⁺, K⁺) i małe związki rozpuszczalne (glukoza, sacharoza) – roztwór rzeczywisty.\nMniejsza: rozpuszczalne związki wielkocząsteczkowe (niektóre białka) – roztwór koloidalny.\nBrak: związki nierozpuszczalne (skrobia, oleje) – zawiesiny i emulsje.
+Doświadczenie: glukoza vs skrobia w lejku z błoną półprzepuszczalną | Glukoza (osmotycznie czynna) – woda wpływa do roztworu, poziom w lejku się podnosi.\nSkrobia (osmotycznie bierna) – woda przepływa w obu kierunkach tak samo, poziom się nie podnosi.
+Osmoza vs dyfuzja – podobieństwo i różnica | Podobieństwo: oba to transport bierny (zgodnie z gradientem, bez energii).\nRóżnica: osmoza to ruch wody przez błonę półprzepuszczalną; dyfuzja to ruch cząsteczek substancji rozpuszczonej (np. sacharozy), także bez błony.
+Transport pęcherzykowy – co to i co przenosi? | Przenoszenie substancji w pęcherzykach z fragmentów błon. Przenosi substancje wielkocząsteczkowe (np. białka) i całe struktury (np. mniejsze komórki), które nie przejdą przez białka błonowe.
+Endocytoza vs egzocytoza | Endocytoza – z otoczenia do wnętrza komórki.\nEgzocytoza – z komórki na zewnątrz (pęcherzyk zlewa się z błoną i uwalnia zawartość).
+Fagocytoza vs pinocytoza | Fagocytoza – pobieranie drobnych nierozpuszczalnych cząstek (bakterie, szczątki organiczne).\nPinocytoza – pobieranie małych kropli płynu z substancjami rozpuszczonymi.
+Jak transport pęcherzykowy zmienia powierzchnię błony? | Oddzielanie pęcherzyków (endocytoza) – zmniejsza powierzchnię błony.\nZlewanie pęcherzyków (egzocytoza) – zwiększa powierzchnię błony.
+Jaka cecha błony pozwala pęcherzykom zlewać się z błoną komórkową? | Płynność błony (i podobna budowa wszystkich błon biologicznych).
+Przedziały komórkowe (kompartmenty) – co to? | Współpracujące ze sobą obszary komórki ograniczone błonami biologicznymi (organelle otoczone błoną i oddzielone błonami obszary cytozolu).
+Kompartmentacja – co to i po co? | Podział komórki eukariotycznej na przedziały. Zapewnia przestrzenny rozdział procesów metabolicznych – komórka działa bez zakłóceń (np. w chloroplastach synteza, w mitochondriach rozkład związków organicznych).
+pH przedziałów komórkowych | Lizosom 4,7 (najkwaśniejszy)\npęcherzyk transportujący 5,5\naparat Golgiego 6–6,7\nperoksysom 7\ncytozol, siateczka, jądro 7,2\nmitochondrium 8 (najbardziej zasadowe)
+Dlaczego różne pH w przedziałach jest ważne? | Od pH zależy działanie enzymów – białek przyspieszających procesy metaboliczne. Każdy przedział ma warunki dla swoich enzymów.
+Dlaczego duże komórki miałyby słaby transport substancji z otoczeniem? | Bo wraz ze wzrostem rozmiaru objętość rośnie szybciej niż powierzchnia – stosunek powierzchni do objętości maleje, więc za mało błony przypada na wnętrze komórki.
+Transport błonowy – co to? | Wymiana substancji między komórką a otoczeniem przez błony.
+Transport bierny – drogi | 1. dyfuzja prosta – bezpośrednio przez dwuwarstwę lipidową\n2. dyfuzja ułatwiona – z udziałem białek kanałowych lub nośnikowych
+Dyfuzja prosta – co to i co przechodzi? | Transport bezpośrednio przez dwuwarstwę lipidową, zgodnie z gradientem, bez energii. Zależy od wielkości i polarności cząsteczek: małe niepolarne (O₂, CO₂) – bez przeszkód; małe polarne (woda, glicerol) – w ograniczonym stopniu.
+Osmoza – definicja | Odmiana dyfuzji prostej: przenikanie wody (rozpuszczalnika) przez błonę półprzepuszczalną z roztworu mniej stężonego (hipotonicznego) do bardziej stężonego (hipertonicznego) – aż do wyrównania stężeń.
+Kanały jonowe – przykład | Kanały potasowe w błonach neuronów – selektywny transport bierny jonów. Białka kanału mają ładunek ujemny, a średnica poru jest dopasowana do jonów K⁺.
+Transport bierny z udziałem białek nośnikowych – przykład | Transport glukozy przez błonę krwinek czerwonych: białko wiąże glukozę, zmienia strukturę przestrzenną i uwalnia ją po drugiej stronie.
+Transport czynny – za pomocą czego? | Pomp oraz białek nośnikowych symportowych i antyportowych.
+Pompa protonowa | Komórki roślinne. Czynnie wypompowuje jony H⁺ na zewnątrz komórki, energia z rozkładu ATP.
+Przenośnik symportowy sacharoza–H⁺ | Komórki roślinne. Wprowadza sacharozę razem z H⁺ do komórki, wykorzystując gradient H⁺ z pompy protonowej. Sacharoza – czynnie, H⁺ – biernie.
+Pompa sodowo-potasowa | Czynnie wypompowuje 3 Na⁺ na zewnątrz, wprowadza 2 K⁺ do komórki. Energia z rozkładu ATP.
+Przenośnik symportowy glukoza–Na⁺ | Komórki zwierzęce, np. nabłonek jelita cienkiego. Wprowadza glukozę ze światła jelita razem z Na⁺, wykorzystując gradient Na⁺ z pompy sodowo-potasowej. Glukoza – czynnie, Na⁺ – biernie.

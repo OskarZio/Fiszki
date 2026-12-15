@@ -1,0 +1,27 @@
+#fiszki
+#talia: Komórka 8: mejoza
+#przedmiot: bio
+Mejoza – definicja | Podział jądra, w którym z 1 komórki diploidalnej (2n) powstają 4 komórki haploidalne (n) – podział redukcyjny.
+Co umożliwia mejoza? | U zwierząt – wytwarzanie gamet.\nU roślin i grzybów – wytwarzanie mejospor (zarodników).
+W jakich komórkach zachodzi mitoza, a w jakich mejoza? | Obie tylko u eukariontów. Mitoza – w diploidalnych i haploidalnych. Mejoza – tylko w diploidalnych.
+Interfaza a mejoza | Przed mejozą jest interfaza (G₁, S, G₂). Między I a II podziałem mejotycznym interfazy nie ma – dlatego rozpoczęcie mejozy = wyjście z cyklu komórkowego.
+Ciekawostka: mejoza u kobiet | Może trwać ponad 40 lat – zaczyna się przed urodzeniem, zatrzymuje na początku i jest kontynuowana tuż przed każdą owulacją.
+Profaza I – co się dzieje? | Zanika otoczka i jąderko, formuje się wrzeciono, chromosomy kondensują. Chromosomy homologiczne łączą się w pary (koniugacja) → biwalenty (tetrady chromatyd). Zachodzi crossing-over, potem homologi zaczynają się rozdzielać.
+Koniugacja, biwalent, tetrada | Koniugacja – łączenie się chromosomów homologicznych w pary.\nBiwalent (tetrada chromatyd) – para homologów = 4 chromatydy.
+Crossing-over | Wymiana odcinków chromatyd między chromosomami homologicznymi w biwalencie (profaza I) – nowe kombinacje alleli, źródło zmienności.
+Metafaza I | Biwalenty ustawiają się w płaszczyźnie równikowej, włókna wrzeciona łączą się z centromerami.
+Anafaza I | Chromosomy homologiczne rozchodzą się losowo do biegunów – po jednym z każdej pary (każdy nadal z 2 chromatyd).
+Telofaza I | Chromosomy częściowo dekondensują, odtwarzają się otoczki jądrowe i jąderka, zachodzi cytokineza.
+Zmiany liczby chromosomów (n) i DNA (c) w mejozie | G₁: 2n, 2c\nS: replikacja → 2n, 4c\nG₂: 2n, 4c\npo I podziale: 1n, 2c (redukcja chromosomów)\npo II podziale: 1n, 1c (chromatydy → chromosomy potomne)
+Znaczenie mejozy (3) | 1. rozmnażanie płciowe – wytwarzanie gamet\n2. stała liczba chromosomów w pokoleniach – gamety i mejospory mają połowę chromosomów\n3. zróżnicowanie genetyczne – crossing-over i losowa segregacja chromosomów
+Allele – co to? | Wersje tego samego genu. Chromosomy homologiczne mają te same geny, ale ich allele mogą się różnić (np. A, B, C vs a, b, c).
+Crossing-over – skutek | Wymiana fragmentów chromatyd między chromosomami homologicznymi → chromosomy o nowej kombinacji alleli → zróżnicowanie genetyczne osobników w gatunku.
+II podział mejotyczny – co przed nim i co daje? | Przed nim NIE ma replikacji DNA. Dzielą się obie komórki z I podziału → 4 komórki potomne, każda z pojedynczym zestawem chromosomów (n).
+Profaza II | • ponowna kondensacja chromosomów\n• zanikają otoczka jądrowa i jąderko\n• formuje się wrzeciono
+Metafaza II | • chromosomy ustawiają się w płaszczyźnie równikowej\n• mikrotubule wrzeciona przyczepiają się do centromerów
+Anafaza II | • włókna wrzeciona się skracają\n• centromery się dzielą → chromatydy (jako chromosomy potomne) wędrują do biegunów
+Telofaza II | • chromosomy się rozluźniają\n• odtwarzają się otoczka jądrowa i jąderko\n• cytokineza
+Anafaza I vs anafaza II – co rozchodzi się do biegunów? | Anafaza I: całe chromosomy homologiczne (centromery się NIE dzielą).\nAnafaza II (i mitoza): chromatydy – po podziale centromerów.
+Dlaczego podczas mitozy i mejozy zanika jąderko? | W jąderku powstaje rRNA dzięki rozluźnionej chromatynie. Na początku podziału chromatyna kondensuje się w chromosomy metafazowe → informacja genetyczna nie jest odczytywana → jąderko zanika.
+Skąd zróżnicowanie genetyczne w mejozie i po co ono? | Crossing-over (profaza I) + losowe rozchodzenie się chromosomów (anafaza I).\nPo co: w każdym pokoleniu nowe kombinacje alleli → część potomstwa przetrwa zmiany środowiska (spadek tlenu, zasolenie, nowy drapieżnik).
+Mitoza vs mejoza – porównanie | Mitoza: komórki 2n i 1n; 1 podział; 2 komórki; ta sama liczba chromosomów i kombinacja alleli; wzrost, gojenie, odnowa tkanek.\nMejoza: tylko komórki 2n; 2 podziały; 4 komórki; liczba chromosomów o połowę mniejsza, nowa kombinacja alleli; rozmnażanie płciowe (stała liczba chromosomów w gatunku).

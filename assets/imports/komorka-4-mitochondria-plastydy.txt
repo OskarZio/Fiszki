@@ -1,0 +1,28 @@
+#fiszki
+#talia: Komórka 4: mitochondria, plastydy, rybosomy
+#przedmiot: bio
+Organelle półautonomiczne – które i co to znaczy? | Mitochondria i chloroplasty. Częściowo niezależne od jądra: część białek kodują ich własne geny (wytwarzane na ich rybosomach w matriks/stromie), resztę geny jądrowe (rybosomy cytoplazmatyczne). Dzielą się niezależnie od jądra.
+Syntaza ATP | Enzym błonowy w mitochondriach (oddychanie tlenowe) i chloroplastach (fotosynteza). Z wielu podjednostek – część kodują geny jądrowe, część organellowe.
+Grzebienie mitochondrialne a aktywność komórki | Im bardziej aktywna metabolicznie komórka, tym więcej grzebieni (większa powierzchnia wewnętrznej błony → więcej oddychania i ATP).
+Chloroplast – budowa | 2 błony chloroplastowe z przestrzenią międzybłonową; wnętrze – stroma (enzymy, rybosomy, cpDNA, ziarna skrobi); w stromie tylakoidy (gran i stromy).
+Tylakoidy gran vs tylakoidy stromy | Tylakoidy gran – błoniaste woreczki ułożone w stosy (grana).\nTylakoidy stromy – błoniaste kanaliki łączące grana.\nPowstają z wpuklenia wewnętrznej błony chloroplastu.
+Co jest w błonach tylakoidów? | Barwniki fotosyntetyczne (chlorofile i karotenoidy), przenośniki elektronów, syntaza ATP.
+Gdzie występują chloroplasty? Co w nich zachodzi? | We wszystkich komórkach eukariotycznych fotoautotroficznych (u roślin – miękisz asymilacyjny liści i zielone łodygi). Fotosynteza: węglowodany z CO₂ i wody z udziałem energii świetlnej.
+Obserwacje mikroskopowe plastydów | Chloroplasty – w skrętnicy (helikalnie skręcony chloroplast).\nChromoplasty – w miąższu owocu jarzębiny.
+Teoria endosymbiozy – główna teza | Mitochondria i chloroplasty pochodzą od wolno żyjących bakterii, wchłoniętych ok. 1,5 mld lat temu przez komórkę heterotroficzną (fagocytoza) – nie zostały strawione, stały się symbiontami, a potem organellami.
+Teoria endosymbiozy – etapy powstania mitochondriów | 1. przodek: heterotroficzny prokariont (archeowiec)\n2. wchłonął tlenowe proteobakterie, nie strawił – symbioza (bakterie dają ATP, zyskują ochronę)\n3. bakterie → mitochondria, powstaje otoczka jądrowa → heterotroficzna komórka eukariotyczna\n4. z niej – komórki zwierzęce i grzybowe
+Argumenty za endosymbiozą mitochondriów i chloroplastów | Mają własne koliste DNA, własne rybosomy podobne do prokariotycznych (70 S), dzielą się niezależnie od jądra, mają 2 błony.
+Costasiella kuroshimae | Ślimak morski – przykład współczesnej endosymbiozy: nie trawi chloroplastów zjedzonych glonów, wbudowuje je w komórki i przez jakiś czas prowadzi fotosyntezę.
+Mitochondrium – budowa | Kształt owalny lub kulisty. 2 błony z przestrzenią międzybłonową: zewnętrzna gładka, wewnętrzna pofałdowana w grzebienie. Wnętrze – matriks (enzymy, rybosomy, mtDNA).
+Co jest w wewnętrznej błonie mitochondrium? | Przenośniki elektronów tworzące łańcuch oddechowy oraz syntaza ATP.
+Oddychanie tlenowe – na czym polega i gdzie? | Uwalnianie energii ze związków organicznych i magazynowanie jej w ATP. Główne etapy – w mitochondriach (we wszystkich komórkach eukariotycznych oddychających tlenowo).
+Od czego zależy liczba i rozmieszczenie mitochondriów? | Od zapotrzebowania na energię – im większe, tym więcej mitochondriów i większa powierzchnia wewnętrznej błony. Leżą tam, gdzie potrzeba energii, np. u plemnika – u podstawy wici.
+Plastydy – co to i rodzaje | Organelle roślin i niektórych protistów.\nBarwne: etioplasty, chloroplasty, chromoplasty.\nBezbarwne: leukoplasty.\nPowstają z proplastydów, mogą się dzielić.
+Cechy wspólne wszystkich plastydów | 2 błony oddzielone przestrzenią międzybłonową, własne (plastydowe) DNA i rybosomy.
+Przekształcanie się plastydów | Proplastydy → w świetle chloroplasty, w ciemności etioplasty (te w świetle → chloroplasty). Leukoplasty mogą przejść w chloroplasty, chloroplasty w chromoplasty (np. dojrzewanie owoców).
+Chloroplasty – gdzie, barwniki, funkcja | Miękisz asymilacyjny (liście, niezdrewniałe łodygi). Zielony chlorofil + żółte i pomarańczowe karotenoidy. Fotosynteza.
+Etioplasty | W liściach i łodygach roślin, które rosły w ciemności. Żółty barwnik, który w świetle zmienia się w chlorofil.
+Chromoplasty | W kwiatach i owocach. Żółte i pomarańczowe karotenoidy. Przywabiają zapylaczy i zwierzęta rozsiewające nasiona.
+Leukoplasty | Bezbarwne, w miąższu spichrzowym (nasiona, bulwy, kłącza, korzenie). Magazynują skrobię (amyloplasty) lub tłuszcze (elajoplasty).
+Rodzaje plastydów i ich funkcje (polecenie) | Chloroplasty – fotosynteza\nChromoplasty – barwa kwiatów i owoców, przywabianie zwierząt\nLeukoplasty – magazyn skrobi/tłuszczu\nEtioplasty – w ciemności, zawiązek chloroplastów
+Endosymbioza chloroplastów – przebieg | Heterotroficzny eukariont (już z mitochondriami) wchłonął sinice, ale ich nie strawił → symbioza (sinice dają związki organiczne, dostają ochronę) → sinice stały się chloroplastami → autotroficzna komórka, przodek roślin.

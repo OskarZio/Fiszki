@@ -1,0 +1,44 @@
+#fiszki
+#talia: Komórka 5: ER, Golgi, lizosomy, wakuole
+#przedmiot: bio
+Rybosomy – budowa szczegółowo | Nieobłonione, z 2 podjednostek (dużej i małej) – kompleksy nukleoproteinowe z rRNA i białek. Podjednostki łączą się tylko na czas syntezy białka.
+Współczynnik sedymentacji | Określa szybkość opadania cząstek podczas wirowania; jednostka – svedberg (S). Służy do porównywania wielkości rybosomów.
+Rybosomy 80 S, 70 S, 55–80 S – gdzie? | 80 S – cytoplazmatyczne, tylko u eukariontów\n70 S – prokarioty i chloroplasty\n55–80 S – mitochondria
+Rybosomy organellowe | Mitochondrialne i chloroplastowe – syntezują białka kodowane przez DNA tych organelli. Przypominają rybosomy prokariotyczne → argument za endosymbiozą.
+Co powstaje na rybosomach wolnych, a co na związanych z siateczką? | Wolne (cytozolowe): białka cytozolu, jądra, peroksysomów, część białek mitochondriów i chloroplastów.\nZwiązane z siateczką: białka wydzielane poza komórkę, białka większości błon, białka siateczki, Golgiego, lizosomów i wakuol.
+Aparat Golgiego – budowa | Stos 3–20 błoniastych cystern połączonych pęcherzykami transportującymi. Strefa wejściowa (cis) – od strony siateczki; strefa wyjściowa (trans) – od strony błony komórkowej.
+Aparat Golgiego – droga substancji | 1. od siateczki odrywają się pęcherzyki → do Golgiego\n2. łączą się ze strefą cis, zawartość wpada do cystern\n3. modyfikacja i sortowanie\n4. ze strefy trans odrywają się pęcherzyki → do błony komórkowej albo tworzą lizosomy (zwierzęta) / wakuole (rośliny)
+Wakuola roślinna – budowa | Pęcherzyk otoczony jedną błoną – tonoplastem, wypełniony sokiem komórkowym (wodny roztwór substancji).
+Funkcje wakuol roślinnych | Utrzymanie turgoru (uwodnienia), magazyn jonów (K⁺, Ca²⁺, Na⁺, Cl⁻, NO₃⁻) i substancji zapasowych (cukry, białka), produktów ubocznych (kryształy szczawianu wapnia), gromadzenie flawonoidów, alkaloidów i garbników.
+Flawonoidy vs alkaloidy i garbniki | Flawonoidy – barwią kwiaty i owoce (przyciągają zapylaczy i roznosicieli nasion).\nAlkaloidy i garbniki – obronne: trujące, odstraszające zapachem lub smakiem (przeciw roślinożercom i drobnoustrojom).
+Wakuole lityczne | W komórkach roślin, zawierają enzymy trawienne – degradują zużyte organelle (jak lizosomy); dzięki nim powstają martwe tkanki, np. drewno.
+Dlaczego wakuola roślinna może magazynować substancje osmotycznie czynne? | Duże stężenie (glukoza, fruktoza, sacharoza) wciąga wodę, wakuola pęcznieje, turgor rośnie – a sztywna ściana chroni komórkę przed pęknięciem. Komórka zwierzęca by pękła.
+Lizosomy – budowa i gdzie występują? | Niewielkie pęcherzyki otoczone jedną błoną, u zwierząt i wielu protistów. Zawierają enzymy rozkładające złożone związki organiczne (białka, lipidy) na prostsze.
+Dlaczego wnętrze lizosomu jest kwaśne? | Enzymy lizosomalne działają tylko w pH ≈ 5 – pompy protonowe w błonie (z energią ATP) wpompowują H⁺ z cytozolu do lizosomu.
+Jak komórka chroni się przed własnymi enzymami lizosomalnymi? | Błonę lizosomu od wewnątrz pokrywa warstwa cukrów odpornych na enzymy, a w obojętnym cytozolu (pH 7,2) enzymy tracą aktywność.
+Co trawią lizosomy i co dzieje się z produktami? | Uszkodzone organelle i składniki pobrane przez endocytozę. Produkty (aminokwasy, cukry proste, nukleotydy) → do cytozolu (nowe syntezy lub wyrzucenie z komórki). Niestrawione resztki – usuwane egzocytozą.
+Gdzie lizosomów jest najwięcej? | U organizmów z trawieniem wewnątrzkomórkowym (niektóre bezkręgowce, protisty – fagocytoza, pinocytoza) i w komórkach żernych kręgowców, np. leukocytach fagocytujących drobnoustroje.
+Peroksysomy – budowa, pochodzenie | Drobne pęcherzyki z jedną błoną we wszystkich komórkach eukariotycznych. Powstają z gładkiej siateczki, enzymy z wolnych rybosomów cytoplazmatycznych.
+Peroksysomy – jakie reakcje? | Reakcje z udziałem tlenu, m.in. wytwarzanie mieliny (otoczki neuronów) i neutralizacja substancji szkodliwych (alkohol etylowy, leki).
+Katalaza | Enzym peroksysomów rozkładający szkodliwy nadtlenek wodoru: 2 H₂O₂ → 2 H₂O + O₂. Bardzo aktywna – ok. 6 mln cząsteczek H₂O₂ na minutę.
+Dlaczego H₂O₂ jest groźny? | To reaktywna forma tlenu – uszkadza lipidy błon, białka i kwasy nukleinowe, co może prowadzić do poważnych chorób.
+Aparat Golgiego – jakie procesy zachodzą w nim z białkami? | Modyfikacja (np. przyłączanie cukrów), sortowanie i pakowanie białek do pęcherzyków transportujących. To główny szlak białek od siateczki szorstkiej do miejsc przeznaczenia.
+Losy pęcherzyków z aparatu Golgiego | 5a – przekształcają się w lizosomy lub wakuole.\n5b – zlewają się z błoną komórkową: rośnie powierzchnia błony i zachodzi wydzielanie (sekrecja) białek.
+Siateczka śródplazmatyczna (ER) – co to i skąd? | System błon w postaci spłaszczonych cystern i rozgałęzionych kanalików. Powstaje z zewnętrznej błony otoczki jądrowej, rozciąga się po całej komórce.\nRER – z rybosomami, SER – bez.
+Struktury otoczone jedną błoną – które i jak współpracują? | Siateczka śródplazmatyczna, aparat Golgiego, lizosomy, peroksysomy, wakuole. Tworzą system przedziałów kontaktujących się pęcherzykami transportującymi.
+RER – jakie białka powstają na jej rybosomach? (3) | • integralne białka błonowe (wbudowywane w błonę siateczki podczas syntezy)\n• białka kierowane poza komórkę (wydzielnicze)\n• białka pozostające we wnętrzu (świetle) organelli
+Modyfikacje białek w RER | Dołączanie reszt kwasów tłuszczowych (zakotwiczenie białka w błonie), grup hydroksylowych, cukrów.
+Gdzie jest dużo RER i dlaczego? | W komórkach wydzielniczych (np. trzustki – enzymy trawienne, hormony), bo RER produkuje białka wydzielnicze, które przez AG idą poza komórkę.
+SER – co syntetyzuje? | Lipidy: triglicerydy (tłuszcze właściwe), fosfolipidy, cholesterol i jego pochodne (hormony steroidowe, sole żółciowe, witamina D₃).
+SER – inne funkcje (wątroba, mięśnie) | Wątroba: neutralizacja i usuwanie szkodliwych substancji (np. alkoholu etylowego).\nWłókna mięśniowe: magazyn jonów Ca²⁺ potrzebnych do skurczu.
+Flipazy | Enzymy przenoszące nowe fosfolipidy z zewnętrznej (cytozolowej) monowarstwy błony siateczki do wewnętrznej.
+Jak powstaje kropla tłuszczu w SER? | Tłuszcze właściwe syntetyzowane między 2 monowarstwami błony → kropla rośnie i się odrywa. Otoczona monowarstwą fosfolipidową (bo tłuszcz jest hydrofobowy).
+Aparat Golgiego – strefa cis i trans | Cis (wejściowa) – od strony ER, odbiera pęcherzyki z siateczki.\nTrans (wyjściowa) – od strony błony komórkowej, oddzielają się pęcherzyki do błony albo tworzące lizosomy (zwierzęta) / wakuole (rośliny).\nAG = 3–20 cystern w stosie.
+Aparat Golgiego – rośliny vs zwierzęta | Rośliny: w cysternach powstają polisacharydy ściany (pektyny, hemicelulozy).\nZwierzęta: szczególnie rozwinięty w komórkach wydzielniczych (gruczoły dokrewne – tarczyca; zewnątrzwydzielnicze – ślinianki).
+Wodniczki protistów – rodzaje | • pokarmowe – trawienie pokarmu\n• tętniące – osmoregulacja (usuwanie nadmiaru wody)
+Wodniczki tętniące – u kogo i dlaczego? | U protistów słodkowodnych bez ściany komórkowej. Żyją w środowisku hipotonicznym → woda napływa osmotycznie → groziłoby pęknięcie → wodniczki zbierają i wyrzucają nadmiar wody.
+Budowa wodniczki tętniącej | Najprostsze – zwykły pęcherzyk. Bardziej złożone: kanały doprowadzające wodę + kanał wyrzutowy otwierający się na zewnątrz (np. pantofelek).
+Kryształy szczawianu wapnia – gdzie i jak obserwować? | W wakuolach komórek roślinnych (uboczny produkt przemiany materii). Preparat z suchego zewnętrznego liścia cebuli lub liścia bluszczu pod mikroskopem.
+Związek budowy z funkcją RER (polecenie) | Rybosomy na powierzchni → synteza białek; białka wnikają do wnętrza/błony siateczki, są modyfikowane i w pęcherzykach trafiają do AG. Duża powierzchnia cystern = dużo rybosomów.
+Powiązania ER – aparat Golgiego – błona komórkowa (polecenie) | ER produkuje białka i lipidy → pęcherzyki do strefy cis AG → modyfikacja, sortowanie → pęcherzyki ze strefy trans → fuzja z błoną (egzocytoza, wbudowanie składników błony).
+Funkcja lizosomów u protistów (polecenie) | Trawienie wewnątrzkomórkowe pokarmu – lizosomy łączą się z wodniczkami pokarmowymi (oraz trawią zużyte organelle).

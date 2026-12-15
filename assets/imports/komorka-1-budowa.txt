@@ -1,0 +1,62 @@
+#fiszki
+#talia: Komórka 1: budowa i typy komórek
+#przedmiot: bio
+Co to jest komórka? | Podstawowa jednostka budulcowa i funkcjonalna organizmu, zdolna do wykonywania czynności życiowych.
+Jakie są poziomy organizacji komórkowej organizmów? | 1. organizmy jednokomórkowe\n2. formy kolonijne\n3. organizmy wielokomórkowe (plechowe i tkankowe)
+Organizmy jednokomórkowe – co to i przykłady? | Zbudowane z jednej komórki, która wykonuje wszystkie czynności życiowe.\nnp. bakterie, protisty, grzyby, rośliny pierwotnie wodne (np. E. coli)
+Formy kolonijne – co to? | Zespoły komórek połączonych ścianami komórkowymi lub galaretowatymi otoczkami. Stadium pośrednie między jedno- a wielokomórkowymi.\nKażda komórka kolonii może żyć samodzielnie, zwykle wyglądają tak samo.\nnp. kolonia okrzemek (protisty)
+Jak powstają kolonie? | 1. przez nierozdzielenie się komórek potomnych po podziale komórki macierzystej\n2. przez łączenie się komórek w większe grupy
+Organizmy wielokomórkowe – co to? | Zbudowane z wielu zależnych od siebie komórek. Dzielą się na plechowe i tkankowe.
+Organizmy plechowe vs tkankowe | Plechowe – ciało niezróżnicowane lub słabo zróżnicowane na tkanki (protisty, grzyby, rośliny pierwotnie wodne; np. rozłożek czerniejący).\nTkankowe – ciało wyraźnie zróżnicowane na tkanki o odmiennej budowie i funkcji (rośliny pierwotnie lądowe, zwierzęta; np. drzewołaz niebieski).
+Rośliny pierwotnie wodne – co to? | Organizmy jednokomórkowe lub plechowe o spornej pozycji systematycznej (część badaczy zalicza je do roślin, część do protistów), np. zielenice.
+Główne kryterium podziału komórek? | Obecność lub brak jądra komórkowego → komórki prokariotyczne i eukariotyczne.
+Komórki prokariotyczne – cechy i przykłady | Bezjądrowe. Materiał genetyczny: kolista (kuliście zamknięta) cząsteczka DNA leżąca bezpośrednio w cytozolu.\nKomórki bakterii i archeowców.
+Komórki eukariotyczne – cechy i przykłady | Jądrowe. Materiał genetyczny: liniowe cząsteczki DNA w jądrze, oddzielone od cytozolu otoczką jądrową.\nKomórki roślinne, zwierzęce i grzybowe.
+Dlaczego komórki są małe? | Małe komórki mają większy stosunek powierzchni do objętości → wymiana substancji z otoczeniem jest wydajniejsza.
+Policz stosunek powierzchni do objętości: sześcian 1 cm i 2 cm | 1 cm: P = 1×1×6 = 6 cm², V = 1 cm³ → 6 : 1\n2 cm: P = 2×2×6 = 24 cm², V = 8 cm³ → 3 : 1\nMniejsza komórka wymienia substancje efektywniej.
+Komórka zwierzęca – cechy ogólne | Eukariotyczna, oddzielona od otoczenia tylko błoną komórkową (brak ściany), ma lizosomy, materiał zapasowy to głównie glikogen.
+Jądro komórkowe – funkcja | Zawiera DNA – materiał genetyczny odpowiedzialny za cechy organizmu i ich dziedziczenie. Kontroluje większość procesów życiowych i umożliwia podział komórki.
+Mitochondrium – funkcja | Zachodzi w nim m.in. oddychanie tlenowe – uwalnianie energii ze związków organicznych potrzebnej komórce (powstaje ATP).
+Cytozol – co to? | Wodny, koloidalny roztwór różnych substancji, w którym znajdują się włókna cytoszkieletu.
+Cytoplazma – co to? | Cytozol + wszystkie organelle (poza jądrem).
+Lizosom – funkcja | Trawienie wewnątrzkomórkowe.
+Peroksysom – funkcja | Reakcje utleniania różnych związków oraz neutralizacja reaktywnych form tlenu.
+Siateczka śródplazmatyczna gładka – funkcja | Synteza lipidów, magazynowanie jonów, neutralizowanie substancji toksycznych.
+Siateczka śródplazmatyczna szorstka – budowa i funkcja | Na jej powierzchni są rybosomy. Synteza niektórych białek, np. wydzielniczych i błonowych.
+Rybosomy – budowa i funkcja | Zbudowane z rRNA i białek. Przeprowadzają syntezę białek.\n(są też u bakterii)
+Aparat Golgiego – funkcja | Modyfikowanie, sortowanie i transportowanie białek.
+Wakuola w komórce zwierzęcej | Niewyspecjalizowany, pojawiający się okresowo pęcherzyk, który magazynuje różne substancje.
+Centrosom – funkcja | Uczestniczy m.in. w podziałach komórek.
+Błona komórkowa – funkcja (ogólnie) | Oddziela wnętrze komórki od środowiska zewnętrznego.
+Komórka prokariotyczna – budowa ogólna | Brak jądra. Otacza ją błona komórkowa (może tworzyć wpuklenia zwiększające powierzchnię – oddychanie tlenowe, fotosynteza). Większość ma ścianę komórkową.
+Rzęska bakterii | Białkowy twór umożliwiający aktywny ruch bakterii.
+Otoczka śluzowa | Otacza niektóre bakterie, zbudowana głównie z polisacharydów.
+Ściana komórkowa bakterii | Występuje u większości bakterii, zbudowana m.in. z mureiny.
+Błona komórkowa bakterii – funkcje | Transport substancji między komórką a środowiskiem. Tworzy wewnątrzkomórkowe wpuklenia, w których zachodzi oddychanie tlenowe.
+Błona zewnętrzna u bakterii | Dodatkowa błona na powierzchni ściany komórkowej u niektórych bakterii (auto- i heterotroficznych).
+Plazmid | Mała kolista cząsteczka DNA. Geny przydatne, ale nie zawsze niezbędne do życia, np. geny oporności na antybiotyki.
+Chromosom bakteryjny | Koliście zamknięta cząsteczka DNA, zawiera zwykle wszystkie geny niezbędne do funkcjonowania komórki.
+Nukleoid | Obszar cytozolu bakterii zawierający chromosom bakteryjny (pełni funkcję jądra).
+Tylakoidy (chromatofory) u bakterii | Struktury połączone lub nie z błoną komórkową, zawierające barwniki fotosyntetyczne. Tylko u autotroficznych bakterii fotosyntetyzujących – umożliwiają fotosyntezę.
+Ściana komórkowa – z czego u bakterii, roślin, grzybów? A u zwierząt? | Bakterie – mureina\nRośliny – celuloza\nGrzyby – chityna\nZwierzęta – brak ściany
+Czego NIE mają bakterie (z tabeli porównania)? | Jądra (jest nukleoid), cytoszkieletu, mitochondriów (funkcję pełnią wpuklenia błony), chloroplastów (u niektórych – tylakoidy), siateczki śródplazmatycznej, aparatu Golgiego, lizosomów, peroksysomów, wakuoli.
+Cechy wspólne komórek bakteryjnych i eukariotycznych (4) | 1. błona komórkowa (a często też ściana)\n2. cytozol\n3. DNA jako materiał genetyczny\n4. rybosomy – na nich zachodzi synteza białek
+Chloroplasty – w których komórkach? | Tylko w roślinnych (nie ma ich u zwierząt, grzybów ani bakterii).
+Lizosomy – w których komórkach? | W zwierzęcych. U roślin ich funkcję pełnią wakuole lityczne. Brak u bakterii (i grzybów wg tabeli).
+Wakuole – w których komórkach? | Roślinne i grzybowe – tak. Zwierzęce – pojawiają się okresowo. Bakterie – brak.
+Przykłady komórek z tabeli porównawczej | Bakteryjna – Helicobacter pylori\nZwierzęca – leukocyt ssaka\nRoślinna – komórki miękiszu asymilacyjnego\nGrzybowa – drożdże piekarnicze
+Co to jest specjalizacja komórek? | Przystosowanie budowy i właściwości komórek do pełnienia określonych funkcji w organizmie.
+Neurony – przystosowania | Przewodzą impulsy. Wydłużony kształt, liczne wypustki (nawet 1 m), łączą się w gęstą sieć.
+Krwinki czerwone – przystosowania | Transport tlenu. U ssaków brak jądra i większości organelli → wypełnione hemoglobiną. Dwuwklęsły kształt zwiększa powierzchnię wymiany gazowej.
+Człony rurek sitowych – przystosowania | Przewodzą asymilaty (produkty fotosyntezy). Wydłużone, brak większości organelli, w ścianach pola sitowe (otwory), łączą się w rurki sitowe.
+Człony naczyń – przystosowania | Przewodzą wodę z solami mineralnymi. Wydłużone, silnie zdrewniałe ściany, martwe (bez protoplastu), łączą się w naczynia.
+Komórka roślinna – cechy ogólne | Ściana komórkowa głównie z celulozy, duża centralna wakuola, plastydy (np. chloroplasty). Materiał zapasowy: skrobia.
+Komórka grzybowa – cechy ogólne | Ściana komórkowa głównie z chityny. Materiał zapasowy: glikogen.
+Materiał zapasowy: zwierzęta, rośliny, grzyby | Zwierzęta – glikogen\nRośliny – skrobia\nGrzyby – glikogen
+Ściana komórkowa roślin – funkcje | Nadaje komórce kształt, chroni przed uszkodzeniami mechanicznymi i wnikaniem drobnoustrojów chorobotwórczych. Zbudowana głównie z celulozy.
+Chloroplast – funkcja (ogólnie) | Zachodzi w nim fotosynteza – z prostych związków nieorganicznych powstają związki organiczne.
+Jaki to rodzaj komórki: ściana z celulozy, duża wakuola, chloroplasty z ziarnami skrobi (barwi się jodyną na granatowo)? | Komórka roślinna. Argumenty: ściana komórkowa z celulozy, duża wakuola, chloroplasty, skrobia jako materiał zapasowy.
+Różnice: bakteria vs eukariota – ściana komórkowa | Bakterie – z peptydoglikanu mureiny.\nEukarioty – z polisacharydów: celuloza (rośliny), chityna (grzyby).
+Różnice: bakteria vs eukariota – DNA | Bakterie – koliste DNA, bezpośrednio w cytozolu, związane z białkami podobnymi do histonów (chromosom bakteryjny).\nEukarioty – liniowe DNA w jądrze (oddzielone otoczką), nawinięte na histony (chromosom eukariotyczny).
+Różnice: bakteria vs eukariota – błony śródplazmatyczne | Bakterie – brak systemu błon śródplazmatycznych (brak jądra i organelli otoczonych błoną).\nEukarioty – liczne błony dzielące komórkę na przedziały (kompartmenty).
+Różnice: bakteria vs eukariota – rybosomy | Bakterie – rybosomy tylko w cytozolu (70 S).\nEukarioty – w cytozolu i na siateczce (większe, 80 S) oraz w mitochondriach i plastydach (podobne do prokariotycznych).

@@ -1,0 +1,33 @@
+#fiszki
+#talia: Komórka 7: cykl komórkowy i mitoza
+#przedmiot: bio
+Cykl komórkowy – definicja | Ogół procesów wzrostu i podziału komórki – od jej powstania do podziału na dwie komórki potomne.
+Etapy cyklu komórkowego | Interfaza – komórka rośnie, powiela organelle, podwaja DNA.\nFaza M – podział: kariokineza (podział jądra) + cytokineza (podział cytoplazmy).
+Mitoza a kariokineza | Mitoza to kariokineza zachodząca w cyklu komórkowym. Innym rodzajem kariokinezy jest mejoza.
+Punkty kontrolne cyklu komórkowego | Momenty, w których komórka sprawdza poprawność procesu (STOP!):\nG₁ – uszkodzony DNA, niesprzyjające otoczenie\nS – nieukończona replikacja\nG₂ – uszkodzony DNA lub nieukończona replikacja\nM – chromosomy źle przyłączone do wrzeciona
+Białko p53 – rola | Białko regulatorowe cyklu: przy uszkodzeniu DNA zatrzymuje cykl (czas na naprawę); gdy naprawa się nie uda – kieruje komórkę na apoptozę.
+Faza G₀ | Wyjście komórki z cyklu komórkowego (przestaje się dzielić).
+Transformacja nowotworowa – przyczyna i skutek | Brak lub wadliwe p53 → komórka dzieli się mimo uszkodzonego DNA → przemiana w komórkę nowotworową, dzielącą się nadmiernie i bez kontroli → tkanka nowotworowa.
+Wrzeciono kariokinetyczne – rośliny vs zwierzęta | Rośliny – zwykle bez centrosomu, wrzeciono tworzą białka motoryczne.\nZwierzęta – centrosom podwaja się w interfazie, w mitozie tworzy włókna wrzeciona, w cytokinezie trafia do komórek potomnych.
+Cytokineza w komórce zwierzęcej | Zaczyna się w anafazie. Filamenty aktynowe i miozynowe tworzą pierścień kurczliwy pod błoną → bruzda podziałowa → zaciśnięcie i rozdział cytoplazmy.
+Cytokineza w komórce roślinnej | Zaczyna się na początku telofazy. Wrzeciono cytokinetyczne; w płaszczyźnie równikowej pęcherzyki Golgiego (pektyny, hemicelulozy) zlewają się w przegrodę komórkową → łączy się z błoną → blaszka środkowa → nowe ściany po obu stronach.
+Mitoza – gdzie zachodzi i co daje? | W fazie M cyklu, m.in. w komórkach somatycznych (ciała) zwierząt i roślin → wzrost organizmu.\nDaje 2 komórki potomne o NIEZMIENIONEJ liczbie chromosomów.
+Fazy mitozy (4) | Profaza → metafaza → anafaza → telofaza.
+Profaza mitozy – co się dzieje? | • kondensacja chromosomów (każdy z 2 chromatyd)\n• zanikają otoczka jądrowa i jąderko\n• powstaje wrzeciono kariokinetyczne (podziałowe) z mikrotubul\n• chromosomy przyczepiają się do włókien wrzeciona centromerami
+Wrzeciono kariokinetyczne – z czego i po co? | Z mikrotubul. Umożliwia kontrolowane przemieszczanie chromosomów podczas podziału. Chromosomy przyczepiają się do niego w centromerach.
+Metafaza mitozy – co się dzieje? | • chromosomy maksymalnie skondensowane (krótkie, grube, dobrze widoczne w mikroskopie optycznym)\n• ustawiają się w płaszczyźnie równikowej → płytka metafazowa
+Anafaza mitozy – co się dzieje? | • podział centromerów → każda chromatyda staje się osobnym chromosomem (chromosom potomny)\n• skracanie włókien wrzeciona → chromosomy potomne wędrują do przeciwległych biegunów
+Chromosom potomny – co to? | Chromatyda oddzielona od siostrzanej po podziale centromeru (w anafazie) – od tej chwili osobny chromosom.
+Telofaza mitozy – co się dzieje? | • dekondensacja (rozluźnienie) chromosomów\n• odtwarza się otoczka jądrowa, formuje się jąderko\n• zanika wrzeciono\n• na biegunach tworzą się 2 jądra potomne
+Symbole n i c – co oznaczają? | n – liczba chromosomów w pojedynczym zestawie.\nc – ilość DNA w pojedynczym zestawie.
+Niedzieląca się komórka haploidalna vs diploidalna – zapis n, c | Haploidalna: 1 zestaw → 1n, 1c.\nDiploidalna: 2 zestawy (pary homologiczne) → 2n, 2c.
+Zmiany n i c w cyklu komórkowym z mitozą (komórka diploidalna) | G₁: 2n 2c\nS: replikacja → 2n, 2c→4c\nG₂: 2n 4c\nM: każda komórka potomna dostaje po 1 chromatydzie z każdego chromosomu → 2n 2c
+Co dzieje się z n i c w fazie S? | Replikacja DNA: każdy chromosom ma teraz 2 identyczne cząsteczki DNA (chromatydy). Liczba chromosomów bez zmian (2n), ilość DNA się podwaja (2c → 4c).
+Faza G₁ – co się dzieje? | Komórka rośnie i przygotowuje się do kolejnej fazy, m.in. syntetyzuje enzymy potrzebne do replikacji DNA.
+Faza S – co się dzieje? | Replikacja DNA (podwojenie ilości) i synteza histonów. Nowe DNA łączy się z histonami → każda komórka potomna dostanie materiał identyczny z macierzystą.
+Faza G₂ – co się dzieje? | Nasilona synteza białek (bez histonów – te powstały w S), m.in. białek do podziału. Dzielą się organelle półautonomiczne (mitochondria, plastydy).
+Mitoza vs cytokineza (w fazie M) | Mitoza – podział JĄDRA na 2 jądra identyczne genetycznie.\nCytokineza – podział CYTOPLAZMY → 2 komórki potomne.
+Znaczenie mitozy (4) | • wzrost i rozwój organizmu\n• regeneracja (np. gojenie ran)\n• wymiana zużytych komórek (np. naskórka)\n• rozmnażanie bezpłciowe (niektóre protisty, grzyby, rośliny)
+Podział prosty bakterii | Nie jest mitozą (brak jądra, DNA w cytozolu). DNA replikuje się przed podziałem, kopie są rozdzielane do komórek potomnych.\nBrak centrosomów i wrzeciona – kopie DNA przyczepione do błony/ściany w różnych miejscach odsuwają się podczas wzrostu komórki.
+Apoptoza – co to? | Genetycznie zaprogramowana (programowana) śmierć komórki. Naturalny proces regulujący liczbę komórek w organizmach wielokomórkowych.
+Apoptoza – co umożliwia? (4 + przykłady) | • usuwanie zbędnych struktur – zanik ogona kijanki\n• eliminację niepotrzebnych komórek – obumieranie części neuronów w rozwoju zarodka\n• kształtowanie części ciała – zanik błony pławnej między palcami u ssaków\n• eliminację komórek uszkodzonych (zakażonych, wadliwych komórek odpornościowych)

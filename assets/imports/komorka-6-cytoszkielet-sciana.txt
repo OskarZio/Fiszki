@@ -1,0 +1,34 @@
+#fiszki
+#talia: Komórka 6: cytoszkielet, ściana, rzęski
+#przedmiot: bio
+Cytozol – skład | Wodny koloidalny roztwór substancji nieorganicznych i organicznych (głównie rozpuszczalnych białek) + nierozpuszczalne białka tworzące cytoszkielet.
+Cytoszkielet – gdzie i z czego? | We wszystkich komórkach eukariotycznych. Filamenty aktynowe (7 nm), filamenty pośrednie (10 nm), mikrotubule (25 nm).
+Filamenty aktynowe (mikrofilamenty) – budowa i funkcje | Z aktyny, najwięcej pod błoną (wytrzymałość, zmiany kształtu). Funkcje: podział cytoplazmy u zwierząt (pierścień kurczliwy), ruch pełzakowaty, skurcz mięśni, ruch organelli (np. chloroplastów), otaczanie pokarmu przy fagocytozie, ruch cytozolu.
+Ruch cytozolu w komórkach roślinnych | Odbywa się wokół wakuol – jednokierunkowo lub naprzemiennie; umożliwia transport substancji między organellami.
+Filamenty pośrednie – budowa i funkcja | Z różnych białek, m.in. keratyny. Sztywne i wytrzymałe – funkcja wzmacniająca (odporność na rozciąganie). Sieć wokół jądra aż do błony, dobrze rozwinięta w nabłonku; wchodzą w skład macierzy jądrowej.
+Ściana komórkowa – u kogo i z czego? | Bakterie – mureina, grzyby – chityna, rośliny – celuloza, także niektóre protisty. Jest wytrzymała i elastyczna – chroni i pozwala rosnąć.
+Funkcje ściany komórkowej (4) | 1. nadaje kształt\n2. chroni przed uszkodzeniami mechanicznymi\n3. chroni przed pęknięciem w roztworze hipotonicznym\n4. chroni przed drobnoustrojami chorobotwórczymi
+Protoplast | Część komórki ograniczona błoną komórkową (leży pod ścianą komórkową).
+Celuloza w ścianie – budowa | Nierozgałęzione łańcuchy z kilku–kilkunastu tysięcy reszt glukozy (wiązania 1,4-β-glikozydowe). Synteza – enzym w błonie komórkowej. Łańcuchy łączą się wiązaniami wodorowymi w mikrofibryle celulozowe.
+Budowa ściany komórkowej roślin (polecenie) | Szkielet z wiązek mikrofibryli celulozowych + macierz między nimi: hemicelulozy, pektyny, białka i woda. Sąsiednie ściany spaja blaszka środkowa z pektyn.
+Hemicelulozy i pektyny | Rozgałęzione polisacharydy, krótsze od celulozy. Syntetyzowane w aparacie Golgiego, transportowane do ściany w pęcherzykach.
+Białka w ścianie komórkowej | Jest ich dużo mniej niż polisacharydów; funkcje budulcowe i enzymatyczne, m.in. enzymy wytwarzające kutynę, ligninę i suberynę.
+Modyfikacje ścian komórkowych | Powlekanie (adkrustacja) i wysycanie (inkrustacja) – np. kutyną, ligniną, suberyną.
+Kutyna, lignina, suberyna | Kutyna – w kutykuli na skórce pędu, chroni przed utratą wody.\nLignina – w drewnie, wzmacnia i umożliwia pionowy transport wody.\nSuberyna – w korkowicy, chroni przed temperaturą, utratą wody i urazami.
+Ściana pierwotna vs wtórna | Pierwotna – cienka, delikatna, w młodych rosnących komórkach (ok. 5% celulozy, 30% hemiceluloz i pektyn, 5% białek, 60% wody); na skórce pędu powleczona kutyną.\nWtórna – gruba, wytrzymała, więcej celulozy, mniej białek i wody; w drewnie wysycona ligniną, w korkowicy powleczona suberyną.
+Ściana komórkowa bakterii – budowa | Mureina – peptydoglikan z sacharydów NAG (N-acetyloglukozamina) i NAM (kwas N-acetylomuraminowy) ułożonych naprzemiennie w łańcuchy, połączonych tetra- i pentapeptydami. Sztywna, chroni przed pęknięciem w środowisku hipotonicznym.
+Połączenia międzykomórkowe – po co? | Zapewniają spójność (integralność) tkanek i kontakt między komórkami.
+Blaszka środkowa | Z pektyn, spaja ściany pierwotne sąsiednich komórek roślinnych. Gdy się rozpuszcza – komórki się rozsuwają (np. dojrzewające owoce miękną).
+Plazmodesmy | Cienkie pasma cytoplazmy otoczone błoną, przechodzące przez jamki w ścianach – łączą cytozol i siateczki sąsiednich komórek roślinnych. Transport jonów i małych cząsteczek (mogą przechodzić też wirusy).
+Jak połączone są komórki tkanek roślinnych? (polecenie) | Blaszką środkową (spaja ściany) i plazmodesmami (łączą cytoplazmę).
+Rzęski prokariotyczne vs eukariotyczne – budowa | Prokarioty: ciałko podstawowe, hak i białkowe włókno.\nEukarioty: wypustki cytoplazmy okryte błoną, trzon z mikrotubul wyrastających z ciałka podstawowego.
+Budowa rzęski/wici eukariotycznej | Trzon: 9 par mikrotubul na obwodzie + 1 para w centrum (9×2 + 2).\nCiałko podstawowe: 9 trypletów mikrotubul.
+Rzęski vs wici u eukariontów | Ten sam plan budowy. Rzęski – krótkie i liczne (np. orzęski). Wici – długie i nieliczne, zwykle 1–2 (np. wiciowce).
+Obserwacja ruchu cytozolu – na czym? jak przyspieszyć? | Liście moczarki kanadyjskiej. Zanurzyć w ciepłej wodzie (ok. 37°C) i podgrzać pod żarówką 100 W (ok. 60 min) – cytoplazma porusza się szybciej.
+Znaczenie mikrotubul w komórce (polecenie) | Budują wrzeciono podziałowe (rozdział chromosomów), rzęski i wici (ruch), centrosom; utrzymują kształt i transport wewnątrz komórki.
+Znaczenie porów jądrowych (polecenie) | Umożliwiają kontrolowany transport między jądrem a cytoplazmą (mRNA, tRNA, podjednostki rybosomów na zewnątrz; białka i nukleotydy do środka) mimo podwójnej otoczki.
+Mikrotubule – budowa | Długie rurki z białka tubuliny (dimery). Dynamiczne: polimeryzacja (wydłużanie) i depolimeryzacja (skracanie, zanik). U zwierząt ośrodek formowania – centrosom przy jądrze.
+Funkcje mikrotubul (4) | • utrzymują organelle na miejscu\n• szlaki transportu wewnątrzkomórkowego\n• wrzeciono podziałowe\n• rusztowanie rzęsek i wici
+Transport po mikrotubulach – jak i przykład? | Białka transportujące łączą się z mikrotubulą i przenoszą pęcherzyki z substancjami. Np. transport neuroprzekaźników w neuronach.
+Centriole | Struktury w centrosomie – ośrodki organizacji mikrotubul w komórkach zwierzęcych (zbudowane z mikrotubul).
+Średnice włókien cytoszkieletu | Mikrotubula ~25 nm > filament pośredni ~10 nm > filament aktynowy ~7 nm.
