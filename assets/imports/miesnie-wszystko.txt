@@ -1,0 +1,172 @@
+// Mięśnie – wszystko w jednym (tkanka, tułów, kończyny, ryciny z testu)
+#fiszki
+#talia: Mięśnie – wszystko (na test)
+#przedmiot: med
+// ---------- miesnie-1-tkanka-budowa.txt
+Błona komórkowa komórki mięśniowej – nazwa | Sarkolemma
+Cytoplazma komórki mięśniowej – nazwa | Sarkoplazma
+Siateczka śródplazmatyczna komórki mięśniowej – nazwa i rola | Siateczka sarkoplazmatyczna – magazynuje jony Ca²⁺ potrzebne do skurczu.
+3 rodzaje tkanki mięśniowej | • gładka\n• poprzecznie prążkowana szkieletowa\n• poprzecznie prążkowana serca (mięsień sercowy)
+Mięśnie gładkie – gdzie występują? | W ścianach narządów wewnętrznych: przewód pokarmowy, naczynia krwionośne, drogi oddechowe, pęcherz moczowy, macica.
+Mięśnie szkieletowe – funkcja | Ruch ciała i funkcje podporowe (utrzymanie postawy).
+Mięsień sercowy – funkcja | Rytmiczne skurcze serca – pompowanie krwi.
+Dlaczego mięśnie szkieletowe i serce nazywa się poprzecznie prążkowanymi? | Bo mają charakterystyczne prążkowanie wynikające z budowy aparatu skurczu (ułożenia filamentów aktyny i miozyny).
+Które mięśnie pracują zależnie, a które niezależnie od woli? | Niezależnie od woli: gładkie i sercowy.\nZależnie od woli: szkieletowe.
+Mięsień sercowy – budowa komórek | Komórki z 1–2 jądrami ułożonymi centralnie, rozgałęzione, krótsze niż szkieletowe. Łączą się w szeregi przez wstawki. Kurczy się rytmicznie, w skurczu pozostaje krótko.
+Wstawki | Złącza między komórkami mięśnia sercowego – łączą je w szeregi (przewodzą pobudzenie).
+Mięśnie gładkie – budowa komórek i skurcz | Komórki wrzecionowate, 1 jądro położone centralnie. Skurcz wolny i długotrwały.
+Mięśnie szkieletowe – budowa komórek | Długie, cylindryczne, wielojądrzaste włókna mięśniowe (miocyty); jądra na obwodzie, pod sarkolemmą.
+Jak odróżnić 3 tkanki mięśniowe pod mikroskopem? | Szkieletowa: długie włókna, prążki, wiele jąder na obwodzie.\nSercowa: prążki, rozgałęzienia, 1–2 jądra centralnie, wstawki.\nGładka: brak prążków, wrzecionowate komórki, 1 jądro centralnie.
+Części mięśnia szkieletowego | Brzusiec – środkowa, kurczliwa część, otoczony powięzią.\nŚcięgno – niekurczliwa część, przyczep do kości.
+Namięsna, omięsna, śródmięsna – co otaczają? | Śródmięsna – pojedyncze włókno mięśniowe (miocyt).\nOmięsna – pęczek włókien.\nNamięsna – cały mięsień.
+Hierarchia budowy mięśnia (od największego) | Mięsień (namięsna) → pęczki (omięsna) → włókna mięśniowe (śródmięsna) → miofibryle (włókienka kurczliwe) → miofilamenty (cienkie i grube) → białka.
+Miofibryle | Włókienka kurczliwe we wnętrzu miocytu, zbudowane z równoległych miofilamentów cienkich i grubych.
+Miofilamenty cienkie – z czego? | Z 3 białek: aktyna, tropomiozyna, troponina.
+Miofilamenty grube – z czego? | Z miozyny.
+Prążki ciemne | Prążki A (anizotropowe) – zawierają głównie miofilamenty grube (miozynowe).
+Prążki jasne | Prążki I (izotropowe) – zawierają głównie miofilamenty cienkie (aktynowe).
+Prążek H | Jaśniejsza część środka prążka A – tylko filamenty grube (miozyna), bez nakładania aktyny.
+Sarkomer – co to? | Podstawowa jednostka strukturalno-czynnościowa miofibryli: odcinek miofibryli między dwiema liniami Z.
+Z czego zbudowany jest sarkomer? | Linia Z – ½ prążka I – prążek A (z prążkiem H i linią M w środku) – ½ prążka I – linia Z. Miofilamenty cienkie (aktyna) i grube (miozyna).
+Funkcja linii Z i linii M | Linia Z – granica sarkomeru, zakotwicza filamenty cienkie (aktynowe).\nLinia M – środek sarkomeru, łączy i stabilizuje filamenty grube (miozynowe).
+Co dzieje się z prążkami w czasie skurczu? | Filamenty aktyny wsuwają się między miozynę: sarkomer, prążek I i prążek H się skracają, prążek A ma stałą długość.
+Typy morfologiczne mięśni (kształt) | Okrężny, wrzecionowaty, dwugłowy (wielogłowy), półpierzasty, dwupierzasty, trójkątny (wachlarzowaty), dwubrzuścowy, płaski (czworoboczny).
+Mięsień dwubrzuścowy – budowa | Dwa brzuśce połączone ścięgnem pośrednim.
+Mięsień półpierzasty vs dwupierzasty | Półpierzasty – włókna przyczepiają się do ścięgna z jednej strony.\nDwupierzasty – z obu stron ścięgna (jak pióro).
+// ---------- miesnie-2-tulow.txt
+Mięśnie grzbietu – podział | • powierzchowne (kolcowo-ramienne i kolcowo-żebrowe)\n• głębokie (własne grzbietu)
+Mięśnie grzbietu powierzchowne kolcowo-ramienne | • czworoboczny\n• najszerszy grzbietu\n• równoległoboczny (większy i mniejszy)\n• dźwigacz łopatki
+Mięśnie grzbietu powierzchowne kolcowo-żebrowe | • zębaty tylny górny\n• zębaty tylny dolny
+Mięśnie grzbietu głębokie (własne) – najważniejsze | • płatowaty głowy i szyi\n• prostownik grzbietu (biodrowo-żebrowy, najdłuższy, kolcowy)\n• poprzeczno-kolcowy (półkolcowy, wielodzielny, skręcacze)\n• międzykolcowe, międzypoprzeczne\n• podpotyliczne
+Mięsień czworoboczny – części | 19a zstępująca (górna), 19b poprzeczna (środkowa), 19c wstępująca (dolna).\nPodnosi, przywodzi i obniża łopatkę.
+Mięsień najszerszy grzbietu – funkcja | Przywodzi, prostuje i obraca do wewnątrz ramię (np. podciąganie), pomocniczy wydechowy.
+Prostownik grzbietu – części (od boku do środka) | • m. biodrowo-żebrowy (najbardziej bocznie)\n• m. najdłuższy\n• m. kolcowy (przy wyrostkach kolczystych)
+Prostownik grzbietu – funkcja | Prostuje kręgosłup, przy jednostronnym skurczu zgina go w bok.
+Trójkąt lędźwiowy – granice | Grzebień biodrowy, brzeg m. najszerszego grzbietu, brzeg m. skośnego zewnętrznego brzucha.
+Mięśnie klatki piersiowej – podział | • powierzchowne (piersiowo-ramienne)\n• głębokie (własne klatki)\n• przepona
+Mięśnie piersiowo-ramienne (powierzchowne) klatki | • piersiowy większy\n• piersiowy mniejszy\n• podobojczykowy\n• zębaty przedni
+Mięśnie głębokie (własne) klatki piersiowej | • międzyżebrowe zewnętrzne\n• międzyżebrowe wewnętrzne (i najgłębsze)\n• podżebrowe\n• poprzeczny klatki piersiowej\n• dźwigacze żeber\n+ przepona
+Mięsień piersiowy większy – części | Obojczykowa, mostkowo-żebrowa, brzuszna. Przywodzi i obraca do wewnątrz ramię.
+Mięsień zębaty przedni – przebieg i funkcja | Od żeber I–VIII/IX do przyśrodkowego brzegu łopatki. Odsuwa łopatkę do przodu, obraca ją (unoszenie ręki ponad poziom).
+Mięśnie międzyżebrowe zewnętrzne vs wewnętrzne | Zewnętrzne – unoszą żebra, wdech.\nWewnętrzne – obniżają żebra, wydech.
+Przepona – co to i funkcja | Płaski mięsień oddzielający klatkę piersiową od jamy brzusznej; główny mięsień wdechowy (kurcząc się obniża się).
+Trójkąt obojczykowo-piersiowy – granice | Obojczyk, m. naramienny, m. piersiowy większy.
+Mięśnie brzucha – podział | • przednie: prosty brzucha, piramidowy\n• boczne: skośny zewnętrzny, skośny wewnętrzny, poprzeczny brzucha\n• tylne: czworoboczny lędźwi
+Mięsień prosty brzucha | Od chrząstek żeber V–VII i wyrostka mieczykowatego do spojenia łonowego. Ma smugi ścięgniste, leży w pochewce. Zgina tułów.
+Pochewka mięśnia prostego brzucha | Osłonka z rozcięgien mięśni bocznych brzucha (skośnych i poprzecznego), w której leży m. prosty brzucha.
+Kresa biała | Pasmo ścięgniste w linii pośrodkowej brzucha – połączenie rozcięgien mięśni bocznych; od wyrostka mieczykowatego do spojenia łonowego.
+Mięsień piramidowy | Mały trójkątny mięsień nad spojeniem łonowym, przed m. prostym brzucha; napina kresę białą.
+Mięśnie boczne brzucha – od powierzchni | 1. skośny zewnętrzny\n2. skośny wewnętrzny\n3. poprzeczny brzucha
+Tłocznia brzuszna – co to? | Wspólny skurcz mięśni brzucha i przepony – zwiększa ciśnienie w jamie brzusznej (wydalanie, parcie, kaszel, wydech).
+Mięsień czworoboczny lędźwi | Tylny mięsień brzucha: od grzebienia biodrowego do XII żebra i wyrostków poprzecznych L1–L4. Zgina kręgosłup w bok, obniża XII żebro.
+Mięśnie na rycinie klatki: 14–18 | 14 – m. piersiowy większy (cz. obojczykowa)\n15 – m. piersiowy większy (cz. mostkowo-żebrowa)\n16 – pochewka m. prostego brzucha\n17 – m. prosty brzucha\n18 – m. zębaty przedni
+// ---------- miesnie-3-konczyna-gorna.txt
+Mięśnie obręczy kończyny górnej – co to? | Krótkie mięśnie łączące obręcz (łopatka, obojczyk) z górną częścią kości ramiennej. Działają na staw ramienny.
+Mięśnie obręczy kończyny górnej (6) | 1. naramienny (części: obojczykowa, barkowa, grzebieniowa)\n2. nadgrzebieniowy\n3. podgrzebieniowy\n4. obły mniejszy\n5. obły większy\n6. podłopatkowy
+Mięsień naramienny – funkcja | Główny odwodziciel ramienia (część przednia zgina, tylna prostuje ramię).
+Stożek rotatorów – mięśnie | Nadgrzebieniowy, podgrzebieniowy, obły mniejszy, podłopatkowy – stabilizują staw ramienny.
+Otwór pachowy przyśrodkowy vs boczny | Przyśrodkowy (trójboczny): m. obły mniejszy, m. obły większy, głowa długa m. trójgłowego.\nBoczny (czworoboczny): to samo + kość ramienna.
+Mięśnie ramienia – podział | Przednie – zginacze ramienia i przedramienia.\nTylne – głównie prostowniki (staw łokciowy i ramienny).
+Mięśnie przednie ramienia | 1. dwugłowy ramienia (głowa długa i krótka)\n2. kruczo-ramienny\n3. ramienny
+Mięśnie tylne ramienia | 1. trójgłowy ramienia (głowa długa, boczna, przyśrodkowa)\n2. łokciowy
+Mięsień dwugłowy ramienia – funkcja | Zgina przedramię w stawie łokciowym i odwraca (supinuje) je; pomaga zginać ramię.
+Mięsień trójgłowy ramienia – funkcja | Prostuje przedramię w stawie łokciowym; głowa długa też prostuje i przywodzi ramię.
+Mięśnie przedramienia – grupy i funkcje | Przednie – zginacze ręki i palców.\nBoczne – prostowniki ręki, wspierają zginanie w łokciu.\nTylne – prostowniki ręki i palców.\nPrzednia i tylna – warstwa powierzchowna i głęboka.
+Grupa przednia przedramienia – warstwa powierzchowna (5) | 1. nawrotny obły\n2. zginacz promieniowy nadgarstka\n3. dłoniowy długi\n4. zginacz łokciowy nadgarstka\n5. zginacz powierzchowny palców
+Grupa przednia przedramienia – warstwa głęboka (3) | 1. zginacz głęboki palców\n2. zginacz długi kciuka\n3. nawrotny czworoboczny
+Grupa tylna przedramienia – warstwa powierzchowna (3) | 1. prostownik palców\n2. prostownik palca małego\n3. prostownik łokciowy nadgarstka
+Grupa tylna przedramienia – warstwa głęboka (4) | 1. odwodziciel długi kciuka\n2. prostownik krótki kciuka\n3. prostownik długi kciuka\n4. prostownik wskaziciela
+Grupa boczna przedramienia (4) | 1. ramienno-promieniowy\n2. prostownik promieniowy długi nadgarstka\n3. prostownik promieniowy krótki nadgarstka\n4. odwracacz
+Skąd startuje większość zginaczy, a skąd prostowników przedramienia? | Zginacze – nadkłykieć przyśrodkowy k. ramiennej.\nProstowniki – nadkłykieć boczny (wspólne ścięgno prostowników).
+Troczek prostowników | Pasmo powięzi na grzbiecie nadgarstka, pod którym biegną ścięgna prostowników.
+Mięśnie ręki – gdzie leżą i grupy | Wyłącznie na powierzchni dłoniowej i między kośćmi śródręcza.\nGrupy: kłębu (kciuka), środkowe ręki, kłębika (palca małego).
+Mięśnie kłębu (4) | 1. odwodziciel krótki kciuka\n2. zginacz krótki kciuka\n3. przeciwstawiacz kciuka\n4. przywodziciel kciuka
+Mięśnie środkowe ręki (3) | 1. glistowate\n2. międzykostne dłoniowe\n3. międzykostne grzbietowe
+Mięśnie kłębika (4) | 1. dłoniowy krótki\n2. odwodziciel palca małego\n3. zginacz krótki palca małego\n4. przeciwstawiacz palca małego
+Międzykostne dłoniowe vs grzbietowe – funkcja | Dłoniowe – przywodzą palce (do palca III).\nGrzbietowe – odwodzą palce.
+// ---------- miesnie-4-konczyna-dolna.txt
+Mięśnie wewnętrzne miednicy | 1. biodrowo-lędźwiowy (= lędźwiowy większy + biodrowy)\n2. lędźwiowy mniejszy (niestały)
+Mięsień biodrowo-lędźwiowy – funkcja | Najsilniejszy zginacz uda w stawie biodrowym (przy ustalonym udzie zgina tułów).
+Mięśnie zewnętrzne miednicy | • pośladkowy wielki, średni, mały\n• napinacz powięzi szerokiej\n• gruszkowaty\n• zasłaniacz wewnętrzny i zewnętrzny\n• bliźniaczy górny i dolny\n• czworoboczny uda
+Mięsień pośladkowy wielki – funkcja | Najsilniejszy prostownik uda (wstawanie, wchodzenie po schodach), obraca udo na zewnątrz.
+Mięśnie pośladkowe średni i mały – funkcja | Odwodzą udo, stabilizują miednicę przy chodzie (stanie na jednej nodze).
+Napinacz powięzi szerokiej | Napina powięź szeroką i pasmo biodrowo-piszczelowe; zgina i odwodzi udo.
+Mięśnie przednie uda | 1. krawiecki\n2. czworogłowy uda (prosty uda, obszerny boczny, obszerny pośredni, obszerny przyśrodkowy)
+Mięsień czworogłowy uda – głowy i funkcja | Prosty uda, obszerny boczny, obszerny pośredni, obszerny przyśrodkowy.\nKończy się więzadłem rzepki. Prostuje goleń w kolanie (prosty uda też zgina udo).
+Mięsień krawiecki | Najdłuższy mięsień ciała; zgina udo i goleń, obraca udo na zewnątrz (pozycja „po turecku”).
+Mięśnie przyśrodkowe uda (przywodziciele) | 1. grzebieniowy\n2. przywodziciel długi\n3. przywodziciel krótki\n4. przywodziciel wielki\n5. smukły\n(+ zasłaniacz zewnętrzny)
+Mięśnie tylne uda (kulszowo-goleniowe) | 1. dwugłowy uda (głowa długa i krótka)\n2. półścięgnisty\n3. półbłoniasty
+Mięśnie tylne uda – funkcja | Zginają goleń w kolanie i prostują udo w stawie biodrowym.
+Mięśnie podudzia – grupa przednia | 1. piszczelowy przedni\n2. prostownik długi palców\n3. prostownik długi palucha\n(+ strzałkowy trzeci)
+Mięśnie podudzia – grupa boczna | 1. strzałkowy długi\n2. strzałkowy krótki
+Mięśnie podudzia – grupa tylna, warstwa powierzchowna | 1. trójgłowy łydki = brzuchaty łydki (2 głowy) + płaszczkowaty\n2. podeszwowy
+Mięśnie podudzia – grupa tylna, warstwa głęboka | 1. podkolanowy\n2. piszczelowy tylny\n3. zginacz długi palców\n4. zginacz długi palucha
+Ścięgno Achillesa (piętowe) | Wspólne ścięgno m. trójgłowego łydki, przyczep na guzie kości piętowej. Zgina stopę podeszwowo (wspięcie na palce).
+Grupa przednia vs tylna podudzia – funkcja | Przednia – zgina stopę grzbietowo, prostuje palce.\nTylna – zgina stopę podeszwowo, zgina palce.
+Mięśnie strzałkowe – funkcja | Nawracają stopę (unoszą brzeg boczny) i zginają ją podeszwowo.
+Skrzyżowanie goleniowe i podeszwowe | Goleniowe – ścięgno zginacza długiego palców krzyżuje ścięgno piszczelowego tylnego.\nPodeszwowe – ścięgno zginacza długiego palców krzyżuje ścięgno zginacza długiego palucha.
+Mięśnie grzbietowe stopy | 1. prostownik krótki palców\n2. prostownik krótki palucha
+Mięśnie wyniosłości przyśrodkowej stopy | 1. odwodziciel palucha\n2. zginacz krótki palucha\n3. przywodziciel palucha
+Mięśnie wyniosłości pośredniej stopy | 1. zginacz krótki palców\n2. czworoboczny podeszwy\n3. glistowate\n4. międzykostne podeszwowe i grzbietowe
+Mięśnie wyniosłości bocznej stopy | 1. odwodziciel palca małego\n2. zginacz krótki palca małego\n(+ przeciwstawiacz palca małego – niestały)
+// ---------- miesnie-test-ryciny.txt
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 1? | m. nadgrzebieniowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 2? | m. podłopatkowy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 3? | m. obły większy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 4? | m. dwugłowy ramienia
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 5? | ścięgno m. dwugłowego ramienia / m. ramienny\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 6? | m. łokciowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 7? | m. trójgłowy ramienia
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 8? | m. obły większy (pod nim obły mniejszy)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 9? | m. podgrzebieniowy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 10? | grzebień łopatki / m. naramienny (odcięty)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 11? | m. nadgrzebieniowy
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 12? | m. nawrotny obły\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 13? | m. zginacz promieniowy nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 14? | m. dłoniowy długi\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 15? | m. zginacz powierzchowny palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 16? | m. zginacz łokciowy nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 17? | ścięgna zginacza powierzchownego palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 18? | m. prostownik krótki kciuka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 19? | m. odwodziciel długi kciuka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 20? | m. prostownik promieniowy krótki nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 21? | m. prostownik palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 1? | m. biodrowy (biodrowo-lędźwiowy)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 2? | m. pośladkowy średni\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 3? | m. napinacz powięzi szerokiej\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 4? | m. krawiecki\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 5? | m. obszerny boczny
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 6? | pasmo biodrowo-piszczelowe
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 7? | m. grzebieniowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 8? | m. przywodziciel długi\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 9? | m. smukły\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 10? | m. obszerny przyśrodkowy
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 11? | m. pośladkowy wielki
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 12? | m. przywodziciel wielki\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 13? | m. półścięgnisty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 14? | m. półbłoniasty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 15? | ścięgna m. smukłego i półścięgnistego (przyśrodkowe ograniczenie dołu podkolanowego)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 16? | m. płaszczkowaty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 17? | m. brzuchaty łydki (głowa przyśrodkowa i boczna)
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 18? | m. dwugłowy uda
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 19? | m. pośladkowy średni
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 20? | m. pośladkowy średni
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 21? | m. pośladkowy wielki
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 22? | mm. bliźniacze (górny i dolny)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 23? | m. pośladkowy mały
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 24? | m. gruszkowaty
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 25? | m. zasłaniacz wewnętrzny\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 26? | m. czworoboczny uda
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 6? | m. piersiowy mniejszy
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 7? | m. skośny zewnętrzny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 8? | m. skośny wewnętrzny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 9? | m. poprzeczny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 10? | m. prosty brzucha
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 11? | smuga ścięgnista m. prostego brzucha
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 12? | m. zębaty przedni
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 13? | m. piersiowy większy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 1? | m. dźwigacz łopatki
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 2? | m. czworoboczny
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 3? | m. równoległoboczny mniejszy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 4? | m. równoległoboczny większy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 5? | m. najszerszy grzbietu
