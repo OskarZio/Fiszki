@@ -1,0 +1,64 @@
+// Ryciny z testu – mięśnie. Odpowiedzi z ⚠️ są niepewne (słaba jakość ksero) – sprawdź z atlasem.
+#fiszki
+#talia: Mięśnie – ryciny z testu
+#przedmiot: med
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 1? | m. nadgrzebieniowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 2? | m. podłopatkowy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 3? | m. obły większy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 4? | m. dwugłowy ramienia
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 5? | ścięgno m. dwugłowego ramienia / m. ramienny\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 6? | m. łokciowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 7? | m. trójgłowy ramienia
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 8? | m. obły większy (pod nim obły mniejszy)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 9? | m. podgrzebieniowy
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 10? | grzebień łopatki / m. naramienny (odcięty)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 11? | m. nadgrzebieniowy
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 12? | m. nawrotny obły\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 13? | m. zginacz promieniowy nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 14? | m. dłoniowy długi\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 15? | m. zginacz powierzchowny palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 16? | m. zginacz łokciowy nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 17? | ścięgna zginacza powierzchownego palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 18? | m. prostownik krótki kciuka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 19? | m. odwodziciel długi kciuka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 20? | m. prostownik promieniowy krótki nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 21? | m. prostownik palców\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 1? | m. biodrowy (biodrowo-lędźwiowy)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 2? | m. pośladkowy średni\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 3? | m. napinacz powięzi szerokiej\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 4? | m. krawiecki\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 5? | m. obszerny boczny
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 6? | pasmo biodrowo-piszczelowe
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 7? | m. grzebieniowy\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 8? | m. przywodziciel długi\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 9? | m. smukły\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 10? | m. obszerny przyśrodkowy
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 11? | m. pośladkowy wielki
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 12? | m. przywodziciel wielki\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 13? | m. półścięgnisty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 14? | m. półbłoniasty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 15? | ścięgna m. smukłego i półścięgnistego (przyśrodkowe ograniczenie dołu podkolanowego)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 16? | m. płaszczkowaty\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 17? | m. brzuchaty łydki (głowa przyśrodkowa i boczna)
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 18? | m. dwugłowy uda
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 19? | m. pośladkowy średni
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 20? | m. pośladkowy średni
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 21? | m. pośladkowy wielki
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 22? | mm. bliźniacze (górny i dolny)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 23? | m. pośladkowy mały
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 24? | m. gruszkowaty
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 25? | m. zasłaniacz wewnętrzny\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 26? | m. czworoboczny uda
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 6? | m. piersiowy mniejszy
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 7? | m. skośny zewnętrzny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 8? | m. skośny wewnętrzny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 9? | m. poprzeczny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 10? | m. prosty brzucha
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 11? | smuga ścięgnista m. prostego brzucha
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 12? | m. zębaty przedni
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 13? | m. piersiowy większy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 1? | m. dźwigacz łopatki
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 2? | m. czworoboczny
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 3? | m. równoległoboczny mniejszy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 4? | m. równoległoboczny większy
+[obraz: assets/imports/miesnie-test/grzbiet.webp] Grzbiet (strona 3) – nr 5? | m. najszerszy grzbietu
