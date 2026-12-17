@@ -139,8 +139,8 @@ Mięśnie wyniosłości bocznej stopy | 1. odwodziciel palca małego\n2. zginacz
 [obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 9? | m. podgrzebieniowy
 [obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 10? | grzebień łopatki / m. naramienny (odcięty)\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/ramie.webp] Ramię z przodu i z tyłu (strona 1) – nr 11? | m. nadgrzebieniowy
-[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 12? | m. nawrotny obły\n⚠️ niepewne – sprawdź
-[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 13? | m. zginacz promieniowy nadgarstka\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 12? | m. ramienno-promieniowy\n⚠️ sprawdź (wcześniej: nawrotny obły)
+[obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 13? | m. prostownik promieniowy nadgarstka (krótki? długi?)\n⚠️ sprawdź
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 14? | m. dłoniowy długi\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 15? | m. zginacz powierzchowny palców\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 16? | m. zginacz łokciowy nadgarstka\n⚠️ niepewne – sprawdź
@@ -149,7 +149,7 @@ Mięśnie wyniosłości bocznej stopy | 1. odwodziciel palca małego\n2. zginacz
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 19? | m. odwodziciel długi kciuka\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 20? | m. prostownik promieniowy krótki nadgarstka\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/przedramie.webp] Przedramię z przodu i z tyłu (strona 1) – nr 21? | m. prostownik palców\n⚠️ niepewne – sprawdź
-[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 1? | m. biodrowy (biodrowo-lędźwiowy)\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 1? | m. lędźwiowy większy
 [obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 2? | m. pośladkowy średni\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 3? | m. napinacz powięzi szerokiej\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/udo.webp] Udo i łydka z przodu i z tyłu (strona 2) – nr 4? | m. krawiecki\n⚠️ niepewne – sprawdź
@@ -177,7 +177,7 @@ Mięśnie wyniosłości bocznej stopy | 1. odwodziciel palca małego\n2. zginacz
 [obraz: assets/imports/miesnie-test/posladek.webp] Okolica pośladkowa (strona 2) – nr 26? | m. czworoboczny uda
 [obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 6? | m. piersiowy mniejszy
 [obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 7? | m. skośny zewnętrzny brzucha\n⚠️ niepewne – sprawdź
-[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 8? | m. skośny wewnętrzny brzucha\n⚠️ niepewne – sprawdź
+[obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 8? | m. poprzeczny brzucha albo m. skośny wewnętrzny\n⚠️ sprawdź – klucze się różnią
 [obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 9? | m. poprzeczny brzucha\n⚠️ niepewne – sprawdź
 [obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 10? | m. prosty brzucha
 [obraz: assets/imports/miesnie-test/klatka.webp] Klatka piersiowa i brzuch (strona 3) – nr 11? | smuga ścięgnista m. prostego brzucha
