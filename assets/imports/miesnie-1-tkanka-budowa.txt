@@ -43,3 +43,9 @@ Mięśnie okrężne – przykłady | Włókna ułożone w okrąg wokół otworu:
 Mięśnie płaskie i trójkątne (wachlarzowate) – przykłady | Płaskie: m. czworoboczny, m. najszerszy grzbietu, mięśnie boczne brzucha.\nTrójkątne/wachlarzowate: m. piersiowy większy, m. skroniowy.
 Podział mięśni ze względu na kształt (długie, krótkie, płaskie) | Długie – głównie na kończynach (np. krawiecki).\nKrótkie – między kręgami, w ręce i stopie (np. międzykostne).\nPłaskie – ściany tułowia (np. najszerszy grzbietu, brzucha).
 Siła vs zakres ruchu: mięsień pierzasty czy równoległy? | Pierzasty – większa siła, mniejszy zakres skurczu.\nRównoległowłóknisty – większy zakres i szybkość, mniejsza siła.
+Sarkosom | Mitochondrium komórki mięśniowej.
+Włókna białe (typ II) – 3 cechy | • szybki i silny skurcz (szybkokurczliwe)\n• szybko się męczą\n• metabolizm głównie beztlenowy (glikoliza), dużo glikogenu\n• mało mioglobiny, mitochondriów i naczyń włosowatych (stąd jasne)
+Włókna czerwone (typ I) – cechy | • wolny skurcz (wolnokurczliwe), mniejsza siła\n• odporne na zmęczenie\n• metabolizm tlenowy\n• dużo mioglobiny, mitochondriów i naczyń włosowatych (stąd czerwone)
+Skurcz izometryczny | Rośnie napięcie mięśnia, a jego DŁUGOŚĆ SIĘ NIE ZMIENIA (brak ruchu), np. trzymanie ciężaru w miejscu, pchanie ściany.
+Skurcz izotoniczny | Mięsień zmienia DŁUGOŚĆ (skraca się), a napięcie jest stałe – powstaje ruch, np. uginanie ręki bez obciążenia.
+Jak mięsień trójgłowy ramienia działa na staw łokciowy? | Prostuje przedramię w stawie łokciowym.
