@@ -1,0 +1,33 @@
+#fiszki
+#talia: Mięśnie 1: tkanka mięśniowa i budowa mięśnia
+#przedmiot: med
+Błona komórkowa komórki mięśniowej – nazwa | Sarkolemma
+Cytoplazma komórki mięśniowej – nazwa | Sarkoplazma
+Siateczka śródplazmatyczna komórki mięśniowej – nazwa i rola | Siateczka sarkoplazmatyczna – magazynuje jony Ca²⁺ potrzebne do skurczu.
+3 rodzaje tkanki mięśniowej | • gładka\n• poprzecznie prążkowana szkieletowa\n• poprzecznie prążkowana serca (mięsień sercowy)
+Mięśnie gładkie – gdzie występują? | W ścianach narządów wewnętrznych: przewód pokarmowy, naczynia krwionośne, drogi oddechowe, pęcherz moczowy, macica.
+Mięśnie szkieletowe – funkcja | Ruch ciała i funkcje podporowe (utrzymanie postawy).
+Mięsień sercowy – funkcja | Rytmiczne skurcze serca – pompowanie krwi.
+Dlaczego mięśnie szkieletowe i serce nazywa się poprzecznie prążkowanymi? | Bo mają charakterystyczne prążkowanie wynikające z budowy aparatu skurczu (ułożenia filamentów aktyny i miozyny).
+Które mięśnie pracują zależnie, a które niezależnie od woli? | Niezależnie od woli: gładkie i sercowy.\nZależnie od woli: szkieletowe.
+Mięsień sercowy – budowa komórek | Komórki z 1–2 jądrami ułożonymi centralnie, rozgałęzione, krótsze niż szkieletowe. Łączą się w szeregi przez wstawki. Kurczy się rytmicznie, w skurczu pozostaje krótko.
+Wstawki | Złącza między komórkami mięśnia sercowego – łączą je w szeregi (przewodzą pobudzenie).
+Mięśnie gładkie – budowa komórek i skurcz | Komórki wrzecionowate, 1 jądro położone centralnie. Skurcz wolny i długotrwały.
+Mięśnie szkieletowe – budowa komórek | Długie, cylindryczne, wielojądrzaste włókna mięśniowe (miocyty); jądra na obwodzie, pod sarkolemmą.
+Jak odróżnić 3 tkanki mięśniowe pod mikroskopem? | Szkieletowa: długie włókna, prążki, wiele jąder na obwodzie.\nSercowa: prążki, rozgałęzienia, 1–2 jądra centralnie, wstawki.\nGładka: brak prążków, wrzecionowate komórki, 1 jądro centralnie.
+Części mięśnia szkieletowego | Brzusiec – środkowa, kurczliwa część, otoczony powięzią.\nŚcięgno – niekurczliwa część, przyczep do kości.
+Namięsna, omięsna, śródmięsna – co otaczają? | Śródmięsna – pojedyncze włókno mięśniowe (miocyt).\nOmięsna – pęczek włókien.\nNamięsna – cały mięsień.
+Hierarchia budowy mięśnia (od największego) | Mięsień (namięsna) → pęczki (omięsna) → włókna mięśniowe (śródmięsna) → miofibryle (włókienka kurczliwe) → miofilamenty (cienkie i grube) → białka.
+Miofibryle | Włókienka kurczliwe we wnętrzu miocytu, zbudowane z równoległych miofilamentów cienkich i grubych.
+Miofilamenty cienkie – z czego? | Z 3 białek: aktyna, tropomiozyna, troponina.
+Miofilamenty grube – z czego? | Z miozyny.
+Prążki ciemne | Prążki A (anizotropowe) – zawierają głównie miofilamenty grube (miozynowe).
+Prążki jasne | Prążki I (izotropowe) – zawierają głównie miofilamenty cienkie (aktynowe).
+Prążek H | Jaśniejsza część środka prążka A – tylko filamenty grube (miozyna), bez nakładania aktyny.
+Sarkomer – co to? | Podstawowa jednostka strukturalno-czynnościowa miofibryli: odcinek miofibryli między dwiema liniami Z.
+Z czego zbudowany jest sarkomer? | Linia Z – ½ prążka I – prążek A (z prążkiem H i linią M w środku) – ½ prążka I – linia Z. Miofilamenty cienkie (aktyna) i grube (miozyna).
+Funkcja linii Z i linii M | Linia Z – granica sarkomeru, zakotwicza filamenty cienkie (aktynowe).\nLinia M – środek sarkomeru, łączy i stabilizuje filamenty grube (miozynowe).
+Co dzieje się z prążkami w czasie skurczu? | Filamenty aktyny wsuwają się między miozynę: sarkomer, prążek I i prążek H się skracają, prążek A ma stałą długość.
+Typy morfologiczne mięśni (kształt) | Okrężny, wrzecionowaty, dwugłowy (wielogłowy), półpierzasty, dwupierzasty, trójkątny (wachlarzowaty), dwubrzuścowy, płaski (czworoboczny).
+Mięsień dwubrzuścowy – budowa | Dwa brzuśce połączone ścięgnem pośrednim.
+Mięsień półpierzasty vs dwupierzasty | Półpierzasty – włókna przyczepiają się do ścięgna z jednej strony.\nDwupierzasty – z obu stron ścięgna (jak pióro).
