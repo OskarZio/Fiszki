@@ -1,0 +1,35 @@
+#fiszki
+#talia: Metabolizm 3: oddychanie, fermentacja, glikogen i tłuszcze
+#przedmiot: bio
+// ---------- 9. Oddychanie komórkowe
+Oddychanie komórkowe | Kataboliczny proces rozkładu związków organicznych, któremu towarzyszy uwalnianie energii.
+Oddychanie tlenowe – równanie | C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energia\n(całkowite utlenienie glukozy z udziałem tlenu)
+4 etapy oddychania tlenowego i gdzie | 1. glikoliza – cytozol\n2. reakcja pomostowa – matrix mitochondrium\n3. cykl Krebsa – matrix\n4. fosforylacja oksydacyjna (łańcuch oddechowy) – wewnętrzna błona mitochondrium
+Glikoliza | W cytozolu: glukoza → 2 pirogroniany. Zysk: 2 ATP netto + 2 NADH + H⁺.
+Reakcja pomostowa | W matrix: pirogronian → acetylo-CoA; dekarboksylacja (CO₂) i redukcja NAD⁺ do NADH + H⁺.
+Cykl Krebsa | W matrix: acetylo-CoA utleniany, odtwarza się szczawiooctan; powstają CO₂, NADH + H⁺, FADH₂ i ATP.
+Fosforylacja oksydacyjna | W wewnętrznej błonie mitochondrium: elektrony z NADH i FADH₂ przechodzą przez łańcuch oddechowy; końcowy akceptor – tlen → powstaje woda. Gradient protonów napędza syntazę ATP.
+Gdzie pompowane są protony w mitochondrium? | Do przestrzeni międzybłonowej – powstały gradient napędza syntazę ATP.
+Ile ATP z cząsteczki glukozy? | Bezpośrednio 4 ATP (2 w glikolizie, 2 w cyklu Krebsa); łącznie z fosforylacją oksydacyjną ok. 32 ATP.
+Po co tlen w oddychaniu? | Jest końcowym akceptorem elektronów – dzięki niemu odtwarzane są NAD⁺ i FAD. Brak tlenu hamuje dalsze etapy.
+Czynniki wpływające na intensywność oddychania | Zapotrzebowanie energetyczne komórek, dostępność tlenu, temperatura, woda, sole mineralne, inhibitory oddychania.
+// ---------- 10. Oddychanie beztlenowe i fermentacja
+Oddychanie beztlenowe | Całkowite utlenienie substratu bez tlenu; końcowym akceptorem elektronów jest inna substancja, np. azotan(V).
+Fermentacja – definicja i gdzie | Niecałkowity rozkład związku organicznego bez udziału tlenu; zachodzi w cytozolu.
+Etapy fermentacji i po co regeneracja NAD⁺ | Glikoliza + regeneracja NAD⁺. Odtworzony NAD⁺ pozwala glikolizie zachodzić dalej.
+Fermentacja alkoholowa | Pirogronian → etanol + CO₂. Przeprowadzają m.in. drożdże.
+Fermentacja mlekowa | Pirogronian redukowany do mleczanu. M.in. niektóre bakterie i komórki mięśniowe przy niedoborze tlenu.
+Zysk energetyczny fermentacji | 2 ATP na cząsteczkę glukozy (ATP powstaje tylko w glikolizie).
+Zastosowania fermentacji | Pieczywo, napoje, jogurty, sery, kiszonki.
+// ---------- 11. Glikogen i tłuszcze
+Glikogen | Materiał zapasowy zwierząt i grzybów.
+Glikogenogeneza vs glikogenoliza | Glikogenogeneza – synteza glikogenu z glukozy (wątroba, mięśnie).\nGlikogenoliza – rozkład glikogenu.
+Glikogen wątrobowy vs mięśniowy | Wątroba uwalnia glukozę do krwi; glikogen mięśniowy jest źródłem energii tylko dla mięśni.
+Tłuszcze właściwe – budowa | Glicerol + kwasy tłuszczowe; wydajny materiał zapasowy.
+β-oksydacja | Rozkład kwasów tłuszczowych w mitochondriach i peroksysomach → acetylo-CoA (do cyklu Krebsa) oraz NADH + H⁺ i FADH₂ (do łańcucha oddechowego).
+Tłuszcze vs glukoza jako źródło energii | Tłuszcze dają więcej energii na jednostkę masy, ale ich wykorzystanie do syntezy ATP wymaga tlenu.
+Glukoneogeneza | Synteza glukozy ze związków innych niż cukry. U człowieka głównie w wątrobie i nerkach.
+Substraty glukoneogenezy (3) | • mleczan (z fermentacji mlekowej)\n• aminokwasy (z białek)\n• glicerol (z rozkładu tłuszczów)
+Glukoneogeneza u roślin | Podczas kiełkowania nasion oleistych – tłuszcze zapasowe zamieniane na związki potrzebne do wzrostu siewki.
+// ---------- 12. Fotosynteza a oddychanie
+Związek fotosyntezy z oddychaniem | Fotosynteza: CO₂ + woda → związki organiczne + tlen.\nOddychanie: związki organiczne + tlen → CO₂ + woda + ATP.\nProdukty jednego są substratami drugiego – obieg materii w przyrodzie.

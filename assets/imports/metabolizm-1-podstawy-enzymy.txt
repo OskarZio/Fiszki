@@ -1,0 +1,45 @@
+#fiszki
+#talia: Metabolizm 1: podstawy, ATP i enzymy
+#przedmiot: bio
+// ---------- 1. Podstawowe pojęcia
+Metabolizm | Wszystkie przemiany chemiczne i energetyczne zachodzące w komórce lub organizmie.
+Anabolizm | Synteza związków złożonych z prostszych. Zwykle wymaga energii, produkty są bogatsze w energię niż substraty.\nPrzykład: fotosynteza.
+Katabolizm | Rozkład związków złożonych do prostszych. Uwalnia energię (część wykorzystana, część rozpraszana jako ciepło).\nPrzykład: oddychanie komórkowe.
+Jak powiązane są anabolizm i katabolizm? | Energia uwolniona w katabolizmie napędza reakcje anaboliczne.
+// ---------- 2. ATP
+Fosforylacja ADP | Przyłączenie reszty fosforanowej(V) do ADP → powstaje ATP.
+Dwa główne sposoby powstawania ATP | • fosforylacja substratowa\n• chemiosmoza (fosforylacja z udziałem syntazy ATP)
+Fosforylacja substratowa | Fosforan przenoszony bezpośrednio z wysokoenergetycznego związku organicznego na ADP.
+Chemiosmoza | Syntaza ATP wykorzystuje energię przepływu protonów (H⁺) zgodnie z ich gradientem przez błonę.
+// ---------- 3. Utlenianie i redukcja
+Reakcje oksydoredukcyjne | Reakcje polegające na przekazywaniu elektronów między związkami.
+Utlenianie vs redukcja | Utlenianie – oddawanie elektronów.\nRedukcja – przyjmowanie elektronów.
+Reduktor vs utleniacz | Reduktor oddaje elektrony i sam się utlenia.\nUtleniacz przyjmuje elektrony i sam się redukuje.
+Przenośniki elektronów (3) i gdzie działają | • NAD⁺ → NADH + H⁺ (głównie kataboliczne)\n• FAD → FADH₂ (głównie kataboliczne)\n• NADP⁺ → NADPH + H⁺ (głównie anaboliczne)
+Co dzieje się ze zredukowanymi przenośnikami? | Oddają elektrony w kolejnych reakcjach i wracają do form utlenionych.
+// ---------- 4. Enzymy – budowa i działanie
+Enzymy – co to? | Biologiczne katalizatory przyspieszające reakcje chemiczne; większość to białka.
+Enzym złożony – z czego? | Apoenzym (część białkowa) + kofaktor (dodatkowy składnik: jon metalu lub koenzym).
+Koenzym | Mały związek organiczny, często witamina lub jej pochodna.
+Grupa prostetyczna | Koenzym trwale związany z apoenzymem.
+Holoenzym | Apoenzym połączony z kofaktorem = aktywny enzym.
+Centrum aktywne | Miejsce enzymu, do którego przyłącza się substrat i w którym zachodzi reakcja.
+Przebieg katalizy (3 etapy) | 1. enzym + substrat → kompleks enzym–substrat\n2. substrat przekształca się w produkt\n3. produkt odłącza się, enzym działa ponownie
+Model ręki i rękawiczki | Centrum aktywne dopasowuje swój kształt do substratu podczas jego wiązania (indukowane dopasowanie).
+Cechy enzymów (4) | • obniżają energię aktywacji → przyspieszają reakcje\n• nie zużywają się\n• nie zmieniają położenia równowagi reakcji\n• swoistość substratowa i swoistość względem rodzaju reakcji
+Czy enzym umożliwia reakcje wymagające energii? | Przyspiesza reakcje samorzutne; reakcję wymagającą energii umożliwia, gdy jest sprzężona z samorzutną (np. rozpadem ATP).
+Szlak metaboliczny vs cykl metaboliczny | Szlak – otwarty ciąg reakcji prowadzący do produktu końcowego.\nCykl – zamknięty ciąg; jeden z produktów odtwarza substrat początkowy.
+7 klas enzymów | Oksydoreduktazy, transferazy, hydrolazy, liazy, izomerazy, ligazy, translokazy.
+Rybozymy | Cząsteczki RNA o właściwościach katalitycznych, np. transferaza peptydylowa w rybosomie.
+// ---------- 5. Regulacja aktywności enzymów
+Od czego zależy szybkość reakcji enzymatycznej? (3) | Stężenie substratu, temperatura, pH.
+Wpływ stężenia substratu | Przy stałym stężeniu enzymu szybkość rośnie, aż większość centrów aktywnych jest zajęta – wtedy zbliża się do maksymalnej.
+Stała Michaelisa (Kₘ) | Stężenie substratu, przy którym szybkość reakcji = ½ szybkości maksymalnej.\nMniejsza Kₘ → większe powinowactwo enzymu do substratu.
+Temperatura a enzym | Każdy enzym ma temperaturę optymalną; powyżej niej aktywność gwałtownie spada (denaturacja białka).
+pH a enzym | Każdy enzym ma optymalne pH; zbyt niskie/wysokie zmienia strukturę enzymu i zaburza centrum aktywne.
+Aktywatory | Zwiększają aktywność enzymów, np. jony metali, białka regulatorowe, drobne związki nieorganiczne.
+Inhibitory nieodwracalne vs odwracalne | Nieodwracalne – wiążą się trwale, enzym traci aktywność.\nOdwracalne – wiążą się nietrwale.
+Inhibitory kompetycyjne | Konkurują z substratem o centrum aktywne; ich działanie można ograniczyć, zwiększając stężenie substratu.
+Inhibitory niekompetycyjne | Wiążą się poza centrum aktywnym; zwiększenie stężenia substratu NIE usuwa ich wpływu.
+Sposoby regulacji aktywności enzymów (3) | • fosforylacja i defosforylacja\n• proteoliza (odcięcie fragmentu nieaktywnego proenzymu)\n• regulacja allosteryczna
+Regulacja allosteryczna | Aktywator lub inhibitor przyłącza się do miejsca allosterycznego (poza centrum aktywnym) i zmienia kształt enzymu.

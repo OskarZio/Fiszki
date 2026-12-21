@@ -1,0 +1,31 @@
+#fiszki
+#talia: Metabolizm 2: fotosynteza i chemosynteza
+#przedmiot: bio
+// ---------- 6. Fotosynteza
+Autotrofy vs heterotrofy | Autotrofy wytwarzają związki organiczne z prostych nieorganicznych (głównie CO₂).\nHeterotrofy pobierają związki organiczne wytworzone przez inne organizmy.
+Fotoautotrofy vs chemoautotrofy | Fotoautotrofy – energia światła.\nChemoautotrofy – energia chemiczna z utleniania związków nieorganicznych.
+Fotosynteza – definicja | Wytwarzanie związków organicznych z prostych związków nieorganicznych z wykorzystaniem energii świetlnej.
+Dwie fazy fotosyntezy – gdzie? | Faza zależna od światła – błony tylakoidów.\nFaza niezależna od światła (cykl Calvina–Bensona) – stroma chloroplastu.
+Co powstaje w fazie zależnej od światła i do czego służy? | ATP i NADPH + H⁺ – ich energia jest zużywana w cyklu Calvina–Bensona do syntezy związków organicznych z CO₂.
+Fotosystem – budowa | Barwniki antenowe + centrum reakcji z chlorofilem a + pierwotny akceptor elektronów. Leżą w błonach tylakoidów.
+Co się dzieje po wzbudzeniu barwników światłem? | Energia trafia do chlorofilu w centrum reakcji, który oddaje elektrony pierwotnemu akceptorowi.
+Fosforylacja niecykliczna | Fotosystemy I i II; zachodzi fotoliza wody; powstają ATP, NADPH + H⁺ i tlen.
+Fosforylacja cykliczna | Tylko fotosystem I; elektrony wracają do fotosystemu; powstaje tylko ATP (bez fotolizy, tlenu i NADPH).
+Fotoliza wody | Rozpad wody na elektrony, protony i tlen. Tlen z fotosyntezy pochodzi z WODY.
+Jak powstaje ATP w chloroplaście? | Gradient protonowy w tylakoidzie napędza syntazę ATP (ADP + fosforan → ATP).
+Cykl Calvina–Bensona – 3 etapy | 1. karboksylacja – CO₂ przyłączany do RuBP\n2. redukcja – związki pośrednie → PGAL (zużywa ATP i NADPH)\n3. regeneracja – część PGAL odtwarza RuBP
+PGAL | Pierwotny produkt cyklu Calvina; z niego roślina syntetyzuje inne związki organiczne lub skrobię.
+// ---------- 7. Czynniki wpływające na fotosyntezę
+Czynniki zewnętrzne wpływające na fotosyntezę (5) | Światło, stężenie CO₂, temperatura, woda, sole mineralne.
+Świetlny punkt wysycenia | Natężenie światła, powyżej którego dalszy wzrost nie zwiększa znacząco intensywności fotosyntezy (bardzo silne światło może ją obniżać).
+Skutki nadmiaru światła i silnej transpiracji | Nadmiar światła – fotooksydacja chlorofilu.\nSilna transpiracja – spadek turgoru, zamknięcie aparatów szparkowych → mniej CO₂.
+CO₂ i temperatura a fotosynteza | CO₂ – wzrost stężenia zwiększa intensywność do wysycenia.\nTemperatura – wpływa na enzymy; optimum zależy od gatunku i klimatu.
+Woda a fotosynteza | Substrat fotosyntezy; wpływa na turgor komórek szparkowych; niedobór ogranicza fotosyntezę.
+Magnez i mangan w fotosyntezie | Mg – składnik chlorofilu.\nMn – uczestniczy w fotolizie wody.
+Czynniki wewnętrzne wpływające na fotosyntezę | Wielkość i budowa liści, rozmieszczenie chloroplastów, liczba aparatów szparkowych, zawartość chlorofilu.
+Rośliny światłolubne vs cieniolubne | Światłolubne – gruba kutykula, dobrze rozwinięty miękisz palisadowy, mniej barwników antenowych.\nCieniolubne – cienkie liście, więcej barwników antenowych (zwłaszcza chlorofilu b).
+// ---------- 8. Chemosynteza
+Chemosynteza – definicja | Wytwarzanie związków organicznych z CO₂ i wody z wykorzystaniem energii chemicznej z utleniania prostych związków nieorganicznych.
+Etapy chemosyntezy (2) | 1. utlenianie związków nieorganicznych dostarcza energii do wytworzenia siły asymilacyjnej (ATP, NADH)\n2. siła asymilacyjna służy do syntezy związków organicznych
+Kto przeprowadza chemosyntezę? | Niektóre prokarionty: bakterie nitryfikacyjne (Nitrosomonas, Nitrobacter – związki azotu) i bakterie siarkowe (utleniają związki siarki).
+Znaczenie chemosyntezy | Wytwarzanie związków organicznych w środowiskach bez światła; udział w obiegu pierwiastków.
