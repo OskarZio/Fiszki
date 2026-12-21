@@ -1,0 +1,106 @@
+// Biologia – rozdz. 4 Metabolizm (z notatek Knowunity)
+#fiszki
+#talia: Biologia – metabolizm (rozdz. 4)
+#przedmiot: bio
+// ---------- 1. Podstawowe pojęcia
+Metabolizm | Wszystkie przemiany chemiczne i energetyczne zachodzące w komórce lub organizmie.
+Anabolizm | Synteza związków złożonych z prostszych. Zwykle wymaga energii, produkty są bogatsze w energię niż substraty.\nPrzykład: fotosynteza.
+Katabolizm | Rozkład związków złożonych do prostszych. Uwalnia energię (część wykorzystana, część rozpraszana jako ciepło).\nPrzykład: oddychanie komórkowe.
+Jak powiązane są anabolizm i katabolizm? | Energia uwolniona w katabolizmie napędza reakcje anaboliczne.
+// ---------- 2. ATP
+Fosforylacja ADP | Przyłączenie reszty fosforanowej(V) do ADP → powstaje ATP.
+Dwa główne sposoby powstawania ATP | • fosforylacja substratowa\n• chemiosmoza (fosforylacja z udziałem syntazy ATP)
+Fosforylacja substratowa | Fosforan przenoszony bezpośrednio z wysokoenergetycznego związku organicznego na ADP.
+Chemiosmoza | Syntaza ATP wykorzystuje energię przepływu protonów (H⁺) zgodnie z ich gradientem przez błonę.
+// ---------- 3. Utlenianie i redukcja
+Reakcje oksydoredukcyjne | Reakcje polegające na przekazywaniu elektronów między związkami.
+Utlenianie vs redukcja | Utlenianie – oddawanie elektronów.\nRedukcja – przyjmowanie elektronów.
+Reduktor vs utleniacz | Reduktor oddaje elektrony i sam się utlenia.\nUtleniacz przyjmuje elektrony i sam się redukuje.
+Przenośniki elektronów (3) i gdzie działają | • NAD⁺ → NADH + H⁺ (głównie kataboliczne)\n• FAD → FADH₂ (głównie kataboliczne)\n• NADP⁺ → NADPH + H⁺ (głównie anaboliczne)
+Co dzieje się ze zredukowanymi przenośnikami? | Oddają elektrony w kolejnych reakcjach i wracają do form utlenionych.
+// ---------- 4. Enzymy – budowa i działanie
+Enzymy – co to? | Biologiczne katalizatory przyspieszające reakcje chemiczne; większość to białka.
+Enzym złożony – z czego? | Apoenzym (część białkowa) + kofaktor (dodatkowy składnik: jon metalu lub koenzym).
+Koenzym | Mały związek organiczny, często witamina lub jej pochodna.
+Grupa prostetyczna | Koenzym trwale związany z apoenzymem.
+Holoenzym | Apoenzym połączony z kofaktorem = aktywny enzym.
+Centrum aktywne | Miejsce enzymu, do którego przyłącza się substrat i w którym zachodzi reakcja.
+Przebieg katalizy (3 etapy) | 1. enzym + substrat → kompleks enzym–substrat\n2. substrat przekształca się w produkt\n3. produkt odłącza się, enzym działa ponownie
+Model ręki i rękawiczki | Centrum aktywne dopasowuje swój kształt do substratu podczas jego wiązania (indukowane dopasowanie).
+Cechy enzymów (4) | • obniżają energię aktywacji → przyspieszają reakcje\n• nie zużywają się\n• nie zmieniają położenia równowagi reakcji\n• swoistość substratowa i swoistość względem rodzaju reakcji
+Czy enzym umożliwia reakcje wymagające energii? | Przyspiesza reakcje samorzutne; reakcję wymagającą energii umożliwia, gdy jest sprzężona z samorzutną (np. rozpadem ATP).
+Szlak metaboliczny vs cykl metaboliczny | Szlak – otwarty ciąg reakcji prowadzący do produktu końcowego.\nCykl – zamknięty ciąg; jeden z produktów odtwarza substrat początkowy.
+7 klas enzymów | Oksydoreduktazy, transferazy, hydrolazy, liazy, izomerazy, ligazy, translokazy.
+Rybozymy | Cząsteczki RNA o właściwościach katalitycznych, np. transferaza peptydylowa w rybosomie.
+// ---------- 5. Regulacja aktywności enzymów
+Od czego zależy szybkość reakcji enzymatycznej? (3) | Stężenie substratu, temperatura, pH.
+Wpływ stężenia substratu | Przy stałym stężeniu enzymu szybkość rośnie, aż większość centrów aktywnych jest zajęta – wtedy zbliża się do maksymalnej.
+Stała Michaelisa (Kₘ) | Stężenie substratu, przy którym szybkość reakcji = ½ szybkości maksymalnej.\nMniejsza Kₘ → większe powinowactwo enzymu do substratu.
+Temperatura a enzym | Każdy enzym ma temperaturę optymalną; powyżej niej aktywność gwałtownie spada (denaturacja białka).
+pH a enzym | Każdy enzym ma optymalne pH; zbyt niskie/wysokie zmienia strukturę enzymu i zaburza centrum aktywne.
+Aktywatory | Zwiększają aktywność enzymów, np. jony metali, białka regulatorowe, drobne związki nieorganiczne.
+Inhibitory nieodwracalne vs odwracalne | Nieodwracalne – wiążą się trwale, enzym traci aktywność.\nOdwracalne – wiążą się nietrwale.
+Inhibitory kompetycyjne | Konkurują z substratem o centrum aktywne; ich działanie można ograniczyć, zwiększając stężenie substratu.
+Inhibitory niekompetycyjne | Wiążą się poza centrum aktywnym; zwiększenie stężenia substratu NIE usuwa ich wpływu.
+Sposoby regulacji aktywności enzymów (3) | • fosforylacja i defosforylacja\n• proteoliza (odcięcie fragmentu nieaktywnego proenzymu)\n• regulacja allosteryczna
+Regulacja allosteryczna | Aktywator lub inhibitor przyłącza się do miejsca allosterycznego (poza centrum aktywnym) i zmienia kształt enzymu.
+// ---------- 6. Fotosynteza
+Autotrofy vs heterotrofy | Autotrofy wytwarzają związki organiczne z prostych nieorganicznych (głównie CO₂).\nHeterotrofy pobierają związki organiczne wytworzone przez inne organizmy.
+Fotoautotrofy vs chemoautotrofy | Fotoautotrofy – energia światła.\nChemoautotrofy – energia chemiczna z utleniania związków nieorganicznych.
+Fotosynteza – definicja | Wytwarzanie związków organicznych z prostych związków nieorganicznych z wykorzystaniem energii świetlnej.
+Dwie fazy fotosyntezy – gdzie? | Faza zależna od światła – błony tylakoidów.\nFaza niezależna od światła (cykl Calvina–Bensona) – stroma chloroplastu.
+Co powstaje w fazie zależnej od światła i do czego służy? | ATP i NADPH + H⁺ – ich energia jest zużywana w cyklu Calvina–Bensona do syntezy związków organicznych z CO₂.
+Fotosystem – budowa | Barwniki antenowe + centrum reakcji z chlorofilem a + pierwotny akceptor elektronów. Leżą w błonach tylakoidów.
+Co się dzieje po wzbudzeniu barwników światłem? | Energia trafia do chlorofilu w centrum reakcji, który oddaje elektrony pierwotnemu akceptorowi.
+Fosforylacja niecykliczna | Fotosystemy I i II; zachodzi fotoliza wody; powstają ATP, NADPH + H⁺ i tlen.
+Fosforylacja cykliczna | Tylko fotosystem I; elektrony wracają do fotosystemu; powstaje tylko ATP (bez fotolizy, tlenu i NADPH).
+Fotoliza wody | Rozpad wody na elektrony, protony i tlen. Tlen z fotosyntezy pochodzi z WODY.
+Jak powstaje ATP w chloroplaście? | Gradient protonowy w tylakoidzie napędza syntazę ATP (ADP + fosforan → ATP).
+Cykl Calvina–Bensona – 3 etapy | 1. karboksylacja – CO₂ przyłączany do RuBP\n2. redukcja – związki pośrednie → PGAL (zużywa ATP i NADPH)\n3. regeneracja – część PGAL odtwarza RuBP
+PGAL | Pierwotny produkt cyklu Calvina; z niego roślina syntetyzuje inne związki organiczne lub skrobię.
+// ---------- 7. Czynniki wpływające na fotosyntezę
+Czynniki zewnętrzne wpływające na fotosyntezę (5) | Światło, stężenie CO₂, temperatura, woda, sole mineralne.
+Świetlny punkt wysycenia | Natężenie światła, powyżej którego dalszy wzrost nie zwiększa znacząco intensywności fotosyntezy (bardzo silne światło może ją obniżać).
+Skutki nadmiaru światła i silnej transpiracji | Nadmiar światła – fotooksydacja chlorofilu.\nSilna transpiracja – spadek turgoru, zamknięcie aparatów szparkowych → mniej CO₂.
+CO₂ i temperatura a fotosynteza | CO₂ – wzrost stężenia zwiększa intensywność do wysycenia.\nTemperatura – wpływa na enzymy; optimum zależy od gatunku i klimatu.
+Woda a fotosynteza | Substrat fotosyntezy; wpływa na turgor komórek szparkowych; niedobór ogranicza fotosyntezę.
+Magnez i mangan w fotosyntezie | Mg – składnik chlorofilu.\nMn – uczestniczy w fotolizie wody.
+Czynniki wewnętrzne wpływające na fotosyntezę | Wielkość i budowa liści, rozmieszczenie chloroplastów, liczba aparatów szparkowych, zawartość chlorofilu.
+Rośliny światłolubne vs cieniolubne | Światłolubne – gruba kutykula, dobrze rozwinięty miękisz palisadowy, mniej barwników antenowych.\nCieniolubne – cienkie liście, więcej barwników antenowych (zwłaszcza chlorofilu b).
+// ---------- 8. Chemosynteza
+Chemosynteza – definicja | Wytwarzanie związków organicznych z CO₂ i wody z wykorzystaniem energii chemicznej z utleniania prostych związków nieorganicznych.
+Etapy chemosyntezy (2) | 1. utlenianie związków nieorganicznych dostarcza energii do wytworzenia siły asymilacyjnej (ATP, NADH)\n2. siła asymilacyjna służy do syntezy związków organicznych
+Kto przeprowadza chemosyntezę? | Niektóre prokarionty: bakterie nitryfikacyjne (Nitrosomonas, Nitrobacter – związki azotu) i bakterie siarkowe (utleniają związki siarki).
+Znaczenie chemosyntezy | Wytwarzanie związków organicznych w środowiskach bez światła; udział w obiegu pierwiastków.
+// ---------- 9. Oddychanie komórkowe
+Oddychanie komórkowe | Kataboliczny proces rozkładu związków organicznych, któremu towarzyszy uwalnianie energii.
+Oddychanie tlenowe – równanie | C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energia\n(całkowite utlenienie glukozy z udziałem tlenu)
+4 etapy oddychania tlenowego i gdzie | 1. glikoliza – cytozol\n2. reakcja pomostowa – matrix mitochondrium\n3. cykl Krebsa – matrix\n4. fosforylacja oksydacyjna (łańcuch oddechowy) – wewnętrzna błona mitochondrium
+Glikoliza | W cytozolu: glukoza → 2 pirogroniany. Zysk: 2 ATP netto + 2 NADH + H⁺.
+Reakcja pomostowa | W matrix: pirogronian → acetylo-CoA; dekarboksylacja (CO₂) i redukcja NAD⁺ do NADH + H⁺.
+Cykl Krebsa | W matrix: acetylo-CoA utleniany, odtwarza się szczawiooctan; powstają CO₂, NADH + H⁺, FADH₂ i ATP.
+Fosforylacja oksydacyjna | W wewnętrznej błonie mitochondrium: elektrony z NADH i FADH₂ przechodzą przez łańcuch oddechowy; końcowy akceptor – tlen → powstaje woda. Gradient protonów napędza syntazę ATP.
+Gdzie pompowane są protony w mitochondrium? | Do przestrzeni międzybłonowej – powstały gradient napędza syntazę ATP.
+Ile ATP z cząsteczki glukozy? | Bezpośrednio 4 ATP (2 w glikolizie, 2 w cyklu Krebsa); łącznie z fosforylacją oksydacyjną ok. 32 ATP.
+Po co tlen w oddychaniu? | Jest końcowym akceptorem elektronów – dzięki niemu odtwarzane są NAD⁺ i FAD. Brak tlenu hamuje dalsze etapy.
+Czynniki wpływające na intensywność oddychania | Zapotrzebowanie energetyczne komórek, dostępność tlenu, temperatura, woda, sole mineralne, inhibitory oddychania.
+// ---------- 10. Oddychanie beztlenowe i fermentacja
+Oddychanie beztlenowe | Całkowite utlenienie substratu bez tlenu; końcowym akceptorem elektronów jest inna substancja, np. azotan(V).
+Fermentacja – definicja i gdzie | Niecałkowity rozkład związku organicznego bez udziału tlenu; zachodzi w cytozolu.
+Etapy fermentacji i po co regeneracja NAD⁺ | Glikoliza + regeneracja NAD⁺. Odtworzony NAD⁺ pozwala glikolizie zachodzić dalej.
+Fermentacja alkoholowa | Pirogronian → etanol + CO₂. Przeprowadzają m.in. drożdże.
+Fermentacja mlekowa | Pirogronian redukowany do mleczanu. M.in. niektóre bakterie i komórki mięśniowe przy niedoborze tlenu.
+Zysk energetyczny fermentacji | 2 ATP na cząsteczkę glukozy (ATP powstaje tylko w glikolizie).
+Zastosowania fermentacji | Pieczywo, napoje, jogurty, sery, kiszonki.
+// ---------- 11. Glikogen i tłuszcze
+Glikogen | Materiał zapasowy zwierząt i grzybów.
+Glikogenogeneza vs glikogenoliza | Glikogenogeneza – synteza glikogenu z glukozy (wątroba, mięśnie).\nGlikogenoliza – rozkład glikogenu.
+Glikogen wątrobowy vs mięśniowy | Wątroba uwalnia glukozę do krwi; glikogen mięśniowy jest źródłem energii tylko dla mięśni.
+Tłuszcze właściwe – budowa | Glicerol + kwasy tłuszczowe; wydajny materiał zapasowy.
+β-oksydacja | Rozkład kwasów tłuszczowych w mitochondriach i peroksysomach → acetylo-CoA (do cyklu Krebsa) oraz NADH + H⁺ i FADH₂ (do łańcucha oddechowego).
+Tłuszcze vs glukoza jako źródło energii | Tłuszcze dają więcej energii na jednostkę masy, ale ich wykorzystanie do syntezy ATP wymaga tlenu.
+Glukoneogeneza | Synteza glukozy ze związków innych niż cukry. U człowieka głównie w wątrobie i nerkach.
+Substraty glukoneogenezy (3) | • mleczan (z fermentacji mlekowej)\n• aminokwasy (z białek)\n• glicerol (z rozkładu tłuszczów)
+Glukoneogeneza u roślin | Podczas kiełkowania nasion oleistych – tłuszcze zapasowe zamieniane na związki potrzebne do wzrostu siewki.
+// ---------- 12. Fotosynteza a oddychanie
+Związek fotosyntezy z oddychaniem | Fotosynteza: CO₂ + woda → związki organiczne + tlen.\nOddychanie: związki organiczne + tlen → CO₂ + woda + ATP.\nProdukty jednego są substratami drugiego – obieg materii w przyrodzie.
