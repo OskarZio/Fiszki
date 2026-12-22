@@ -4752,3 +4752,4 @@ body.noanim .fi-up { animation: none; } @media (prefers-reduced-motion: reduce) 
 #view .case-row .ci { margin: 0; width: 64px; } #view .case-row .ci img { width: 64px; height: 64px; object-fit: contain; } #view .case-row .cr-mid { text-align: left; align-items: flex-start; min-width: 0; } #view .case-row .cr-what { text-align: left; min-height: 0; }
 #view .case-row .cr-btns { width: auto; margin: 0; } #view .case-row .cr-btns button { white-space: nowrap; }
 .case-btns { flex-wrap: wrap; } .case-btns .primary { flex: 1 0 100%; order: -1; min-height: 50px; }
+#view .case-row .cr-mid, #view .case-row .cr-mid > * { display: block; width: 100%; max-width: 100%; flex: none; text-align: left; box-sizing: border-box; } #view .case-row .cr-mid { overflow: hidden; } #view .case-row .cr-btns, #view .case-row .cr-btns > * { flex: none; }

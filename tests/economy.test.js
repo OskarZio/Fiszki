@@ -41,6 +41,7 @@ let fails = 0; const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ')
   // otwarcie w sklepie
   await p.waitForTimeout(1500);   // darmowa skrzynka powitalna dochodzi z opóźnieniem
   await p.evaluate(() => { location.hash = '#/shop'; }); await p.waitForTimeout(300); if (SHOT) await p.screenshot({ path: SHOT + '-shop.png' });
+  check(await p.evaluate(() => [...document.querySelectorAll('.case-row')].every(r => r.querySelector('.cr-mid').getBoundingClientRect().right <= r.querySelector('.cr-btns button, .cr-btns small').getBoundingClientRect().left + 1)), 'sklep: opis nie wchodzi pod przycisk');
   for (const k of ['look', 'daily', 'weapon']) { await p.evaluate(k => { SPIN = null; location.hash = `#/case/${k}?free=1`; }, k); await p.waitForTimeout(250); const n0 = await p.evaluate(k => itemCount('case', k), k);
     await p.click('[data-act="case-spin"]'); await p.waitForSelector('.card.reveal'); check(await p.evaluate(([k, n]) => itemCount('case', k) === n - 1 && !document.querySelector('.celebrate b')?.textContent.includes('MITYCZNA'), [k, n0]), 'otwarcie: ' + k); if (SHOT) await p.screenshot({ path: `${SHOT}-open-${k}.png` }); }
   await p.evaluate(() => { HERO_TAB = 'shop'; HERO_SUB = 'forge'; location.hash = '#/hero'; }); await p.waitForTimeout(300); if (SHOT) await p.screenshot({ path: SHOT + '-forge.png' });

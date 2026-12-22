@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '411';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '412';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -5567,7 +5567,7 @@ ROUTES.shop = () => {
     <div class="case-list">${['daily', 'weapon', 'look', 'royal'].map(k => { const c = CASES[k], n = itemCount('case', k); if (c.old && n < 1) return '';
       return `<div class="case-row ${k}"><div class="ci" data-act="case-drops" data-k="${k}" role="button" title="Zawartość i szanse">${caseIco(k)}</div>
         <div class="grow cr-mid"><b data-act="case-drops" data-k="${k}">${c.name}</b><div class="small muted cr-what">${{ daily: 'Kryształy, mikstury, czasem broń albo skin', weapon: 'Zawsze broń albo zbroja', look: 'Skiny, prestiż i nowe postacie', royal: 'Epicki przedmiot lub lepszy' }[k]}</div>
-          <button class="cr-odds" data-act="case-drops" data-k="${k}">Zawartość i szanse</button></div>
+          <button class="cr-odds" data-act="case-drops" data-k="${k}">Szanse ›</button></div>
         <div class="cr-btns">${n > 0 ? `<button class="primary sm" data-go="#/case/${k}?free=1">Otwórz${n > 1 ? ` (${n})` : ''}</button>` : c.freeOnly ? '<small class="muted cr-how">za naukę,<br>raz dziennie</small>' : `<button class="primary sm" data-go="#/case/${k}">${casePriceTxt(c)}</button>`}</div></div>`; }).join('')}</div></div>
   <div class="card row nowrap inv-cta" data-go="#/inv"><span style="font-size:34px">🎒</span><div class="grow"><b>Ekwipunek</b>
     <div class="small muted">Skrzynki do otwarcia i naklejki do czatu</div></div><span style="font-size:22px">›</span></div>
