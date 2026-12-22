@@ -512,8 +512,7 @@ Object.assign(ACTIONS, {
   },
   'show-share': async () => {
     const url = location.href.split('#')[0] + '#/show?pin=' + SHOW.pin, text = `🎤 Zagraj ze mną w Fiszkowy Show! PIN: ${SHOW.pin}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszkowy Show', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', url); }
+    await shareLink({ title: 'Fiszkowy Show', text, url });
   },
   'show-lobby-start': () => {
     if (!SHOW || SHOW.role !== 'host') return;

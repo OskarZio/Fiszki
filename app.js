@@ -12,7 +12,7 @@ const fmt = s => esc(s).replace(/\n/g, '<br>');
 const MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-const APP_VERSION = '409';   // podbijaj razem z CACHE w sw.js
+const APP_VERSION = '410';   // podbijaj razem z CACHE w sw.js
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -78,6 +78,23 @@ function toast(msg, ms = 2200, href) {
   const el = $('#toast'), l0 = href === false ? null : href || notifLink(msg), link = l0 && !location.hash.startsWith(l0.split('?')[0]) ? l0 : null; el.textContent = msg; el.classList.add('show'); el.classList.toggle('link', !!link);
   el.onclick = link ? () => { el.classList.remove('show'); notifGo(link); } : null;
   clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), link ? Math.max(ms, 4000) : ms);
+}
+// 📋 kopiowanie, które działa też tam, gdzie iPhone blokuje schowek: nowe API → stara metoda → okienko do ręcznego skopiowania
+async function copyText(text, msg = 'Skopiowano ✓') {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch { /* brak zgody / stara przeglądarka */ }
+  if (!ok) {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.append(t); t.focus({ preventScroll: true }); t.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch { /* */ } t.remove();
+  }
+  if (ok) { if (msg) toast(msg); } else prompt('Skopiuj ręcznie:', text);
+  return ok;
+}
+// 📤 systemowe „Udostępnij”, a gdy go nie ma (komputer) albo zawiedzie – kopiowanie treści z linkiem
+async function shareLink({ title = 'Fiszki', text = '', url = '', msg = 'Skopiowano zaproszenie ✓' }) {
+  if (navigator.share) { try { await navigator.share({ title, text, url }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+  return copyText([text, url].filter(Boolean).join('\n'), msg);
 }
 function download(name, text, type) {
   const a = document.createElement('a');
@@ -249,13 +266,19 @@ function addNote(fields) {
 }
 function deleteNote(n, silent) {
   if (!silent) emit('deleting', 'note', { note: n, cards: S.cards.filter(c => c.noteId === n.id) });
-  S.cards.filter(c => c.noteId === n.id).forEach(removeCard);
-  S.notes = S.notes.filter(x => x !== n); S.tomb[n.id] = Date.now();
+  dropNotes([n]);
+}
+// ⚡ usunięcie wielu fiszek naraz jednym przejściem (wcześniej pełne przejście listy na każdą kartę)
+function dropNotes(ns) {
+  const ids = new Set(ns.map(n => n.id)), now = Date.now();
+  S.cards = S.cards.filter(c => { if (!ids.has(c.noteId)) return true; S.tomb[c.id] = now; return false; });
+  S.notes = S.notes.filter(n => !ids.has(n.id)); ids.forEach(id => { S.tomb[id] = now; }); DATA_VER++;
 }
 function deleteDeck(d) {
   const notes = S.notes.filter(n => n.deckId === d.id);
-  emit('deleting', 'deck', { deck: d, notes: notes.map(n => ({ note: n, cards: S.cards.filter(c => c.noteId === n.id) })) });
-  notes.forEach(n => deleteNote(n, true));
+  const by = new Map(notes.map(n => [n.id, []])); for (const c of S.cards) by.get(c.noteId)?.push(c);
+  emit('deleting', 'deck', { deck: d, notes: notes.map(n => ({ note: n, cards: by.get(n.id) })) });
+  dropNotes(notes);
   S.decks = S.decks.filter(x => x !== d); S.tomb[d.id] = Date.now();
   save(); gcImages();
 }
@@ -273,9 +296,9 @@ function schedule(srs, g, now = Date.now(), fuzzy = true) {
   const LEARN = LEARN_STEPS(), RELEARN = RELEARN_STEPS(), maxIvl = S?.settings?.maxIvl || 36500, easy = S?.settings?.easyBonus || 1.3;
   const toReview = ivl => { ivl = Math.min(ivl, maxIvl); s.state = 'review'; s.ivl = ivl; s.step = 0; s.due = addDays(sod, ivl); };
   if (s.state === 'new' || s.state === 'learning') {
-    s.state = 'learning';
+    s.state = 'learning'; s.step = clamp(s.step || 0, 0, LEARN.length - 1);   // kroki mogły zostać skrócone w ustawieniach
     if (g === 1) { s.step = 0; s.due = now + LEARN[0] * MIN; }
-    else if (g === 2) s.due = now + (s.step === 0 ? (LEARN[0] + LEARN[1]) / 2 : LEARN[s.step]) * MIN;
+    else if (g === 2) s.due = now + (s.step === 0 ? (LEARN[1] ? (LEARN[0] + LEARN[1]) / 2 : LEARN[0] * 1.5) : LEARN[s.step]) * MIN;
     else if (g === 3) { s.step++; if (s.step >= LEARN.length) toReview(1); else s.due = now + LEARN[s.step] * MIN; }
     else toReview(4);
   } else if (s.state === 'relearn') {
@@ -292,6 +315,12 @@ function schedule(srs, g, now = Date.now(), fuzzy = true) {
     else { s.ease += 0.15; toReview(Math.max(s.ivl + 2, fuzz(Math.round((s.ivl + late) * s.ease * easy)))); }
   }
   return s;
+}
+// kiedy karta wróci (podpis na przycisku oceny): powtórki w dniach, nie „8 godz.”, z uwzględnieniem egzaminu
+function nextIvlLabel(c, g, now = Date.now()) {
+  const s = schedule(c.srs, g, now, false), ex = examDay(deckById(c.deckId)), before = ex - DAY + 8 * HOUR;
+  if (ex > now + DAY && s.due > before) return human(Math.max(DAY, dayStart(before) - dayStart(now)));
+  return s.state === 'review' ? human(s.ivl * DAY) : human(s.due - now);
 }
 const isLearning = c => c.srs.state === 'learning' || c.srs.state === 'relearn';
 
@@ -369,14 +398,12 @@ function streak() {
 }
 // 🧠 trudne: zapomniana min. 2 razy, w trakcie ponownej nauki albo w ostatnich 3 ocenach choć raz „Nie pamiętam” / „Trudne”
 // (zostaje na liście, dopóki kilka razy z rzędu nie pójdzie dobrze – samo jedno zaliczenie jej nie usuwa)
-let HARD_CACHE = { n: -1, set: null };
-function recentHardSet() {
-  if (HARD_CACHE.n === S.log.length && HARD_CACHE.set) return HARD_CACHE.set;
+const recentHardSet = () => logMemo('hard', () => {
   const last = new Map();
   for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l.c) continue; const a = last.get(l.c) || []; if (a.length < 3) { a.push(l.g); last.set(l.c, a); } }
   const set = new Set(); for (const [id, gs] of last) if (gs.some(g => g <= 2)) set.add(id);
-  HARD_CACHE = { n: S.log.length, set }; return set;
-}
+  return set;
+});
 // talia zdana (kolokwium zaliczone) – jej fiszki nie są już ani trudne, ani oznaczone do powtórki
 const deckPassed = id => !!deckById(id)?.done;
 const isHardCard = c => !deckPassed(c.deckId) && (c.srs.lapses >= 2 || c.srs.state === 'relearn' || recentHardSet().has(c.id));
@@ -579,9 +606,9 @@ function pickNext(sess) {
   const byDue = (a, b) => a.srs.due - b.srs.due;
   const lrn = pool.filter(c => isLearning(c) && c.srs.due <= now).sort(byDue);
   if (lrn.length) return lrn[0];
-  const rev = pool.filter(c => c.srs.state === 'review' && c.srs.due <= now).sort(byDue);
-  const intro = introducedToday();
-  const nwAll = pool.filter(c => c.srs.state === 'new' && (sess.all ? (sess.newN || 0) < (sess.newCap || 20) : (intro[c.deckId] || 0) < deckNewLimit(c.deckId))), key = newOrderKey(nwAll);   // sess.all: paczki po 20 nowych
+  const eod = addDays(dayStart(now), 1), rev = pool.filter(c => c.srs.state === 'review' && c.srs.due < eod).sort(byDue);   // cały dzisiejszy dzień – tak samo liczy licznik
+  const intro = introducedToday(), lims = {}, lim = id => lims[id] ?? (lims[id] = deckNewLimit(id));
+  const nwAll = pool.filter(c => c.srs.state === 'new' && (sess.all ? (sess.newN || 0) < (sess.newCap || 20) : (intro[c.deckId] || 0) < lim(c.deckId))), key = newOrderKey(nwAll);   // sess.all: paczki po 20 nowych
   const nw = nwAll.sort((a, b) => key(a) - key(b));
   // dużo kart „w nauce” naraz (np. 20× „Nie pamiętam”) → najpierw je utrwal, zanim dojdą kolejne nowe
   const open = pool.filter(isLearning);
@@ -603,20 +630,20 @@ function nextCard() {
 function answer(g) {
   const s = SESSION, c = s.card; if (!c) return;
   const spent = Math.min(60000, Date.now() - (s.shownAt || Date.now())); s.timeMs = (s.timeMs || 0) + spent;
-  const F = s.first = s.first || {}; if (!(c.id in F)) F[c.id] = g; else if (g === 1) F[c.id] = Math.min(F[c.id], 1.5);   // 📊 do podsumowania: pierwsza ocena (+ znacznik, że uciekła później)
+  const F = s.first = s.first || {}, was = { first: F[c.id], newN: s.newN || 0, timeMs: s.timeMs - spent, tStreak: s.tStreak, lastNote: s.lastNote }; if (!(c.id in F)) F[c.id] = g; else if (g === 1) F[c.id] = Math.min(F[c.id], 1.5);   // 📊 do podsumowania: pierwsza ocena (+ znacznik, że uciekła później)
   // do nagrody za ukończony zestaw: wpisane karty liczą się zawsze, przewijane – tylko gdy nie były „przeklikane”
   const viaType = s.mode === 'type' && s.verdict;
   if (viaType || spent >= FLIP_MIN_MS) ((s.got = s.got || { flip: {}, type: {} })[viaType ? 'type' : 'flip'])[c.id] = 1;
   if (s.cram) {
-    (S.tlog = S.tlog || []).push({ id: uid(), t: Date.now(), d: c.deckId, ms: spent }); save();
-    s.undo = null; s.cram.shift();
+    const tl = { id: uid(), t: Date.now(), d: c.deckId, ms: spent }; (S.tlog = S.tlog || []).push(tl); save();
+    s.undo = { cardId: c.id, cram: [...s.cram], done: s.done, tlog: tl.id, was }; s.cram.shift();
     if (g === 1) s.cram.splice(Math.min(3, s.cram.length), 0, c.id);
     else s.done++;
   } else {
     const wasNew = c.srs.state === 'new'; if (wasNew) s.newN = (s.newN || 0) + 1;
     const typed = s.mode === 'type' && s.verdict;   // m/v: tryb i wynik – wpisywane odpowiedzi są warte więcej niż przewijane
     const entry = { id: uid(), c: c.id, d: c.deckId, t: Date.now(), g, n: wasNew ? 1 : 0, ms: Math.min(60000, Date.now() - s.shownAt), m: typed ? 'type' : 'flip', ...(typed ? { v: s.verdict } : {}) };
-    s.undo = { cardId: c.id, srs: c.srs, logId: entry.id, mod: c.mod };
+    s.undo = { cardId: c.id, srs: c.srs, logId: entry.id, mod: c.mod, was };
     const ivl0 = c.srs.ivl || 0;
     c.srs = schedule(c.srs, g); touch(c); S.log.push(entry); s.done++;
     proofGems(s, c, typed ? s.verdict : null, ivl0);
@@ -631,9 +658,10 @@ function answer(g) {
     if (sp && s.shown) { const m = sp.pts.map((_, i) => i).filter(i => !s.pts.has(i)); if (String(m) !== String(n.ptMiss || [])) { if (m.length) n.ptMiss = m; else delete n.ptMiss; touch(n); save(); } } }
   s.pts = null;
   s.lastNote = c.noteId;
-  nextCard();
+  nextCard(); s.cardAnim = 'next';
   if (!s.card) setDoneReward(s);
   render();
+  if (scrollY > 0) window.scrollTo(0, 0);   // po długiej odpowiedzi następna karta zaczyna się od góry
   if (!s.card) emit('sessionEnd', s);
 }
 // 💎 Dowód wiedzy (poza bossami): 🔥 seria 10 wpisanych dobrze z rzędu = +5 (max 8 serii dziennie),
@@ -674,7 +702,10 @@ function undo() {
   const s = SESSION, u = s && s.undo; if (!u) return;
   const c = cardById(u.cardId); if (!c) return;
   if (u.sus) { delete c.sus; c.srs = u.srs; touch(c); s.undo = null; s.card = c; s.shown = false; s.shownAt = Date.now(); save(); return render(); }
-  c.srs = u.srs; touch(c); S.log = S.log.filter(l => l.id !== u.logId); s.done--; s.undo = null;
+  if (u.was) { const w = u.was; if (w.first === undefined) delete s.first?.[c.id]; else s.first[c.id] = w.first; s.newN = w.newN; s.timeMs = w.timeMs; s.tStreak = w.tStreak; s.lastNote = w.lastNote; }
+  if (u.cram) { s.cram = u.cram; s.done = u.done; S.tlog = (S.tlog || []).filter(x => x.id !== u.tlog); s.undo = null; }
+  else { c.srs = u.srs; touch(c); S.log = S.log.filter(l => l.id !== u.logId); s.done--; s.undo = null; }
+  s.pts = null; s.cardAnim = 'back';
   s.card = c; s.shown = false; s.peek = false; s.editHint = false; s.hint = false; s.typed = null; s.verdict = null; s.shownAt = Date.now();
   save(); render();
 }
@@ -691,7 +722,7 @@ let MOUNT = [], LAST_VIEW_PATH = null;
 const onMount = fn => MOUNT.push(fn);
 
 function parseRoute() {
-  const h = decodeURI(location.hash.slice(1)) || '/';
+  let h = location.hash.slice(1); try { h = decodeURI(h); } catch { /* uszkodzony link (sam znak %) */ } h = h || '/';
   const [path, qs] = h.split('?');
   return { parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs || '') };
 }
@@ -831,7 +862,7 @@ function viewHome() {
   const sync = S.settings.sync.token ? `<button class="iconbtn" data-act="sync" title="Synchronizuj">🔄</button>` : '';
   return `
   <div class="row nowrap home-head"><div class="grow"><div class="greet">${greeting()}</div><h1>Fiszki</h1></div>${sync}${typeof homeChipHTML === 'function' ? homeChipHTML() : ''}</div>
-  ${(() => { const pts = typeof studyPoints === 'function' ? Math.floor(S.log.filter(l => l.t >= dayStart()).reduce((a, l) => a + studyPoints(l), 0)) : today;
+  ${(() => { const sod = dayStart(), pts = typeof studyPoints === 'function' ? Math.floor(S.log.filter(l => l.t >= sod).reduce((a, l) => a + studyPoints(l), 0)) : today;
     const mins = Math.max(1, Math.round(all.total * 8 / 60)), date = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
     const gf = Math.min(1, pts / goal);
     return `<section class="today-card" aria-label="Na dziś">
@@ -886,10 +917,10 @@ function viewDeck(id, q) {
   const hard = cards.filter(isHardCard);
   onMount(() => {
     const inp = $('#note-search');
-    inp.addEventListener('input', () => { $('#notes').innerHTML = notesList(notes, inp.value); });
+    inp.addEventListener('input', () => { NOTE_Q = inp.value; $('#notes').innerHTML = notesList(notes, NOTE_Q); });
   });
   return `
-  <div class="row nowrap"><button class="iconbtn" data-go="#/">‹</button><h1 class="grow">${esc(d.name)}</h1>
+  <div class="row nowrap"><button class="iconbtn" data-go="#/">‹</button><h1 class="grow${d.name.length > 22 ? ' long' : ''}">${esc(d.name)}</h1>
     <button class="iconbtn" data-act="rename-deck" data-id="${id}">✏️</button></div>
   <div class="card">
     <div class="row"><span class="grow">Dziś: ${countsHTML(k)}</span><span class="small muted">${cards.length} kart · ${mature} opanowanych</span></div>
@@ -920,7 +951,7 @@ function viewDeck(id, q) {
       return `<div class="sus-box row nowrap"><span class="grow small">🙈 Poza powtórkami: <b>${sus.length}</b>${kn ? ` · ✓ nauczone ${kn}` : ''}${sus.length - kn ? ` · 🚫 niepotrzebne ${sus.length - kn}` : ''}</span><button class="sm" data-act="sus-restore" data-id="${id}">Przywróć</button></div><div class="spacer"></div>`; })()}
     <button class="block sm${d.done ? ' primary' : ''}" data-act="deck-done" data-id="${id}" data-v="${d.done ? 0 : 1}">${d.done ? '↩️ Talia zdana – przywróć do nauki' : '🎓 Opanowane – zdałem, bez powtórek'}</button><div class="spacer"></div>
     ${examCardHTML(d)}
-    <button class="block deck-link-btn" data-act="deck-link" data-id="${d.id}">🔗 Udostępnij talię linkiem</button>
+    <button class="block deck-link-btn" data-act="deck-link" data-id="${d.id}" ${notes.length ? '' : 'disabled'}>📤 Udostępnij lub skopiuj talię</button>
     ${typeof shareCardHTML === 'function' ? shareCardHTML(d) : ''}
     ${(() => { const bn = notes.filter(n => n.type === 'basic'); if (!bn.length) return ''; const m = deckDirMode(d), ex = bn.find(n => n.front && n.back) || bn[0], sh = t => esc(String(t || '').replace(/\s+/g, ' ').slice(0, 22));
       const lbl = { f: `${sh(ex.front)} → ?`, r: `${sh(ex.back)} → ?`, both: '⇄ obie strony' }[m], nxt = { f: 'odwrotnie', r: 'obie strony', both: 'tylko przód → tył' }[m];
@@ -931,20 +962,23 @@ function viewDeck(id, q) {
     <div class="notes-head"><h2 style="margin:0">Fiszki <span class="muted">(${notes.length})</span></h2><div class="notes-head-btns">
       ${notes.length ? `<button class="sm${NOTE_SEL ? ' primary' : ''}" data-act="note-selmode">${NOTE_SEL ? 'Anuluj' : '☑️ Zaznacz'}</button>` : ''}
       ${NOTE_SEL ? '' : `<button class="sm primary" data-go="#/add?deck=${id}">➕ Dodaj</button>`}</div></div>
-    ${NOTE_SEL ? `<div class="selbar row nowrap"><span class="grow small"><b>${NOTE_SEL.size}</b> zaznaczonych</span>
-      <button class="sm" data-act="note-selall" data-id="${id}">${NOTE_SEL.size === notes.length ? 'Odznacz' : 'Wszystkie'}</button>
-      <button class="sm" data-act="note-selsus" ${NOTE_SEL.size ? '' : 'disabled'} title="Zaznaczone fiszki znikną z powtórek, ale liczą się jako nauczone">✓ Opanowane</button>
-      <button class="sm" data-act="note-selpause" ${NOTE_SEL.size ? '' : 'disabled'} title="Zaznaczone fiszki nie będą przychodzić na naukę">⏸ Wyłącz z nauki</button>
-      <button class="sm" data-act="note-selresume" ${NOTE_SEL.size ? '' : 'disabled'} title="Przywróć zaznaczone do nauki">▶ Przywróć</button>
-      <button class="sm danger-fill" data-act="note-seldel" ${NOTE_SEL.size ? '' : 'disabled'}>🗑 Usuń</button></div>` : ''}
     <div class="spacer"></div>
-    <input id="note-search" type="search" placeholder="Szukaj…">
-    <div id="notes">${notesList(notes, '')}</div>
+    <input id="note-search" type="search" placeholder="Szukaj…" value="${esc(NOTE_Q)}">
+    <div id="notes">${notesList(notes, NOTE_Q)}</div>
   </div>
   <div class="deck-foot"><button data-act="anki-export" data-deck="${id}">⬇️ Eksport do Anki</button>
     <div class="row"><button class="danger grow" data-act="reset-deck" data-id="${id}">Resetuj postęp</button>
-    <button class="danger grow" data-act="delete-deck" data-id="${id}">Usuń talię</button></div></div>`;
+    <button class="danger grow" data-act="delete-deck" data-id="${id}">Usuń talię</button></div></div>${NOTE_SEL ? selBarHTML(id) : ''}`;
 }
+// ☑️ pasek akcji na zaznaczonych fiszkach – przyklejony nad dolnym menu, zawsze pod palcem
+function selBarHTML(id) {
+  const n = NOTE_SEL.size, off = n ? '' : 'disabled', b = (act, ic, t, cls = '') => `<button class="${cls}" data-act="${act}" data-id="${id}" ${act === 'note-selall' ? '' : off}><span>${ic}</span><small>${t}</small></button>`;
+  const vis = S.notes.filter(x => x.deckId === id && noteMatch(x, norm(NOTE_Q))), all = vis.length && vis.every(x => NOTE_SEL.has(x.id));
+  return `<div class="selbar" role="toolbar"><div class="selbar-h"><b>${n} ${plural(n, 'zaznaczona', 'zaznaczone', 'zaznaczonych')}</b><button class="sm ghost" data-act="note-selall" data-id="${id}">${all ? 'Odznacz' : NOTE_Q ? 'Zaznacz znalezione' : 'Zaznacz wszystkie'}</button><button class="sm ghost" data-act="note-selmode" aria-label="Zakończ zaznaczanie">✕</button></div>
+    <div class="selbar-g">${b('note-move', '📁', 'Kopiuj / przenieś')}${b('note-share', '🔗', 'Udostępnij')}${b('note-copytext', '📋', 'Kopiuj tekst')}${b('note-selsus', '✓', 'Opanowane')}${b('note-selpause', '⏸', 'Wyłącz')}${b('note-selresume', '▶', 'Przywróć')}${b('note-seldel', '🗑', 'Usuń', 'danger')}</div></div>`;
+}
+function selBarUpdate() { const el = document.querySelector('.selbar'), id = parseRoute().parts[1]; if (!el || !NOTE_SEL) return render(); el.outerHTML = selBarHTML(id); if (typeof emo8Decorate === 'function') emo8Decorate($('#view')); }
+let NOTE_Q = '';       // wyszukiwanie w talii (zostaje przy zaznaczaniu)
 let NOTE_SEL = null;   // tryb zaznaczania (Set id fiszek) w widoku talii
 // pasek „Usunięto · Cofnij” – przywraca z kosza wpisy zrobione tym usunięciem
 function undoBar(text, entries) {
@@ -970,17 +1004,20 @@ function deleteNotes(ids) {
   const entries = typeof TRASH !== 'undefined' ? TRASH.slice(before) : [];
   undoBar(`Usunięto ${ids.length} ${plural(ids.length, 'fiszkę', 'fiszki', 'fiszek')}`, entries);
 }
+const noteText = n => n.type === 'cloze' ? clozePlain(n.text) : n.type === 'occl' ? (n.title || 'Obraz z lukami') + ' ' + n.boxes.map(x => x.label).join(', ') : `${n.front || '(obraz)'} ${n.back}`;
+const noteMatch = (n, qn) => !qn || norm(noteText(n) + ' ' + (n.hint || '')).includes(qn);
+const cardsByNote = () => dataMemo('byNote', () => { const m = new Map(); for (const c of S.cards) { const a = m.get(c.noteId); a ? a.push(c) : m.set(c.noteId, [c]); } return m; });
 function notesList(notes, query) {
-  const qn = norm(query);
-  const rows = notes.map(n => {
+  const qn = norm(query), by = cardsByNote();
+  const rows = notes.filter(n => noteMatch(n, qn)).slice(0, 300).map(n => {
     let a, b, tag, img = '';
     if (n.type === 'cloze') { a = clozePlain(n.text); b = ''; tag = 'luki'; }
     else if (n.type === 'occl') { a = n.title || 'Obraz z lukami'; b = n.boxes.map(x => x.label).join(', '); tag = n.style === 'pin' ? 'pałac' : 'obraz'; img = IMG[n.imageId]; }
     else { a = n.front || '(obraz)'; b = n.back; tag = n.reverse ? '⇄' : ''; img = n.imageId && IMG[n.imageId]; }
-    const cs = S.cards.filter(c => c.noteId === n.id); if (cs.length && cs.every(c => c.sus)) tag = cs[0].sus === 'known' ? '✓ opanowana' : cs[0].sus === 'pause' ? '⏸ talia wstrzymana' : '⏸ wyłączona';
+    const cs = by.get(n.id) || []; if (cs.length && cs.every(c => c.sus)) tag = cs[0].sus === 'known' ? '✓ opanowana' : cs[0].sus === 'pause' ? '⏸ talia wstrzymana' : '⏸ wyłączona';
     return { n, a, b, tag, img };
-  }).filter(r => !qn || norm(r.a + ' ' + r.b + ' ' + (r.n.hint || '')).includes(qn)).slice(0, 300);
-  if (!rows.length) return '<p class="muted">Brak fiszek.</p>';
+  });
+  if (!rows.length) return `<p class="muted">${qn ? 'Nic nie znaleziono.' : 'Brak fiszek.'}</p>`;
   return rows.map(r => NOTE_SEL ? `<div class="note sel${NOTE_SEL.has(r.n.id) ? ' on' : ''}" data-act="note-sel" data-id="${r.n.id}">
     <span class="nsel">${NOTE_SEL.has(r.n.id) ? '✓' : ''}</span>${r.img ? `<img src="${r.img}" alt="">` : ''}
     <div class="t"><div><b>${esc(r.a)}</b></div><div class="muted small">${esc(r.b)}</div></div></div>`
@@ -1043,6 +1080,18 @@ function sessSummaryHTML(s, deckId, mode) {
     ${miss.length ? `<div class="ssum-miss"><small>Uciekły (${miss.length}):</small>${miss.slice(0, 5).map(c => `<span>${txt(c)}</span>`).join('')}${miss.length > 5 ? `<span class="muted">…i ${miss.length - 5} więcej</span>` : ''}</div>
     <button class="primary block" data-act="end-study" data-href="#/study/${deckId}/${mode}?cram=list&ids=${miss.map(c => c.id).join(',')}">🔁 Powtórz tylko te, które uciekły (${miss.length})</button>` : ''}</div>`;
 }
+// odpowiedź w punktach (długa odpowiedź podstawowej fiszki)
+const cardPoints = (c, note = noteById(c.noteId)) => S.settings.points !== false && note?.type === 'basic' && c.ord !== 'r' ? splitPoints(note.back) : null;
+function gradeBarHTML(s, c) {
+  const sp = cardPoints(c), suggest = { ok: 3, close: 2, wrong: 1 }[s.verdict] || (sp && s.pts?.size ? ptSuggest(s.pts.size, sp.pts.length) : 0);
+  const labels = S.settings.grade2 ? ['Nie pamiętam', '', 'Pamiętam', ''] : ['Nie pamiętam', 'Trudne', 'Dobrze', 'Łatwe'];
+  const now = Date.now(), gs = S.settings.grade2 ? [1, 3] : [1, 2, 3, 4];
+  return `<div class="grades n${gs.length}">${gs.map(g => {
+    const t = s.cram ? (g === 1 ? 'jeszcze raz' : 'dalej') : nextIvlLabel(c, g, now);
+    return `<button class="g${g}${suggest === g ? ' suggest' : ''}" data-act="grade" data-g="${g}">${labels[g - 1]}${S.settings.showIvl !== false ? `<small>${t}</small>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+const susBarHTML = s => s.shown && !s.cram ? `<div class="sus-bar"><button class="ghost sm" data-act="card-sus" data-k="known" title="Karta znika z powtórek, ale liczy się jako nauczona">✓ Umiem – bez powtórek</button><button class="ghost sm" data-act="card-sus" data-k="skip" title="Karta znika z nauki i walk z bossami">🚫 Niepotrzebna</button></div>` : '';
 function viewStudy(deckId, mode, q) {
   const all = q.get('all') === '1', cq = q.get('cram') || '', only = q.get('only') || '', key = `${deckId}/${mode}/${cq}${cq === 'list' ? ':' + idHash(q.get('ids') || '') : ''}${all ? '/all' : ''}${only ? '/only:' + idHash(only) : ''}`;
   if (!SESSION || SESSION.key !== key) {
@@ -1099,9 +1148,11 @@ function viewStudy(deckId, mode, q) {
       <div class="row nowrap"><button class="primary sm grow" data-act="hint-save">💾 Zapisz skojarzenie</button><button class="sm ghost" data-act="hint-cancel">Anuluj</button></div></div>` : '';
   const addHint = canEdit ? '<button class="hint-dot add" data-act="hint-edit" aria-label="Dodaj skojarzenie" title="Dodaj skojarzenie">✏️</button>' : '';
   const hintDots = `<div class="hint-row"><button class="hint-dot" data-act="hint" aria-label="Pokaż skojarzenie" title="Pokaż skojarzenie">💡</button>${canEdit ? '<button class="hint-dot" data-act="hint-edit" aria-label="Zmień skojarzenie" title="Zmień skojarzenie">✏️</button>' : ''}</div>`;
+  // 🩹 fiszka, która ciągle ucieka: samo powtarzanie nie wystarcza – podpowiadamy skojarzenie
+  const leech = !hasHint && !s.editHint && canEdit && c.srs.lapses >= 4 ? `<button class="leech-tip" data-act="hint-edit">🩹 <span>Ta fiszka uciekła już ${c.srs.lapses}×. <b>Dodaj skojarzenie</b> – zapamiętasz ją szybciej.</span></button>` : '';
   const hints = s.editHint ? editHint : hasHint && !s.shown
     ? (s.hint ? hintBox() : hintDots)
-    : (s.shown && hasHint ? hintBox() : s.shown ? `<div class="hint-row">${addHint}</div>` : '');
+    : (s.shown && hasHint ? hintBox() : s.shown ? leech || `<div class="hint-row">${addHint}</div>` : '');
   let typed = '';
   if (s.shown && s.typed !== null) {
     const cls = { ok: 'ok', close: 'close', wrong: 'bad' }[s.verdict];
@@ -1118,19 +1169,20 @@ function viewStudy(deckId, mode, q) {
   const flip3d = mode === 'flip' && S.settings.flipCard !== false;
   const hintBoxH = hasHint ? hintBox() : '';
   // odpowiedź w punktach (fiszki podstawowe z długą odpowiedzią)
-  const sp = S.settings.points !== false && note?.type === 'basic' && c.ord !== 'r' ? splitPoints(note.back) : null;
+  const sp = cardPoints(c, note);
   if (sp && !s.pts) s.pts = new Set();
   const miss = new Set(note?.ptMiss || []);
   const ptsHTML = sp ? `<div class="pts-box">${sp.lead ? `<div class="pts-lead">${fmt(sp.lead)}:</div>` : ''}
       <div class="pts-q small muted">Odhacz, co pamiętałeś:</div>
       ${sp.pts.map((x, i) => `<button class="pt${s.pts.has(i) ? ' on' : ''}${miss.has(i) ? ' miss' : ''}" data-act="pt-toggle" data-i="${i}"><i>${s.pts.has(i) ? '✓' : ''}</i><span>${fmt(x)}</span>${miss.has(i) ? '<em title="ostatnio zapomniane">🔁</em>' : ''}</button>`).join('')}
-      <div class="pts-sum small">Pamiętam <b>${s.pts.size}/${sp.pts.length}</b> → proponuję: <b>${['', 'Nie pamiętam', 'Trudne', 'Dobrze'][ptSuggest(s.pts.size, sp.pts.length)]}</b></div></div>` : '';
-  const body = flip3d ? `<div class="fc3d${s.shown && !s.peek ? ' flipped' : ''}"${s.editHint ? '' : ' data-act="flip-card"'}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}
+      <div class="pts-sum small">Pamiętam <b>${s.pts.size}/${sp.pts.length}</b> ${s.pts.size ? `→ proponuję: <b>${['', 'Nie pamiętam', 'Trudne', 'Dobrze'][ptSuggest(s.pts.size, sp.pts.length)]}</b>` : ''}</div></div>` : '';
+  const anim = s.cardAnim ? ` card-${s.cardAnim}` : ''; s.cardAnim = '';
+  const body = flip3d ? `<div class="fc3d${anim}${s.shown && !s.peek ? ' flipped' : ''}"${s.editHint ? '' : ' data-act="flip-card"'}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}
     <div class="fc-inner">
       <div class="card flash face front">${v.q}${hasHint ? (s.hint ? hintBoxH : hintDots) : ''}<div class="flip-tip">↻ stuknij, aby obrócić<span class="kbd-tip"> · spacja</span></div></div>
-      <div class="card flash face back">${sp ? ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : v.b}${s.editHint ? editHint : hintBoxH || `<div class="hint-row">${addHint}</div>`}<div class="flip-tip">↻ stuknij – pytanie<span class="kbd-tip"> · spacja – obróć · 1–4 – ocena</span></div></div>
+      <div class="card flash face back">${sp ? ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : v.b}${s.editHint ? editHint : hintBoxH || leech || `<div class="hint-row">${addHint}</div>`}<div class="flip-tip">↻ stuknij – pytanie<span class="kbd-tip"> · spacja – obróć · 1–4 – ocena</span></div></div>
     </div></div>`
-  : `<div class="card flash${tap ? ' tappable' : ''}${s.flipAnim ? ' flip-in' : ''}${mode === 'type' ? ' typing' : ''}"${tap}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}${sp && s.shown && !s.peek ? v.q + '<hr>' + ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : side}${s.peek ? '' : typed}${hints}
+  : `<div class="card flash${anim}${tap ? ' tappable' : ''}${s.flipAnim ? ' flip-in' : ''}${mode === 'type' ? ' typing' : ''}"${tap}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}${sp && s.shown && !s.peek ? v.q + '<hr>' + ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : side}${s.peek ? '' : typed}${hints}
     ${tap ? `<div class="flip-tip">${s.shown ? (s.peek ? '↻ stuknij – odpowiedź' : '↻ stuknij – pytanie') : '↻ stuknij, aby obrócić'}</div>` : ''}</div>`;
   s.flipAnim = false;
 
@@ -1146,15 +1198,9 @@ function viewStudy(deckId, mode, q) {
         <button class="primary type-go" data-act="check" aria-label="Sprawdź">✓</button></div><button class="ghost type-skip" data-act="show">Nie wiem – pokaż odpowiedź</button>`;
     } else bar = `<button class="primary block" data-act="${S.settings.flipCard === false ? 'show' : 'flip-card'}" style="min-height:56px">Pokaż odpowiedź</button>`;
   } else {
-    const suggest = { ok: 3, close: 2, wrong: 1 }[s.verdict] || (sp ? ptSuggest(s.pts.size, sp.pts.length) : 0);
-    const labels = S.settings.grade2 ? ['Nie pamiętam', '', 'Pamiętam', ''] : ['Nie pamiętam', 'Trudne', 'Dobrze', 'Łatwe'];
-    const now = Date.now(), gs = S.settings.grade2 ? [1, 3] : [1, 2, 3, 4];
-    bar = `<div class="grades n${gs.length}">${gs.map(g => {
-      const t = s.cram ? (g === 1 ? 'jeszcze raz' : 'dalej') : human(schedule(c.srs, g, now, false).due - now);
-      return `<button class="g${g}${suggest === g ? ' suggest' : ''}" data-act="grade" data-g="${g}">${labels[g - 1]}${S.settings.showIvl !== false ? `<small>${t}</small>` : ''}</button>`;
-    }).join('')}</div>`;
+    bar = gradeBarHTML(s, c);
   }
-  const susBar = s.shown && !s.cram ? `<div class="sus-bar"><button class="ghost sm" data-act="card-sus" data-k="known" title="Karta znika z powtórek, ale liczy się jako nauczona">✓ Umiem – bez powtórek</button><button class="ghost sm" data-act="card-sus" data-k="skip" title="Karta znika z nauki i walk z bossami">🚫 Niepotrzebna</button></div>` : '';
+  const susBar = susBarHTML(s);
   return head + body + susBar + `<div class="answerbar">${bar}</div>`;
 }
 // ✓ nauczone / 🚫 niepotrzebne: karta wypada z powtórek (przywrócisz ją w widoku talii)
@@ -2061,7 +2107,7 @@ const ACTIONS = {
   'cram-deck': el => { SESSION = null; go(`#/study/${el.dataset.id}/flip?cram=all`); },
   'sess-drop': () => { dropSess(); render(); },
   'end-study': el => { SESSION = null; dropSess(); go(el.dataset.href); },
-  'switch-mode': el => { if (SESSION) { const [d, , c] = SESSION.key.split('/'); SESSION.key = `${d}/${el.dataset.href.split('/')[3].split('?')[0]}/${c}`; SESSION.mode = SESSION.key.split('/')[1]; } location.replace(el.dataset.href); },
+  'switch-mode': el => { if (SESSION) { const [d, , ...c] = SESSION.key.split('/'); SESSION.mode = el.dataset.href.split('/')[3].split('?')[0]; SESSION.key = [d, SESSION.mode, ...c].join('/'); } location.replace(el.dataset.href); },
   show: () => { const now = Date.now(); if (now - (SESSION.lastTap || 0) < 400) return; SESSION.shown = true; SESSION.shownTapAt = now; SESSION.spoken = false; render(); },
   // obrót karty z animacją (pierwsze stuknięcie = odpowiedź, kolejne = podgląd pytania i z powrotem)
   'flip-card': () => {
@@ -2073,8 +2119,12 @@ const ACTIONS = {
         // stan od razu = odwrócona (gdyby coś w tle odświeżyło ekran w trakcie obrotu, karta zostaje odwrócona);
         // po obrocie dorysowujemy przyciski ocen
         const card = s.card; s.shown = true; s.spoken = false; s.peek = false;
-        box.classList.add('flipped'); s.flipping = true;
-        setTimeout(() => { s.flipping = false; if (SESSION === s && s.card === card) render(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 430);
+        s.shownTapAt = Date.now(); box.classList.add('flipped'); s.flipping = true;
+        // ⚡ oceny pojawiają się od razu, a karta obraca się w spokoju – bez rysowania całego ekranu od nowa po animacji
+        const bar = document.querySelector('.answerbar');
+        if (bar) { bar.innerHTML = gradeBarHTML(s, card); bar.classList.add('bar-in'); bar.insertAdjacentHTML('beforebegin', susBarHTML(s)); if (typeof emo8Decorate === 'function') emo8Decorate(bar.parentElement); }
+        if (S.settings.tts && !s.spoken) { s.spoken = true; speak(stripHtml(cardView(card).a)); }
+        saveSess(); setTimeout(() => { s.flipping = false; }, 380);
       } else { s.peek = !s.peek; box.classList.toggle('flipped', !s.peek); }
       return;
     }
@@ -2089,7 +2139,7 @@ const ACTIONS = {
     const n = SESSION?.card && noteById(SESSION.card.noteId); if (!n) return;
     n.star = !n.star; touch(n); save(); toast(n.star ? '⭐ Oznaczono – znajdziesz ją w „Oznaczone”' : 'Usunięto gwiazdkę', 1600); render();
   },
-  'hint-edit': () => { const n = SESSION?.card && noteById(SESSION.card.noteId); Object.assign(SESSION, { editHint: true, hintDraft: null, hintImgDraft: n?.hintImg || null }); render(); onMount(() => $('#hint-in')?.focus()); },
+  'hint-edit': () => { const n = SESSION?.card && noteById(SESSION.card.noteId); Object.assign(SESSION, { editHint: true, hintDraft: null, hintImgDraft: n?.hintImg || null }); render(); $('#hint-in')?.focus({ preventScroll: true }); },
   'hint-cancel': () => { SESSION.editHint = false; SESSION.hintDraft = null; render(); },
   'hint-save': () => {
     const n = SESSION?.card && noteById(SESSION.card.noteId); if (!n) return;
@@ -2111,7 +2161,7 @@ const ACTIONS = {
     SESSION.typed = v; SESSION.verdict = checkAnswer(v, c.ans); SESSION.shown = true; render();
   },
   'more-new': () => { if (!SESSION) return; SESSION.newCap = (SESSION.newCap || 20) + 20; nextCard(); render(); },
-  grade: el => { const s = SESSION, now = Date.now(); if (!s || now - (s.lastTap || 0) < 450 || now - (s.shownTapAt || 0) < 300) return; s.lastTap = now; answer(+el.dataset.g); },
+  grade: el => { const s = SESSION, now = Date.now(); if (!s || now - (s.lastTap || 0) < 450 || now - (s.shownTapAt || 0) < 350) return; s.lastTap = now; answer(+el.dataset.g); },
   undo: () => undo(),
 
   'quiz-start-custom': el => { const v = Math.round(+$('#quiz-n').value); if (!(v >= 1)) return toast('Wpisz liczbę pytań'); el.dataset.n = v; ACTIONS['quiz-start'](el); },
@@ -2145,6 +2195,7 @@ const ACTIONS = {
     const ov = document.createElement('div'); ov.className = 'dmenu-ov';
     ov.innerHTML = `<div class="dmenu" role="dialog" aria-label="Opcje talii"><b class="dmenu-t">${esc(d.name)}</b>
       <button data-go="#/deck/${d.id}">📂 Otwórz talię</button><button data-go="#/add?deck=${d.id}">➕ Dodaj fiszki</button>
+      <button data-act="deck-link" data-id="${d.id}">📤 Udostępnij</button><button data-act="deck-dup" data-id="${d.id}">📄 Zrób kopię talii</button>
       ${d.done ? `<button class="primary" data-act="deck-done" data-id="${d.id}" data-v="0">↩️ Przywróć do nauki</button>`
         : `<button class="primary" data-act="deck-done" data-id="${d.id}" data-v="1">🎓 Opanowane – zdałem, bez powtórek</button>`}
       <small class="muted">${d.done ? 'Talia wróci do powtórek (zaległe karty od razu).' : 'Wszystkie fiszki znikną z powtórek, a talia przestanie się liczyć do nauki na dziś. W każdej chwili przywrócisz.'}</small>
@@ -2344,12 +2395,14 @@ async function init() {
   try {
     await DB.open();
     S = await DB.get('state');
-    const keys = await DB.keys();
-    for (const k of keys) if (String(k).startsWith('img:')) IMG[k.slice(4)] = await DB.get(k);
+    // ⚡ wszystkie obrazki jednym odczytem (wcześniej osobne zapytanie na każdy – przy setkach zdjęć start trwał sekundy)
+    const rng = IDBKeyRange.bound('img:', 'img:\uffff'), [ks, vs] = await Promise.all([DB.tx('readonly', s => s.getAllKeys(rng)), DB.tx('readonly', s => s.getAll(rng))]);
+    ks.forEach((k, i) => { IMG[k.slice(4)] = vs[i]; });
   } catch (e) {
     console.error(e); $('#view').innerHTML = '<div class="card">Nie udało się otworzyć bazy danych. Wyłącz tryb prywatny w Safari.</div>'; return;
   }
-  if (!S) { S = blankState(); await DB.set('state', S); }   // bez talii przykładowej
+  if (!S) { S = blankState(); S.settings.algo = 'fsrs';   // nowe osoby od razu na zalecanym algorytmie; obecnych nie przełączamy
+    await DB.set('state', S); }   // bez talii przykładowej
   S.games = S.games || [];
   for (const [k, v] of Object.entries(extraState())) if (S[k] == null) S[k] = v;
   S.settings = { ...structuredClone(DEFAULT_SETTINGS), ...S.settings, sync: { ...DEFAULT_SETTINGS.sync, ...(S.settings?.sync || {}) } };
@@ -2371,7 +2424,11 @@ async function init() {
     // nowa wersja aplikacji: gdy nowy service worker przejmie kontrolę, przeładuj raz stronę
     const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController || reloaded) return; reloaded = true;
+      // nie przeładowujemy w środku nauki, walki, testu ani pisania fiszki – dopiero po wyjściu z tego ekranu (albo w tle)
+      const busy = () => document.body.classList.contains('focus') || ['add', 'edit', 'boss', 'battle', 'coop', 'show', 'duel', 'tower', 'gtower', 'import', 't'].includes(parseRoute().parts[0]);
+      const go = () => { if (busy()) return; clearTimeout(saveTimer); DB.set('state', S).finally(() => location.reload()); };
+      if (!busy()) return go(); window.addEventListener('hashchange', () => setTimeout(go, 50)); });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
     }).catch(() => {});
@@ -2403,8 +2460,8 @@ Object.assign(ACTIONS, {
     });
   },
   'note-selmode': () => { NOTE_SEL = NOTE_SEL ? null : new Set(); render(); },
-  'note-sel': el => { const id = el.dataset.id; NOTE_SEL.has(id) ? NOTE_SEL.delete(id) : NOTE_SEL.add(id); render(); },
-  'note-selall': el => { const ids = S.notes.filter(n => n.deckId === el.dataset.id).map(n => n.id); NOTE_SEL = NOTE_SEL.size === ids.length ? new Set() : new Set(ids); render(); },
+  'note-sel': el => { const id = el.dataset.id; const on = !NOTE_SEL.has(id); on ? NOTE_SEL.add(id) : NOTE_SEL.delete(id); el.classList.toggle('on', on); const m = el.querySelector('.nsel'); if (m) m.textContent = on ? '✓' : ''; selBarUpdate(); },
+  'note-selall': el => { const qn = norm(NOTE_Q), ids = S.notes.filter(n => n.deckId === el.dataset.id && noteMatch(n, qn)).map(n => n.id), all = ids.every(x => NOTE_SEL.has(x)); ids.forEach(x => all ? NOTE_SEL.delete(x) : NOTE_SEL.add(x)); render(); },
   'note-selpause': () => {
     const ids = NOTE_SEL; let n = 0;
     S.cards.forEach(c => { if (ids.has(c.noteId) && !c.sus) { c.sus = 'skip'; touch(c); n++; } });
@@ -2426,11 +2483,11 @@ Object.assign(ACTIONS, {
       .then(ok => { if (ok) { NOTE_SEL = null; deleteNotes(ids); render(); } });
   },
 });
-window.addEventListener('hashchange', () => { NOTE_SEL = null; });
+window.addEventListener('hashchange', () => { NOTE_SEL = null; NOTE_Q = ''; });
 // 🔇 „Własne dźwięki” usunięte – czyścimy wgrane pliki z urządzenia (raz)
 on('start', () => { if (S.stats.sndGone) return; S.stats.sndGone = 1; for (const k of ['win', 'card', 'add', 'celebrate']) DB.del?.('snd:' + k)?.catch?.(() => {}); delete S.settings.sounds; save(); });
 // 💬 ładne okienko potwierdzenia (zamiast systemowego confirm): ikona, tytuł, kroki z 8-bitowymi ikonami, ostrzeżenie
-function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok = 'OK', cancel = 'Anuluj', danger = false } = {}) {
+function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok = 'OK', cancel = 'Anuluj', danger = false, choices = null } = {}) {   // choices: [[klucz, tekst, opis]] – zwraca klucz albo null
   return new Promise(res => {
     document.querySelector('.ask-ov')?.remove();
     const ov = document.createElement('div'); ov.className = 'dmenu-ov ask-ov';
@@ -2438,10 +2495,10 @@ function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok =
       ${icon ? `<div class="ask-ic">${icon}</div>` : ''}<h2 class="ask-t">${esc(title)}</h2>${intro ? `<p class="ask-intro">${esc(intro)}</p>` : ''}
       ${steps.length ? `<ul class="ask-steps">${steps.map(([ic, t]) => `<li><span class="ask-si">${ic}</span><span>${t}</span></li>`).join('')}</ul>` : ''}
       ${warn ? `<div class="ask-warn">${warn}</div>` : ''}
-      <div class="ask-btns"><button class="ghost" data-a="0">${esc(cancel)}</button><button class="${danger ? 'danger' : 'primary'}" data-a="1">${esc(ok)}</button></div></div>`;
+      ${choices ? `<div class="ask-choices">${choices.map(([k, t, sub], i) => `<button class="${i ? '' : 'primary'}" data-a="${esc(k)}"><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`).join('')}<button class="ghost" data-a="">${esc(cancel)}</button></div>` : `<div class="ask-btns"><button class="ghost" data-a="0">${esc(cancel)}</button><button class="${danger ? 'danger' : 'primary'}" data-a="1">${esc(ok)}</button></div>`}</div>`;
     const done = v => { ov.remove(); document.removeEventListener('keydown', key); res(v); };
-    const key = e => { if (e.key === 'Escape') done(false); if (e.key === 'Enter') done(true); };
-    ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { e.stopPropagation(); return done(b.dataset.a === '1'); } if (e.target === ov) done(false); });
+    const key = e => { if (e.key === 'Escape') done(choices ? null : false); if (e.key === 'Enter' && !choices && !ov.contains(document.activeElement)) done(true); };
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { e.stopPropagation(); return done(choices ? b.dataset.a || null : b.dataset.a === '1'); } if (e.target === ov) done(choices ? null : false); });
     document.addEventListener('keydown', key); document.body.append(ov);
     if (typeof emo8Decorate === 'function') emo8Decorate(ov);
     ov.querySelector('[data-a="1"]')?.focus({ preventScroll: true });

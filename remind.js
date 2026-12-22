@@ -16,24 +16,27 @@ const REM = [
 ];
 const REM_GHOST_MIN = 10, REM_EXAM = [7, 3, 1];
 const remSt = () => (S.stats.rem = S.stats.rem || {});
-const remDue = d => S.cards.filter(c => c.deckId === d.id && !c.sus && c.srs.state !== 'new' && c.srs.due <= Date.now() && fightable(c));
+const remDue = d => dataMemo('remDue:' + d.id, () => { const now = Date.now(); return S.cards.filter(c => c.deckId === d.id && !c.sus && c.srs.state !== 'new' && c.srs.due <= now && fightable(c)); }).slice();
 // 👻 wzrost: dni od najstarszej zaległości → bardzo szybko rośnie (3 dni ≈ ×2,3 · 7 dni ≈ ×5 · max ×8)
 const remAge = cs => cs.length ? Math.max(0, Math.floor((Date.now() - Math.min(...cs.map(c => c.srs.due))) / DAY)) : 0;
 const remGrow = days => Math.min(8, 1 + .3 * days + .04 * days * days);
 const remLast = () => logMemo('remLast', () => { const m = {}; for (const l of S.log) if (!m[l.c] || l.t > m[l.c]) m[l.c] = l.t; return m; });
 const remMiss = () => logMemo('remMiss', () => { const m = {}, since = Date.now() - 21 * DAY; for (const l of S.log) if (l.t >= since && l.g === 1) m[l.c] = (m[l.c] || 0) + 1; return m; });
-function remDailyDeck() {
-  let best = null, bn = 0;
-  for (const d of S.decks) { if (d.paused) continue; const n = remDue(d).length * 3 + S.cards.filter(c => c.deckId === d.id && (c.srs.lapses || 0) > 0).length; if (n > bn && S.cards.filter(c => c.deckId === d.id && c.srs.state !== 'new' && fightable(c)).length >= 5) { bn = n; best = d; } }
+// ⚡ jedno przejście po kartach (wcześniej trzy przejścia na każdą talię, dla każdego węzła ścieżki)
+const remDailyDeck = () => dataMemo('remDaily', () => {
+  const now = Date.now(), m = {}; let best = null, bn = 0;
+  for (const c of S.cards) { const x = m[c.deckId] = m[c.deckId] || { due: 0, lap: 0, seen: 0 }; if ((c.srs.lapses || 0) > 0) x.lap++;
+    if (c.srs.state === 'new' || !fightable(c)) continue; x.seen++; if (!c.sus && c.srs.due <= now) x.due++; }
+  for (const d of S.decks) { const x = m[d.id]; if (d.paused || !x || x.seen < 5) continue; const n = x.due * 3 + x.lap; if (n > bn) { bn = n; best = d; } }
   return best;
-}
+});
 function remCards(t, d) {
   const now = Date.now(), base = S.cards.filter(c => c.deckId === d.id && !c.sus && fightable(c));
   if (t === 0) return remDue(d).sort((a, b) => a.srs.due - b.srs.due);
   if (t === 1) { const ms = remMiss(); return base.filter(c => (c.srs.lapses || 0) > 0 || ms[c.id]).sort((a, b) => ((b.srs.lapses || 0) + 2 * (ms[b.id] || 0)) - ((a.srs.lapses || 0) + 2 * (ms[a.id] || 0))); }
   if (t === 2) return shuffle(base.filter(c => c.srs.state !== 'new'));
   if (t === 3) { const L = remLast(); return base.filter(c => c.srs.ivl >= 21 && now - (L[c.id] || 0) >= 14 * DAY).sort((a, b) => (remLast()[a.id] || 0) - (remLast()[b.id] || 0)); }
-  const due = remDue(d), rest = base.filter(c => c.srs.state !== 'new' && !due.includes(c)).sort((a, b) => (b.srs.lapses || 0) - (a.srs.lapses || 0));
+  const due = remDue(d), ds = new Set(due), rest = base.filter(c => c.srs.state !== 'new' && !ds.has(c)).sort((a, b) => (b.srs.lapses || 0) - (a.srs.lapses || 0));
   return [...due, ...rest];
 }
 // stan dostępności: { ok, why, info, len, diff, grow }

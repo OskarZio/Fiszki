@@ -48,8 +48,7 @@ function grpEnsure(d) {
 }
 async function grpShare(d) {
   grpEnsure(d); const url = grpLink(d), text = `👥 Ucz się ze mną fiszek „${d.name.replace(/^👥\s*/, '')}” w Fiszkach – zobaczymy, kto szybciej opanuje!`;
-  if (navigator.share) return navigator.share({ title: 'Fiszki – wspólna nauka', text, url }).catch(() => {});
-  try { await navigator.clipboard.writeText(url); toast('🔗 Link skopiowany – wyślij go znajomemu'); } catch { prompt('Skopiuj link:', url); }
+  return shareLink({ title: 'Fiszki – wspólna nauka', text, url, msg: '🔗 Skopiowano – wyślij znajomemu' });
 }
 // ktoś otworzył link: dodaj zapraszającego do znajomych i poproś o talię
 async function grpJoin(shid, code, name) {

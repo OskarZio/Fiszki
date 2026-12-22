@@ -101,8 +101,7 @@ Object.assign(ACTIONS, {
   'ref-share': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
     const text = `Uczę się z Fiszkami 📚 – dołącz z mojego linku, a dostaniesz ${REF_GEMS_NEW} 💎 na start i darmową skrzynkę! Mój kod: ${SB_PROFILE.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszki – zaproszenie', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    ACTIONS['ref-copy']();
+    await shareLink({ title: 'Fiszki – zaproszenie', text, url });
   },
   'ref-qr': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
@@ -119,6 +118,6 @@ Object.assign(ACTIONS, {
   'qr-close': () => document.querySelector('.qr-overlay')?.remove(),
   'ref-copy': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
-    try { await navigator.clipboard.writeText(url); toast('Skopiowano link polecający ✓'); } catch { prompt('Skopiuj link:', url); }
+    copyText(url, 'Skopiowano link polecający ✓');
   },
 });

@@ -31,6 +31,6 @@ ROUTES.widget = () => {
 Object.assign(ACTIONS, {
   'widget-copy': async el => {
     const url = appBase() + el.dataset.h;
-    try { await navigator.clipboard.writeText(url); toast('Skopiowano link skrótu ✓'); } catch { prompt('Skopiuj link:', url); }
+    copyText(url, 'Skopiowano link skrótu ✓');
   },
 });

@@ -21,7 +21,7 @@ async function pendText(p) {
 async function pendRemember(p) {
   const old = pendGet(); if (pendKey(old) === pendKey(p) && old.name) return;
   pendSet(p); authGate();
-  try { const P = parsePack(await pendText(p)); pendSet({ ...p, name: P.deck || 'Talia', n: P.items.length }); authGate(); } catch { /* nazwa nieznana – i tak zadziała */ }
+  try { const P = parseAnyPack(await pendText(p)); pendSet({ ...p, name: P.deck || 'Talia', n: P.items.length }); authGate(); } catch { /* nazwa nieznana – i tak zadziała */ }
 }
 let PEND_BUSY = false;
 // po zalogowaniu (i pierwszej synchronizacji): dodaj talię z linku (z urządzenia albo z danych konta)
@@ -32,11 +32,10 @@ async function pendProcess() {
   const clear = () => { pendSet(null); if (meta) SB.auth.updateUser({ data: { pending_deck: null } }).catch(() => {}); };
   try {
     if (done.includes(k)) return clear();
-    const t = await pendText(p), P = parsePack(t);
-    if (!P.items.length) return clear();
-    importPack(P); S.stats.linksDone = [...done, k].slice(-50); save(); clear();
-    const d = S.decks.find(x => x.name.trim().toLowerCase() === (P.deck || 'Nowa talia').toLowerCase());
-    if (d) { celebrate(`📚 Masz talię „${d.name}”!`, `${S.notes.filter(n => n.deckId === d.id).length} fiszek dodanych do Twoich zestawów`); location.replace(location.pathname + '#/deck/' + d.id); }
+    const t = await pendText(p);
+    if (!parseAnyPack(t).items.length) return clear();
+    const d = await openPack(t, !p.f); S.stats.linksDone = [...done, k].slice(-50); save(); clear();
+    location.replace(location.pathname + (d ? '#/deck/' + d.id : '#/'));
   } catch { toast('Nie udało się pobrać udostępnionej talii – otwórz link jeszcze raz', 5000); }
   finally { PEND_BUSY = false; }
 }
@@ -83,11 +82,11 @@ function linkFromText(t) {
 }
 Object.assign(ACTIONS, {
   'link-copy': async () => { const p = pendGet(); if (!p) return; const u = pendUrl(p);
-    try { await navigator.clipboard.writeText(u); toast('📋 Skopiowano – otwórz aplikację Fiszki i stuknij „Wklej link do talii”', 6000); } catch { prompt('Skopiuj link:', u); } },
+    copyText(u, '📋 Skopiowano – otwórz aplikację Fiszki i stuknij „Wklej link do talii”'); },
   'link-paste': async () => {
     let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* brak zgody */ }
     if (!linkFromText(t)) t = prompt('Wklej link do talii od znajomego:') || '';
     const h = linkFromText(t); if (!h) return t && toast('To nie wygląda na link do talii Fiszek', 4000);
-    SHARE_WAITED = false; PACK_DONE = ''; location.hash = h;
+    SHARE_WAITED = false; PACK_ERR = ''; go(h);
   },
 });

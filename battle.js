@@ -775,8 +775,7 @@ Object.assign(ACTIONS, {
     const fresh = st.mode === 'mem' ? { ...st, seed: Math.random() * 1e9 | 0 } : { ...st, cards: shuffle([...st.cards]) }; startBot(fresh, lv); },
   'bt-share': async el => {
     const link = el.dataset.link, text = `⚔️ Wyzywam Cię na bitwę w Fiszkach! Kod: ${B.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Bitwa – Fiszki', text, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${link}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', link); }
+    await shareLink({ title: 'Bitwa – Fiszki', text, url: link });
   },
   'bt-sticker': el => {
     if (Date.now() - lastSticker < 2500) return; lastSticker = Date.now();

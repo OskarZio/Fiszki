@@ -46,6 +46,7 @@ group.js
 fsrs.js
 import.js
 deeplink.js
+copy.js
 methods.js
 privacy.js
 install.js

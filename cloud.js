@@ -433,8 +433,7 @@ Object.assign(ACTIONS, {
   },
   'cloud-invite': async () => {
     const url = APP_URL() + '#/friend/' + SB_PROFILE.code, text = `Uczę się w Fiszkach 🧠 Dodaj mnie do rankingu – mój kod: ${SB_PROFILE.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszki', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', url); }
+    await shareLink({ text, url });
   },
   'copy-sql': async () => { const t = $('#sql-box'); try { await navigator.clipboard.writeText(t.value); toast('Skopiowano skrypt SQL ✓'); } catch { t.select(); document.execCommand('copy'); toast('Skopiowano'); } },
 });

@@ -67,17 +67,26 @@ function sMsgBody(b) {
   if ('sdi' in b && b.sdi && typeof b.sdi === 'object') out.sdi = { id: sId(b.sdi.id), name: sStr(b.sdi.name, 60), owner: sId(b.sdi.owner, UUID_RE), members: sArr(b.sdi.members, 50, x => sId(x, UUID_RE)).filter(Boolean) };
   if ('members' in b) out.members = sArr(b.members, 50, x => sId(x, UUID_RE)).filter(Boolean);
   if ('del' in b) out.del = sArr(b.del, 200, x => sId(x)).filter(Boolean);
+  if (b.part && typeof b.part === 'object') out.part = { id: sId(b.part.id), i: sInt(b.part.i, 0, 60), n: sInt(b.part.n, 1, 60), s: sStr(b.part.s, 2000) };   // kawałek długiej fiszki
   if ('notes' in b) out.notes = sArr(b.notes, 100, sNote).filter(Boolean);
   return out;
 }
-// fiszka ze wspólnej talii: tylko pola tekstowe, bez typów z obrazami
+// fiszka ze wspólnej talii: tylko znane pola; obrazki jako id (treść idzie osobno przez shared_images)
+const sBox = b => b && typeof b === 'object' && okId(String(b.id ?? '')) ? { id: String(b.id), x: sNum(b.x, 0, 1), y: sNum(b.y, 0, 1), w: sNum(b.w, 0, 1), h: sNum(b.h, 0, 1), label: sStr(b.label, 200) || '', hint: sStr(b.hint, 200) || '' } : null;
 function sNote(x) {
   if (!x || typeof x !== 'object') return null;
   const id = sId(x.id, /^[A-Za-z0-9_-]{1,40}$/); if (!id) return null;
-  const type = ['basic', 'cloze'].includes(x.type) ? x.type : null; if (!type) return null;
+  const type = ['basic', 'cloze', 'occl'].includes(x.type) ? x.type : null; if (!type) return null;
   const n = { id, type, mod: sNum(x.mod, 0, 1e13), created: sNum(x.created, 0, 1e13) };
   for (const [k, max] of [['front', 2000], ['back', 2000], ['hint', 1000], ['extra', 2000], ['wrong', 600], ['text', 4000], ['title', 200]]) if (typeof x[k] === 'string') n[k] = x[k].slice(0, max);
-  if ('reverse' in x) n.reverse = sBool(x.reverse);
+  for (const k of ['reverse', 'revOnly', 'hideAll']) if (k in x) n[k] = sBool(x[k]);
+  for (const k of ['imageId', 'backImageId']) if (k in x) n[k] = okId(x[k]) ? x[k] : null;
+  for (const k of ['imgSrc', 'bimgSrc']) if (typeof x[k] === 'string' && PACK_IMG_OK.test(x[k])) n[k] = x[k];
+  if (type === 'occl') {
+    n.boxes = sArr(x.boxes, 80, sBox).filter(Boolean); if (!n.boxes.length) return null;
+    n.style = x.style === 'pin' ? 'pin' : 'box'; n.title = n.title || '';
+  } else if (type === 'cloze' ? !n.text : n.front == null && !n.imageId) return null;
+  if (type === 'basic') { n.front = n.front || ''; n.back = n.back || ''; }
   return n;
 }
 // teleturniej: stan od gospodarza – tylko znane pola; liczby jako liczby, id tylko „bezpieczne” (litery/cyfry), kolory jako #hex

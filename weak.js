@@ -24,7 +24,7 @@ function weakData(deckId) {
     const key = c.deckId + '|' + sec;
     const sd = secs[key] || (secs[key] = { name: sec, deck: deckById(c.deckId)?.name || '', n: 0, ok: 0, cards: 0, weak: 0, ids: [] });
     sd.n += n; sd.ok += n - bad - hard * .5; sd.cards++; sd.ids.push(c.id); if (score >= .5) sd.weak++;
-    cards.push({ c, score, n, bad, lapses, label: stripHtml(cardView(c).label || '') });
+    cards.push({ c, score, n, bad, lapses, get label() { return stripHtml(cardView(c).label || ''); } });   // ⚡ podpis liczony dopiero dla pokazanych
   }
   const sections = Object.values(secs).filter(s => s.n).map(s => ({ ...s, acc: Math.max(0, Math.round(s.ok / s.n * 100)) })).sort((a, b) => a.acc - b.acc);
   cards.sort((a, b) => b.score - a.score);

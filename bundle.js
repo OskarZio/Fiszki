@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '409';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '410';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -82,6 +82,23 @@ function toast(msg, ms = 2200, href) {
   const el = $('#toast'), l0 = href === false ? null : href || notifLink(msg), link = l0 && !location.hash.startsWith(l0.split('?')[0]) ? l0 : null; el.textContent = msg; el.classList.add('show'); el.classList.toggle('link', !!link);
   el.onclick = link ? () => { el.classList.remove('show'); notifGo(link); } : null;
   clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), link ? Math.max(ms, 4000) : ms);
+}
+// 📋 kopiowanie, które działa też tam, gdzie iPhone blokuje schowek: nowe API → stara metoda → okienko do ręcznego skopiowania
+async function copyText(text, msg = 'Skopiowano ✓') {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch { /* brak zgody / stara przeglądarka */ }
+  if (!ok) {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.append(t); t.focus({ preventScroll: true }); t.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch { /* */ } t.remove();
+  }
+  if (ok) { if (msg) toast(msg); } else prompt('Skopiuj ręcznie:', text);
+  return ok;
+}
+// 📤 systemowe „Udostępnij”, a gdy go nie ma (komputer) albo zawiedzie – kopiowanie treści z linkiem
+async function shareLink({ title = 'Fiszki', text = '', url = '', msg = 'Skopiowano zaproszenie ✓' }) {
+  if (navigator.share) { try { await navigator.share({ title, text, url }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+  return copyText([text, url].filter(Boolean).join('\n'), msg);
 }
 function download(name, text, type) {
   const a = document.createElement('a');
@@ -253,13 +270,19 @@ function addNote(fields) {
 }
 function deleteNote(n, silent) {
   if (!silent) emit('deleting', 'note', { note: n, cards: S.cards.filter(c => c.noteId === n.id) });
-  S.cards.filter(c => c.noteId === n.id).forEach(removeCard);
-  S.notes = S.notes.filter(x => x !== n); S.tomb[n.id] = Date.now();
+  dropNotes([n]);
+}
+// ⚡ usunięcie wielu fiszek naraz jednym przejściem (wcześniej pełne przejście listy na każdą kartę)
+function dropNotes(ns) {
+  const ids = new Set(ns.map(n => n.id)), now = Date.now();
+  S.cards = S.cards.filter(c => { if (!ids.has(c.noteId)) return true; S.tomb[c.id] = now; return false; });
+  S.notes = S.notes.filter(n => !ids.has(n.id)); ids.forEach(id => { S.tomb[id] = now; }); DATA_VER++;
 }
 function deleteDeck(d) {
   const notes = S.notes.filter(n => n.deckId === d.id);
-  emit('deleting', 'deck', { deck: d, notes: notes.map(n => ({ note: n, cards: S.cards.filter(c => c.noteId === n.id) })) });
-  notes.forEach(n => deleteNote(n, true));
+  const by = new Map(notes.map(n => [n.id, []])); for (const c of S.cards) by.get(c.noteId)?.push(c);
+  emit('deleting', 'deck', { deck: d, notes: notes.map(n => ({ note: n, cards: by.get(n.id) })) });
+  dropNotes(notes);
   S.decks = S.decks.filter(x => x !== d); S.tomb[d.id] = Date.now();
   save(); gcImages();
 }
@@ -277,9 +300,9 @@ function schedule(srs, g, now = Date.now(), fuzzy = true) {
   const LEARN = LEARN_STEPS(), RELEARN = RELEARN_STEPS(), maxIvl = S?.settings?.maxIvl || 36500, easy = S?.settings?.easyBonus || 1.3;
   const toReview = ivl => { ivl = Math.min(ivl, maxIvl); s.state = 'review'; s.ivl = ivl; s.step = 0; s.due = addDays(sod, ivl); };
   if (s.state === 'new' || s.state === 'learning') {
-    s.state = 'learning';
+    s.state = 'learning'; s.step = clamp(s.step || 0, 0, LEARN.length - 1);   // kroki mogły zostać skrócone w ustawieniach
     if (g === 1) { s.step = 0; s.due = now + LEARN[0] * MIN; }
-    else if (g === 2) s.due = now + (s.step === 0 ? (LEARN[0] + LEARN[1]) / 2 : LEARN[s.step]) * MIN;
+    else if (g === 2) s.due = now + (s.step === 0 ? (LEARN[1] ? (LEARN[0] + LEARN[1]) / 2 : LEARN[0] * 1.5) : LEARN[s.step]) * MIN;
     else if (g === 3) { s.step++; if (s.step >= LEARN.length) toReview(1); else s.due = now + LEARN[s.step] * MIN; }
     else toReview(4);
   } else if (s.state === 'relearn') {
@@ -296,6 +319,12 @@ function schedule(srs, g, now = Date.now(), fuzzy = true) {
     else { s.ease += 0.15; toReview(Math.max(s.ivl + 2, fuzz(Math.round((s.ivl + late) * s.ease * easy)))); }
   }
   return s;
+}
+// kiedy karta wróci (podpis na przycisku oceny): powtórki w dniach, nie „8 godz.”, z uwzględnieniem egzaminu
+function nextIvlLabel(c, g, now = Date.now()) {
+  const s = schedule(c.srs, g, now, false), ex = examDay(deckById(c.deckId)), before = ex - DAY + 8 * HOUR;
+  if (ex > now + DAY && s.due > before) return human(Math.max(DAY, dayStart(before) - dayStart(now)));
+  return s.state === 'review' ? human(s.ivl * DAY) : human(s.due - now);
 }
 var isLearning = c => c.srs.state === 'learning' || c.srs.state === 'relearn';
 
@@ -373,14 +402,12 @@ function streak() {
 }
 // 🧠 trudne: zapomniana min. 2 razy, w trakcie ponownej nauki albo w ostatnich 3 ocenach choć raz „Nie pamiętam” / „Trudne”
 // (zostaje na liście, dopóki kilka razy z rzędu nie pójdzie dobrze – samo jedno zaliczenie jej nie usuwa)
-var HARD_CACHE = { n: -1, set: null };
-function recentHardSet() {
-  if (HARD_CACHE.n === S.log.length && HARD_CACHE.set) return HARD_CACHE.set;
+var recentHardSet = () => logMemo('hard', () => {
   const last = new Map();
   for (let i = S.log.length - 1; i >= 0; i--) { const l = S.log[i]; if (!l.c) continue; const a = last.get(l.c) || []; if (a.length < 3) { a.push(l.g); last.set(l.c, a); } }
   const set = new Set(); for (const [id, gs] of last) if (gs.some(g => g <= 2)) set.add(id);
-  HARD_CACHE = { n: S.log.length, set }; return set;
-}
+  return set;
+});
 // talia zdana (kolokwium zaliczone) – jej fiszki nie są już ani trudne, ani oznaczone do powtórki
 var deckPassed = id => !!deckById(id)?.done;
 var isHardCard = c => !deckPassed(c.deckId) && (c.srs.lapses >= 2 || c.srs.state === 'relearn' || recentHardSet().has(c.id));
@@ -583,9 +610,9 @@ function pickNext(sess) {
   const byDue = (a, b) => a.srs.due - b.srs.due;
   const lrn = pool.filter(c => isLearning(c) && c.srs.due <= now).sort(byDue);
   if (lrn.length) return lrn[0];
-  const rev = pool.filter(c => c.srs.state === 'review' && c.srs.due <= now).sort(byDue);
-  const intro = introducedToday();
-  const nwAll = pool.filter(c => c.srs.state === 'new' && (sess.all ? (sess.newN || 0) < (sess.newCap || 20) : (intro[c.deckId] || 0) < deckNewLimit(c.deckId))), key = newOrderKey(nwAll);   // sess.all: paczki po 20 nowych
+  const eod = addDays(dayStart(now), 1), rev = pool.filter(c => c.srs.state === 'review' && c.srs.due < eod).sort(byDue);   // cały dzisiejszy dzień – tak samo liczy licznik
+  const intro = introducedToday(), lims = {}, lim = id => lims[id] ?? (lims[id] = deckNewLimit(id));
+  const nwAll = pool.filter(c => c.srs.state === 'new' && (sess.all ? (sess.newN || 0) < (sess.newCap || 20) : (intro[c.deckId] || 0) < lim(c.deckId))), key = newOrderKey(nwAll);   // sess.all: paczki po 20 nowych
   const nw = nwAll.sort((a, b) => key(a) - key(b));
   // dużo kart „w nauce” naraz (np. 20× „Nie pamiętam”) → najpierw je utrwal, zanim dojdą kolejne nowe
   const open = pool.filter(isLearning);
@@ -607,20 +634,20 @@ function nextCard() {
 function answer(g) {
   const s = SESSION, c = s.card; if (!c) return;
   const spent = Math.min(60000, Date.now() - (s.shownAt || Date.now())); s.timeMs = (s.timeMs || 0) + spent;
-  const F = s.first = s.first || {}; if (!(c.id in F)) F[c.id] = g; else if (g === 1) F[c.id] = Math.min(F[c.id], 1.5);   // 📊 do podsumowania: pierwsza ocena (+ znacznik, że uciekła później)
+  const F = s.first = s.first || {}, was = { first: F[c.id], newN: s.newN || 0, timeMs: s.timeMs - spent, tStreak: s.tStreak, lastNote: s.lastNote }; if (!(c.id in F)) F[c.id] = g; else if (g === 1) F[c.id] = Math.min(F[c.id], 1.5);   // 📊 do podsumowania: pierwsza ocena (+ znacznik, że uciekła później)
   // do nagrody za ukończony zestaw: wpisane karty liczą się zawsze, przewijane – tylko gdy nie były „przeklikane”
   const viaType = s.mode === 'type' && s.verdict;
   if (viaType || spent >= FLIP_MIN_MS) ((s.got = s.got || { flip: {}, type: {} })[viaType ? 'type' : 'flip'])[c.id] = 1;
   if (s.cram) {
-    (S.tlog = S.tlog || []).push({ id: uid(), t: Date.now(), d: c.deckId, ms: spent }); save();
-    s.undo = null; s.cram.shift();
+    const tl = { id: uid(), t: Date.now(), d: c.deckId, ms: spent }; (S.tlog = S.tlog || []).push(tl); save();
+    s.undo = { cardId: c.id, cram: [...s.cram], done: s.done, tlog: tl.id, was }; s.cram.shift();
     if (g === 1) s.cram.splice(Math.min(3, s.cram.length), 0, c.id);
     else s.done++;
   } else {
     const wasNew = c.srs.state === 'new'; if (wasNew) s.newN = (s.newN || 0) + 1;
     const typed = s.mode === 'type' && s.verdict;   // m/v: tryb i wynik – wpisywane odpowiedzi są warte więcej niż przewijane
     const entry = { id: uid(), c: c.id, d: c.deckId, t: Date.now(), g, n: wasNew ? 1 : 0, ms: Math.min(60000, Date.now() - s.shownAt), m: typed ? 'type' : 'flip', ...(typed ? { v: s.verdict } : {}) };
-    s.undo = { cardId: c.id, srs: c.srs, logId: entry.id, mod: c.mod };
+    s.undo = { cardId: c.id, srs: c.srs, logId: entry.id, mod: c.mod, was };
     const ivl0 = c.srs.ivl || 0;
     c.srs = schedule(c.srs, g); touch(c); S.log.push(entry); s.done++;
     proofGems(s, c, typed ? s.verdict : null, ivl0);
@@ -635,9 +662,10 @@ function answer(g) {
     if (sp && s.shown) { const m = sp.pts.map((_, i) => i).filter(i => !s.pts.has(i)); if (String(m) !== String(n.ptMiss || [])) { if (m.length) n.ptMiss = m; else delete n.ptMiss; touch(n); save(); } } }
   s.pts = null;
   s.lastNote = c.noteId;
-  nextCard();
+  nextCard(); s.cardAnim = 'next';
   if (!s.card) setDoneReward(s);
   render();
+  if (scrollY > 0) window.scrollTo(0, 0);   // po długiej odpowiedzi następna karta zaczyna się od góry
   if (!s.card) emit('sessionEnd', s);
 }
 // 💎 Dowód wiedzy (poza bossami): 🔥 seria 10 wpisanych dobrze z rzędu = +5 (max 8 serii dziennie),
@@ -678,7 +706,10 @@ function undo() {
   const s = SESSION, u = s && s.undo; if (!u) return;
   const c = cardById(u.cardId); if (!c) return;
   if (u.sus) { delete c.sus; c.srs = u.srs; touch(c); s.undo = null; s.card = c; s.shown = false; s.shownAt = Date.now(); save(); return render(); }
-  c.srs = u.srs; touch(c); S.log = S.log.filter(l => l.id !== u.logId); s.done--; s.undo = null;
+  if (u.was) { const w = u.was; if (w.first === undefined) delete s.first?.[c.id]; else s.first[c.id] = w.first; s.newN = w.newN; s.timeMs = w.timeMs; s.tStreak = w.tStreak; s.lastNote = w.lastNote; }
+  if (u.cram) { s.cram = u.cram; s.done = u.done; S.tlog = (S.tlog || []).filter(x => x.id !== u.tlog); s.undo = null; }
+  else { c.srs = u.srs; touch(c); S.log = S.log.filter(l => l.id !== u.logId); s.done--; s.undo = null; }
+  s.pts = null; s.cardAnim = 'back';
   s.card = c; s.shown = false; s.peek = false; s.editHint = false; s.hint = false; s.typed = null; s.verdict = null; s.shownAt = Date.now();
   save(); render();
 }
@@ -695,7 +726,7 @@ var MOUNT = [], LAST_VIEW_PATH = null;
 var onMount = fn => MOUNT.push(fn);
 
 function parseRoute() {
-  const h = decodeURI(location.hash.slice(1)) || '/';
+  let h = location.hash.slice(1); try { h = decodeURI(h); } catch { /* uszkodzony link (sam znak %) */ } h = h || '/';
   const [path, qs] = h.split('?');
   return { parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs || '') };
 }
@@ -835,7 +866,7 @@ function viewHome() {
   const sync = S.settings.sync.token ? `<button class="iconbtn" data-act="sync" title="Synchronizuj">🔄</button>` : '';
   return `
   <div class="row nowrap home-head"><div class="grow"><div class="greet">${greeting()}</div><h1>Fiszki</h1></div>${sync}${typeof homeChipHTML === 'function' ? homeChipHTML() : ''}</div>
-  ${(() => { const pts = typeof studyPoints === 'function' ? Math.floor(S.log.filter(l => l.t >= dayStart()).reduce((a, l) => a + studyPoints(l), 0)) : today;
+  ${(() => { const sod = dayStart(), pts = typeof studyPoints === 'function' ? Math.floor(S.log.filter(l => l.t >= sod).reduce((a, l) => a + studyPoints(l), 0)) : today;
     const mins = Math.max(1, Math.round(all.total * 8 / 60)), date = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
     const gf = Math.min(1, pts / goal);
     return `<section class="today-card" aria-label="Na dziś">
@@ -890,10 +921,10 @@ function viewDeck(id, q) {
   const hard = cards.filter(isHardCard);
   onMount(() => {
     const inp = $('#note-search');
-    inp.addEventListener('input', () => { $('#notes').innerHTML = notesList(notes, inp.value); });
+    inp.addEventListener('input', () => { NOTE_Q = inp.value; $('#notes').innerHTML = notesList(notes, NOTE_Q); });
   });
   return `
-  <div class="row nowrap"><button class="iconbtn" data-go="#/">‹</button><h1 class="grow">${esc(d.name)}</h1>
+  <div class="row nowrap"><button class="iconbtn" data-go="#/">‹</button><h1 class="grow${d.name.length > 22 ? ' long' : ''}">${esc(d.name)}</h1>
     <button class="iconbtn" data-act="rename-deck" data-id="${id}">✏️</button></div>
   <div class="card">
     <div class="row"><span class="grow">Dziś: ${countsHTML(k)}</span><span class="small muted">${cards.length} kart · ${mature} opanowanych</span></div>
@@ -924,7 +955,7 @@ function viewDeck(id, q) {
       return `<div class="sus-box row nowrap"><span class="grow small">🙈 Poza powtórkami: <b>${sus.length}</b>${kn ? ` · ✓ nauczone ${kn}` : ''}${sus.length - kn ? ` · 🚫 niepotrzebne ${sus.length - kn}` : ''}</span><button class="sm" data-act="sus-restore" data-id="${id}">Przywróć</button></div><div class="spacer"></div>`; })()}
     <button class="block sm${d.done ? ' primary' : ''}" data-act="deck-done" data-id="${id}" data-v="${d.done ? 0 : 1}">${d.done ? '↩️ Talia zdana – przywróć do nauki' : '🎓 Opanowane – zdałem, bez powtórek'}</button><div class="spacer"></div>
     ${examCardHTML(d)}
-    <button class="block deck-link-btn" data-act="deck-link" data-id="${d.id}">🔗 Udostępnij talię linkiem</button>
+    <button class="block deck-link-btn" data-act="deck-link" data-id="${d.id}" ${notes.length ? '' : 'disabled'}>📤 Udostępnij lub skopiuj talię</button>
     ${typeof shareCardHTML === 'function' ? shareCardHTML(d) : ''}
     ${(() => { const bn = notes.filter(n => n.type === 'basic'); if (!bn.length) return ''; const m = deckDirMode(d), ex = bn.find(n => n.front && n.back) || bn[0], sh = t => esc(String(t || '').replace(/\s+/g, ' ').slice(0, 22));
       const lbl = { f: `${sh(ex.front)} → ?`, r: `${sh(ex.back)} → ?`, both: '⇄ obie strony' }[m], nxt = { f: 'odwrotnie', r: 'obie strony', both: 'tylko przód → tył' }[m];
@@ -935,20 +966,23 @@ function viewDeck(id, q) {
     <div class="notes-head"><h2 style="margin:0">Fiszki <span class="muted">(${notes.length})</span></h2><div class="notes-head-btns">
       ${notes.length ? `<button class="sm${NOTE_SEL ? ' primary' : ''}" data-act="note-selmode">${NOTE_SEL ? 'Anuluj' : '☑️ Zaznacz'}</button>` : ''}
       ${NOTE_SEL ? '' : `<button class="sm primary" data-go="#/add?deck=${id}">➕ Dodaj</button>`}</div></div>
-    ${NOTE_SEL ? `<div class="selbar row nowrap"><span class="grow small"><b>${NOTE_SEL.size}</b> zaznaczonych</span>
-      <button class="sm" data-act="note-selall" data-id="${id}">${NOTE_SEL.size === notes.length ? 'Odznacz' : 'Wszystkie'}</button>
-      <button class="sm" data-act="note-selsus" ${NOTE_SEL.size ? '' : 'disabled'} title="Zaznaczone fiszki znikną z powtórek, ale liczą się jako nauczone">✓ Opanowane</button>
-      <button class="sm" data-act="note-selpause" ${NOTE_SEL.size ? '' : 'disabled'} title="Zaznaczone fiszki nie będą przychodzić na naukę">⏸ Wyłącz z nauki</button>
-      <button class="sm" data-act="note-selresume" ${NOTE_SEL.size ? '' : 'disabled'} title="Przywróć zaznaczone do nauki">▶ Przywróć</button>
-      <button class="sm danger-fill" data-act="note-seldel" ${NOTE_SEL.size ? '' : 'disabled'}>🗑 Usuń</button></div>` : ''}
     <div class="spacer"></div>
-    <input id="note-search" type="search" placeholder="Szukaj…">
-    <div id="notes">${notesList(notes, '')}</div>
+    <input id="note-search" type="search" placeholder="Szukaj…" value="${esc(NOTE_Q)}">
+    <div id="notes">${notesList(notes, NOTE_Q)}</div>
   </div>
   <div class="deck-foot"><button data-act="anki-export" data-deck="${id}">⬇️ Eksport do Anki</button>
     <div class="row"><button class="danger grow" data-act="reset-deck" data-id="${id}">Resetuj postęp</button>
-    <button class="danger grow" data-act="delete-deck" data-id="${id}">Usuń talię</button></div></div>`;
+    <button class="danger grow" data-act="delete-deck" data-id="${id}">Usuń talię</button></div></div>${NOTE_SEL ? selBarHTML(id) : ''}`;
 }
+// ☑️ pasek akcji na zaznaczonych fiszkach – przyklejony nad dolnym menu, zawsze pod palcem
+function selBarHTML(id) {
+  const n = NOTE_SEL.size, off = n ? '' : 'disabled', b = (act, ic, t, cls = '') => `<button class="${cls}" data-act="${act}" data-id="${id}" ${act === 'note-selall' ? '' : off}><span>${ic}</span><small>${t}</small></button>`;
+  const vis = S.notes.filter(x => x.deckId === id && noteMatch(x, norm(NOTE_Q))), all = vis.length && vis.every(x => NOTE_SEL.has(x.id));
+  return `<div class="selbar" role="toolbar"><div class="selbar-h"><b>${n} ${plural(n, 'zaznaczona', 'zaznaczone', 'zaznaczonych')}</b><button class="sm ghost" data-act="note-selall" data-id="${id}">${all ? 'Odznacz' : NOTE_Q ? 'Zaznacz znalezione' : 'Zaznacz wszystkie'}</button><button class="sm ghost" data-act="note-selmode" aria-label="Zakończ zaznaczanie">✕</button></div>
+    <div class="selbar-g">${b('note-move', '📁', 'Kopiuj / przenieś')}${b('note-share', '🔗', 'Udostępnij')}${b('note-copytext', '📋', 'Kopiuj tekst')}${b('note-selsus', '✓', 'Opanowane')}${b('note-selpause', '⏸', 'Wyłącz')}${b('note-selresume', '▶', 'Przywróć')}${b('note-seldel', '🗑', 'Usuń', 'danger')}</div></div>`;
+}
+function selBarUpdate() { const el = document.querySelector('.selbar'), id = parseRoute().parts[1]; if (!el || !NOTE_SEL) return render(); el.outerHTML = selBarHTML(id); if (typeof emo8Decorate === 'function') emo8Decorate($('#view')); }
+var NOTE_Q = '';       // wyszukiwanie w talii (zostaje przy zaznaczaniu)
 var NOTE_SEL = null;   // tryb zaznaczania (Set id fiszek) w widoku talii
 // pasek „Usunięto · Cofnij” – przywraca z kosza wpisy zrobione tym usunięciem
 function undoBar(text, entries) {
@@ -974,17 +1008,20 @@ function deleteNotes(ids) {
   const entries = typeof TRASH !== 'undefined' ? TRASH.slice(before) : [];
   undoBar(`Usunięto ${ids.length} ${plural(ids.length, 'fiszkę', 'fiszki', 'fiszek')}`, entries);
 }
+var noteText = n => n.type === 'cloze' ? clozePlain(n.text) : n.type === 'occl' ? (n.title || 'Obraz z lukami') + ' ' + n.boxes.map(x => x.label).join(', ') : `${n.front || '(obraz)'} ${n.back}`;
+var noteMatch = (n, qn) => !qn || norm(noteText(n) + ' ' + (n.hint || '')).includes(qn);
+var cardsByNote = () => dataMemo('byNote', () => { const m = new Map(); for (const c of S.cards) { const a = m.get(c.noteId); a ? a.push(c) : m.set(c.noteId, [c]); } return m; });
 function notesList(notes, query) {
-  const qn = norm(query);
-  const rows = notes.map(n => {
+  const qn = norm(query), by = cardsByNote();
+  const rows = notes.filter(n => noteMatch(n, qn)).slice(0, 300).map(n => {
     let a, b, tag, img = '';
     if (n.type === 'cloze') { a = clozePlain(n.text); b = ''; tag = 'luki'; }
     else if (n.type === 'occl') { a = n.title || 'Obraz z lukami'; b = n.boxes.map(x => x.label).join(', '); tag = n.style === 'pin' ? 'pałac' : 'obraz'; img = IMG[n.imageId]; }
     else { a = n.front || '(obraz)'; b = n.back; tag = n.reverse ? '⇄' : ''; img = n.imageId && IMG[n.imageId]; }
-    const cs = S.cards.filter(c => c.noteId === n.id); if (cs.length && cs.every(c => c.sus)) tag = cs[0].sus === 'known' ? '✓ opanowana' : cs[0].sus === 'pause' ? '⏸ talia wstrzymana' : '⏸ wyłączona';
+    const cs = by.get(n.id) || []; if (cs.length && cs.every(c => c.sus)) tag = cs[0].sus === 'known' ? '✓ opanowana' : cs[0].sus === 'pause' ? '⏸ talia wstrzymana' : '⏸ wyłączona';
     return { n, a, b, tag, img };
-  }).filter(r => !qn || norm(r.a + ' ' + r.b + ' ' + (r.n.hint || '')).includes(qn)).slice(0, 300);
-  if (!rows.length) return '<p class="muted">Brak fiszek.</p>';
+  });
+  if (!rows.length) return `<p class="muted">${qn ? 'Nic nie znaleziono.' : 'Brak fiszek.'}</p>`;
   return rows.map(r => NOTE_SEL ? `<div class="note sel${NOTE_SEL.has(r.n.id) ? ' on' : ''}" data-act="note-sel" data-id="${r.n.id}">
     <span class="nsel">${NOTE_SEL.has(r.n.id) ? '✓' : ''}</span>${r.img ? `<img src="${r.img}" alt="">` : ''}
     <div class="t"><div><b>${esc(r.a)}</b></div><div class="muted small">${esc(r.b)}</div></div></div>`
@@ -1047,6 +1084,18 @@ function sessSummaryHTML(s, deckId, mode) {
     ${miss.length ? `<div class="ssum-miss"><small>Uciekły (${miss.length}):</small>${miss.slice(0, 5).map(c => `<span>${txt(c)}</span>`).join('')}${miss.length > 5 ? `<span class="muted">…i ${miss.length - 5} więcej</span>` : ''}</div>
     <button class="primary block" data-act="end-study" data-href="#/study/${deckId}/${mode}?cram=list&ids=${miss.map(c => c.id).join(',')}">🔁 Powtórz tylko te, które uciekły (${miss.length})</button>` : ''}</div>`;
 }
+// odpowiedź w punktach (długa odpowiedź podstawowej fiszki)
+var cardPoints = (c, note = noteById(c.noteId)) => S.settings.points !== false && note?.type === 'basic' && c.ord !== 'r' ? splitPoints(note.back) : null;
+function gradeBarHTML(s, c) {
+  const sp = cardPoints(c), suggest = { ok: 3, close: 2, wrong: 1 }[s.verdict] || (sp && s.pts?.size ? ptSuggest(s.pts.size, sp.pts.length) : 0);
+  const labels = S.settings.grade2 ? ['Nie pamiętam', '', 'Pamiętam', ''] : ['Nie pamiętam', 'Trudne', 'Dobrze', 'Łatwe'];
+  const now = Date.now(), gs = S.settings.grade2 ? [1, 3] : [1, 2, 3, 4];
+  return `<div class="grades n${gs.length}">${gs.map(g => {
+    const t = s.cram ? (g === 1 ? 'jeszcze raz' : 'dalej') : nextIvlLabel(c, g, now);
+    return `<button class="g${g}${suggest === g ? ' suggest' : ''}" data-act="grade" data-g="${g}">${labels[g - 1]}${S.settings.showIvl !== false ? `<small>${t}</small>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+var susBarHTML = s => s.shown && !s.cram ? `<div class="sus-bar"><button class="ghost sm" data-act="card-sus" data-k="known" title="Karta znika z powtórek, ale liczy się jako nauczona">✓ Umiem – bez powtórek</button><button class="ghost sm" data-act="card-sus" data-k="skip" title="Karta znika z nauki i walk z bossami">🚫 Niepotrzebna</button></div>` : '';
 function viewStudy(deckId, mode, q) {
   const all = q.get('all') === '1', cq = q.get('cram') || '', only = q.get('only') || '', key = `${deckId}/${mode}/${cq}${cq === 'list' ? ':' + idHash(q.get('ids') || '') : ''}${all ? '/all' : ''}${only ? '/only:' + idHash(only) : ''}`;
   if (!SESSION || SESSION.key !== key) {
@@ -1103,9 +1152,11 @@ function viewStudy(deckId, mode, q) {
       <div class="row nowrap"><button class="primary sm grow" data-act="hint-save">💾 Zapisz skojarzenie</button><button class="sm ghost" data-act="hint-cancel">Anuluj</button></div></div>` : '';
   const addHint = canEdit ? '<button class="hint-dot add" data-act="hint-edit" aria-label="Dodaj skojarzenie" title="Dodaj skojarzenie">✏️</button>' : '';
   const hintDots = `<div class="hint-row"><button class="hint-dot" data-act="hint" aria-label="Pokaż skojarzenie" title="Pokaż skojarzenie">💡</button>${canEdit ? '<button class="hint-dot" data-act="hint-edit" aria-label="Zmień skojarzenie" title="Zmień skojarzenie">✏️</button>' : ''}</div>`;
+  // 🩹 fiszka, która ciągle ucieka: samo powtarzanie nie wystarcza – podpowiadamy skojarzenie
+  const leech = !hasHint && !s.editHint && canEdit && c.srs.lapses >= 4 ? `<button class="leech-tip" data-act="hint-edit">🩹 <span>Ta fiszka uciekła już ${c.srs.lapses}×. <b>Dodaj skojarzenie</b> – zapamiętasz ją szybciej.</span></button>` : '';
   const hints = s.editHint ? editHint : hasHint && !s.shown
     ? (s.hint ? hintBox() : hintDots)
-    : (s.shown && hasHint ? hintBox() : s.shown ? `<div class="hint-row">${addHint}</div>` : '');
+    : (s.shown && hasHint ? hintBox() : s.shown ? leech || `<div class="hint-row">${addHint}</div>` : '');
   let typed = '';
   if (s.shown && s.typed !== null) {
     const cls = { ok: 'ok', close: 'close', wrong: 'bad' }[s.verdict];
@@ -1122,19 +1173,20 @@ function viewStudy(deckId, mode, q) {
   const flip3d = mode === 'flip' && S.settings.flipCard !== false;
   const hintBoxH = hasHint ? hintBox() : '';
   // odpowiedź w punktach (fiszki podstawowe z długą odpowiedzią)
-  const sp = S.settings.points !== false && note?.type === 'basic' && c.ord !== 'r' ? splitPoints(note.back) : null;
+  const sp = cardPoints(c, note);
   if (sp && !s.pts) s.pts = new Set();
   const miss = new Set(note?.ptMiss || []);
   const ptsHTML = sp ? `<div class="pts-box">${sp.lead ? `<div class="pts-lead">${fmt(sp.lead)}:</div>` : ''}
       <div class="pts-q small muted">Odhacz, co pamiętałeś:</div>
       ${sp.pts.map((x, i) => `<button class="pt${s.pts.has(i) ? ' on' : ''}${miss.has(i) ? ' miss' : ''}" data-act="pt-toggle" data-i="${i}"><i>${s.pts.has(i) ? '✓' : ''}</i><span>${fmt(x)}</span>${miss.has(i) ? '<em title="ostatnio zapomniane">🔁</em>' : ''}</button>`).join('')}
-      <div class="pts-sum small">Pamiętam <b>${s.pts.size}/${sp.pts.length}</b> → proponuję: <b>${['', 'Nie pamiętam', 'Trudne', 'Dobrze'][ptSuggest(s.pts.size, sp.pts.length)]}</b></div></div>` : '';
-  const body = flip3d ? `<div class="fc3d${s.shown && !s.peek ? ' flipped' : ''}"${s.editHint ? '' : ' data-act="flip-card"'}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}
+      <div class="pts-sum small">Pamiętam <b>${s.pts.size}/${sp.pts.length}</b> ${s.pts.size ? `→ proponuję: <b>${['', 'Nie pamiętam', 'Trudne', 'Dobrze'][ptSuggest(s.pts.size, sp.pts.length)]}</b>` : ''}</div></div>` : '';
+  const anim = s.cardAnim ? ` card-${s.cardAnim}` : ''; s.cardAnim = '';
+  const body = flip3d ? `<div class="fc3d${anim}${s.shown && !s.peek ? ' flipped' : ''}"${s.editHint ? '' : ' data-act="flip-card"'}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}
     <div class="fc-inner">
       <div class="card flash face front">${v.q}${hasHint ? (s.hint ? hintBoxH : hintDots) : ''}<div class="flip-tip">↻ stuknij, aby obrócić<span class="kbd-tip"> · spacja</span></div></div>
-      <div class="card flash face back">${sp ? ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : v.b}${s.editHint ? editHint : hintBoxH || `<div class="hint-row">${addHint}</div>`}<div class="flip-tip">↻ stuknij – pytanie<span class="kbd-tip"> · spacja – obróć · 1–4 – ocena</span></div></div>
+      <div class="card flash face back">${sp ? ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : v.b}${s.editHint ? editHint : hintBoxH || leech || `<div class="hint-row">${addHint}</div>`}<div class="flip-tip">↻ stuknij – pytanie<span class="kbd-tip"> · spacja – obróć · 1–4 – ocena</span></div></div>
     </div></div>`
-  : `<div class="card flash${tap ? ' tappable' : ''}${s.flipAnim ? ' flip-in' : ''}${mode === 'type' ? ' typing' : ''}"${tap}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}${sp && s.shown && !s.peek ? v.q + '<hr>' + ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : side}${s.peek ? '' : typed}${hints}
+  : `<div class="card flash${anim}${tap ? ' tappable' : ''}${s.flipAnim ? ' flip-in' : ''}${mode === 'type' ? ' typing' : ''}"${tap}>${star}${tts ? `<button class="ghost sm speak" data-act="speak">🔊</button>` : ''}${sp && s.shown && !s.peek ? v.q + '<hr>' + ptsHTML + (v.b.match(/<img[^>]*>/g) || []).join('') + (note.extra ? `<div class="extra">${fmt(note.extra)}</div>` : '') : side}${s.peek ? '' : typed}${hints}
     ${tap ? `<div class="flip-tip">${s.shown ? (s.peek ? '↻ stuknij – odpowiedź' : '↻ stuknij – pytanie') : '↻ stuknij, aby obrócić'}</div>` : ''}</div>`;
   s.flipAnim = false;
 
@@ -1150,15 +1202,9 @@ function viewStudy(deckId, mode, q) {
         <button class="primary type-go" data-act="check" aria-label="Sprawdź">✓</button></div><button class="ghost type-skip" data-act="show">Nie wiem – pokaż odpowiedź</button>`;
     } else bar = `<button class="primary block" data-act="${S.settings.flipCard === false ? 'show' : 'flip-card'}" style="min-height:56px">Pokaż odpowiedź</button>`;
   } else {
-    const suggest = { ok: 3, close: 2, wrong: 1 }[s.verdict] || (sp ? ptSuggest(s.pts.size, sp.pts.length) : 0);
-    const labels = S.settings.grade2 ? ['Nie pamiętam', '', 'Pamiętam', ''] : ['Nie pamiętam', 'Trudne', 'Dobrze', 'Łatwe'];
-    const now = Date.now(), gs = S.settings.grade2 ? [1, 3] : [1, 2, 3, 4];
-    bar = `<div class="grades n${gs.length}">${gs.map(g => {
-      const t = s.cram ? (g === 1 ? 'jeszcze raz' : 'dalej') : human(schedule(c.srs, g, now, false).due - now);
-      return `<button class="g${g}${suggest === g ? ' suggest' : ''}" data-act="grade" data-g="${g}">${labels[g - 1]}${S.settings.showIvl !== false ? `<small>${t}</small>` : ''}</button>`;
-    }).join('')}</div>`;
+    bar = gradeBarHTML(s, c);
   }
-  const susBar = s.shown && !s.cram ? `<div class="sus-bar"><button class="ghost sm" data-act="card-sus" data-k="known" title="Karta znika z powtórek, ale liczy się jako nauczona">✓ Umiem – bez powtórek</button><button class="ghost sm" data-act="card-sus" data-k="skip" title="Karta znika z nauki i walk z bossami">🚫 Niepotrzebna</button></div>` : '';
+  const susBar = susBarHTML(s);
   return head + body + susBar + `<div class="answerbar">${bar}</div>`;
 }
 // ✓ nauczone / 🚫 niepotrzebne: karta wypada z powtórek (przywrócisz ją w widoku talii)
@@ -2065,7 +2111,7 @@ var ACTIONS = {
   'cram-deck': el => { SESSION = null; go(`#/study/${el.dataset.id}/flip?cram=all`); },
   'sess-drop': () => { dropSess(); render(); },
   'end-study': el => { SESSION = null; dropSess(); go(el.dataset.href); },
-  'switch-mode': el => { if (SESSION) { const [d, , c] = SESSION.key.split('/'); SESSION.key = `${d}/${el.dataset.href.split('/')[3].split('?')[0]}/${c}`; SESSION.mode = SESSION.key.split('/')[1]; } location.replace(el.dataset.href); },
+  'switch-mode': el => { if (SESSION) { const [d, , ...c] = SESSION.key.split('/'); SESSION.mode = el.dataset.href.split('/')[3].split('?')[0]; SESSION.key = [d, SESSION.mode, ...c].join('/'); } location.replace(el.dataset.href); },
   show: () => { const now = Date.now(); if (now - (SESSION.lastTap || 0) < 400) return; SESSION.shown = true; SESSION.shownTapAt = now; SESSION.spoken = false; render(); },
   // obrót karty z animacją (pierwsze stuknięcie = odpowiedź, kolejne = podgląd pytania i z powrotem)
   'flip-card': () => {
@@ -2077,8 +2123,12 @@ var ACTIONS = {
         // stan od razu = odwrócona (gdyby coś w tle odświeżyło ekran w trakcie obrotu, karta zostaje odwrócona);
         // po obrocie dorysowujemy przyciski ocen
         const card = s.card; s.shown = true; s.spoken = false; s.peek = false;
-        box.classList.add('flipped'); s.flipping = true;
-        setTimeout(() => { s.flipping = false; if (SESSION === s && s.card === card) render(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 430);
+        s.shownTapAt = Date.now(); box.classList.add('flipped'); s.flipping = true;
+        // ⚡ oceny pojawiają się od razu, a karta obraca się w spokoju – bez rysowania całego ekranu od nowa po animacji
+        const bar = document.querySelector('.answerbar');
+        if (bar) { bar.innerHTML = gradeBarHTML(s, card); bar.classList.add('bar-in'); bar.insertAdjacentHTML('beforebegin', susBarHTML(s)); if (typeof emo8Decorate === 'function') emo8Decorate(bar.parentElement); }
+        if (S.settings.tts && !s.spoken) { s.spoken = true; speak(stripHtml(cardView(card).a)); }
+        saveSess(); setTimeout(() => { s.flipping = false; }, 380);
       } else { s.peek = !s.peek; box.classList.toggle('flipped', !s.peek); }
       return;
     }
@@ -2093,7 +2143,7 @@ var ACTIONS = {
     const n = SESSION?.card && noteById(SESSION.card.noteId); if (!n) return;
     n.star = !n.star; touch(n); save(); toast(n.star ? '⭐ Oznaczono – znajdziesz ją w „Oznaczone”' : 'Usunięto gwiazdkę', 1600); render();
   },
-  'hint-edit': () => { const n = SESSION?.card && noteById(SESSION.card.noteId); Object.assign(SESSION, { editHint: true, hintDraft: null, hintImgDraft: n?.hintImg || null }); render(); onMount(() => $('#hint-in')?.focus()); },
+  'hint-edit': () => { const n = SESSION?.card && noteById(SESSION.card.noteId); Object.assign(SESSION, { editHint: true, hintDraft: null, hintImgDraft: n?.hintImg || null }); render(); $('#hint-in')?.focus({ preventScroll: true }); },
   'hint-cancel': () => { SESSION.editHint = false; SESSION.hintDraft = null; render(); },
   'hint-save': () => {
     const n = SESSION?.card && noteById(SESSION.card.noteId); if (!n) return;
@@ -2115,7 +2165,7 @@ var ACTIONS = {
     SESSION.typed = v; SESSION.verdict = checkAnswer(v, c.ans); SESSION.shown = true; render();
   },
   'more-new': () => { if (!SESSION) return; SESSION.newCap = (SESSION.newCap || 20) + 20; nextCard(); render(); },
-  grade: el => { const s = SESSION, now = Date.now(); if (!s || now - (s.lastTap || 0) < 450 || now - (s.shownTapAt || 0) < 300) return; s.lastTap = now; answer(+el.dataset.g); },
+  grade: el => { const s = SESSION, now = Date.now(); if (!s || now - (s.lastTap || 0) < 450 || now - (s.shownTapAt || 0) < 350) return; s.lastTap = now; answer(+el.dataset.g); },
   undo: () => undo(),
 
   'quiz-start-custom': el => { const v = Math.round(+$('#quiz-n').value); if (!(v >= 1)) return toast('Wpisz liczbę pytań'); el.dataset.n = v; ACTIONS['quiz-start'](el); },
@@ -2149,6 +2199,7 @@ var ACTIONS = {
     const ov = document.createElement('div'); ov.className = 'dmenu-ov';
     ov.innerHTML = `<div class="dmenu" role="dialog" aria-label="Opcje talii"><b class="dmenu-t">${esc(d.name)}</b>
       <button data-go="#/deck/${d.id}">📂 Otwórz talię</button><button data-go="#/add?deck=${d.id}">➕ Dodaj fiszki</button>
+      <button data-act="deck-link" data-id="${d.id}">📤 Udostępnij</button><button data-act="deck-dup" data-id="${d.id}">📄 Zrób kopię talii</button>
       ${d.done ? `<button class="primary" data-act="deck-done" data-id="${d.id}" data-v="0">↩️ Przywróć do nauki</button>`
         : `<button class="primary" data-act="deck-done" data-id="${d.id}" data-v="1">🎓 Opanowane – zdałem, bez powtórek</button>`}
       <small class="muted">${d.done ? 'Talia wróci do powtórek (zaległe karty od razu).' : 'Wszystkie fiszki znikną z powtórek, a talia przestanie się liczyć do nauki na dziś. W każdej chwili przywrócisz.'}</small>
@@ -2348,12 +2399,14 @@ async function init() {
   try {
     await DB.open();
     S = await DB.get('state');
-    const keys = await DB.keys();
-    for (const k of keys) if (String(k).startsWith('img:')) IMG[k.slice(4)] = await DB.get(k);
+    // ⚡ wszystkie obrazki jednym odczytem (wcześniej osobne zapytanie na każdy – przy setkach zdjęć start trwał sekundy)
+    const rng = IDBKeyRange.bound('img:', 'img:\uffff'), [ks, vs] = await Promise.all([DB.tx('readonly', s => s.getAllKeys(rng)), DB.tx('readonly', s => s.getAll(rng))]);
+    ks.forEach((k, i) => { IMG[k.slice(4)] = vs[i]; });
   } catch (e) {
     console.error(e); $('#view').innerHTML = '<div class="card">Nie udało się otworzyć bazy danych. Wyłącz tryb prywatny w Safari.</div>'; return;
   }
-  if (!S) { S = blankState(); await DB.set('state', S); }   // bez talii przykładowej
+  if (!S) { S = blankState(); S.settings.algo = 'fsrs';   // nowe osoby od razu na zalecanym algorytmie; obecnych nie przełączamy
+    await DB.set('state', S); }   // bez talii przykładowej
   S.games = S.games || [];
   for (const [k, v] of Object.entries(extraState())) if (S[k] == null) S[k] = v;
   S.settings = { ...structuredClone(DEFAULT_SETTINGS), ...S.settings, sync: { ...DEFAULT_SETTINGS.sync, ...(S.settings?.sync || {}) } };
@@ -2375,7 +2428,11 @@ async function init() {
     // nowa wersja aplikacji: gdy nowy service worker przejmie kontrolę, przeładuj raz stronę
     const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController || reloaded) return; reloaded = true;
+      // nie przeładowujemy w środku nauki, walki, testu ani pisania fiszki – dopiero po wyjściu z tego ekranu (albo w tle)
+      const busy = () => document.body.classList.contains('focus') || ['add', 'edit', 'boss', 'battle', 'coop', 'show', 'duel', 'tower', 'gtower', 'import', 't'].includes(parseRoute().parts[0]);
+      const go = () => { if (busy()) return; clearTimeout(saveTimer); DB.set('state', S).finally(() => location.reload()); };
+      if (!busy()) return go(); window.addEventListener('hashchange', () => setTimeout(go, 50)); });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
     }).catch(() => {});
@@ -2407,8 +2464,8 @@ Object.assign(ACTIONS, {
     });
   },
   'note-selmode': () => { NOTE_SEL = NOTE_SEL ? null : new Set(); render(); },
-  'note-sel': el => { const id = el.dataset.id; NOTE_SEL.has(id) ? NOTE_SEL.delete(id) : NOTE_SEL.add(id); render(); },
-  'note-selall': el => { const ids = S.notes.filter(n => n.deckId === el.dataset.id).map(n => n.id); NOTE_SEL = NOTE_SEL.size === ids.length ? new Set() : new Set(ids); render(); },
+  'note-sel': el => { const id = el.dataset.id; const on = !NOTE_SEL.has(id); on ? NOTE_SEL.add(id) : NOTE_SEL.delete(id); el.classList.toggle('on', on); const m = el.querySelector('.nsel'); if (m) m.textContent = on ? '✓' : ''; selBarUpdate(); },
+  'note-selall': el => { const qn = norm(NOTE_Q), ids = S.notes.filter(n => n.deckId === el.dataset.id && noteMatch(n, qn)).map(n => n.id), all = ids.every(x => NOTE_SEL.has(x)); ids.forEach(x => all ? NOTE_SEL.delete(x) : NOTE_SEL.add(x)); render(); },
   'note-selpause': () => {
     const ids = NOTE_SEL; let n = 0;
     S.cards.forEach(c => { if (ids.has(c.noteId) && !c.sus) { c.sus = 'skip'; touch(c); n++; } });
@@ -2430,11 +2487,11 @@ Object.assign(ACTIONS, {
       .then(ok => { if (ok) { NOTE_SEL = null; deleteNotes(ids); render(); } });
   },
 });
-window.addEventListener('hashchange', () => { NOTE_SEL = null; });
+window.addEventListener('hashchange', () => { NOTE_SEL = null; NOTE_Q = ''; });
 // 🔇 „Własne dźwięki” usunięte – czyścimy wgrane pliki z urządzenia (raz)
 on('start', () => { if (S.stats.sndGone) return; S.stats.sndGone = 1; for (const k of ['win', 'card', 'add', 'celebrate']) DB.del?.('snd:' + k)?.catch?.(() => {}); delete S.settings.sounds; save(); });
 // 💬 ładne okienko potwierdzenia (zamiast systemowego confirm): ikona, tytuł, kroki z 8-bitowymi ikonami, ostrzeżenie
-function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok = 'OK', cancel = 'Anuluj', danger = false } = {}) {
+function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok = 'OK', cancel = 'Anuluj', danger = false, choices = null } = {}) {   // choices: [[klucz, tekst, opis]] – zwraca klucz albo null
   return new Promise(res => {
     document.querySelector('.ask-ov')?.remove();
     const ov = document.createElement('div'); ov.className = 'dmenu-ov ask-ov';
@@ -2442,10 +2499,10 @@ function askBox({ icon = '', title = '', intro = '', steps = [], warn = '', ok =
       ${icon ? `<div class="ask-ic">${icon}</div>` : ''}<h2 class="ask-t">${esc(title)}</h2>${intro ? `<p class="ask-intro">${esc(intro)}</p>` : ''}
       ${steps.length ? `<ul class="ask-steps">${steps.map(([ic, t]) => `<li><span class="ask-si">${ic}</span><span>${t}</span></li>`).join('')}</ul>` : ''}
       ${warn ? `<div class="ask-warn">${warn}</div>` : ''}
-      <div class="ask-btns"><button class="ghost" data-a="0">${esc(cancel)}</button><button class="${danger ? 'danger' : 'primary'}" data-a="1">${esc(ok)}</button></div></div>`;
+      ${choices ? `<div class="ask-choices">${choices.map(([k, t, sub], i) => `<button class="${i ? '' : 'primary'}" data-a="${esc(k)}"><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`).join('')}<button class="ghost" data-a="">${esc(cancel)}</button></div>` : `<div class="ask-btns"><button class="ghost" data-a="0">${esc(cancel)}</button><button class="${danger ? 'danger' : 'primary'}" data-a="1">${esc(ok)}</button></div>`}</div>`;
     const done = v => { ov.remove(); document.removeEventListener('keydown', key); res(v); };
-    const key = e => { if (e.key === 'Escape') done(false); if (e.key === 'Enter') done(true); };
-    ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { e.stopPropagation(); return done(b.dataset.a === '1'); } if (e.target === ov) done(false); });
+    const key = e => { if (e.key === 'Escape') done(choices ? null : false); if (e.key === 'Enter' && !choices && !ov.contains(document.activeElement)) done(true); };
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { e.stopPropagation(); return done(choices ? b.dataset.a || null : b.dataset.a === '1'); } if (e.target === ov) done(choices ? null : false); });
     document.addEventListener('keydown', key); document.body.append(ov);
     if (typeof emo8Decorate === 'function') emo8Decorate(ov);
     ov.querySelector('[data-a="1"]')?.focus({ preventScroll: true });
@@ -2565,17 +2622,26 @@ function sMsgBody(b) {
   if ('sdi' in b && b.sdi && typeof b.sdi === 'object') out.sdi = { id: sId(b.sdi.id), name: sStr(b.sdi.name, 60), owner: sId(b.sdi.owner, UUID_RE), members: sArr(b.sdi.members, 50, x => sId(x, UUID_RE)).filter(Boolean) };
   if ('members' in b) out.members = sArr(b.members, 50, x => sId(x, UUID_RE)).filter(Boolean);
   if ('del' in b) out.del = sArr(b.del, 200, x => sId(x)).filter(Boolean);
+  if (b.part && typeof b.part === 'object') out.part = { id: sId(b.part.id), i: sInt(b.part.i, 0, 60), n: sInt(b.part.n, 1, 60), s: sStr(b.part.s, 2000) };   // kawałek długiej fiszki
   if ('notes' in b) out.notes = sArr(b.notes, 100, sNote).filter(Boolean);
   return out;
 }
-// fiszka ze wspólnej talii: tylko pola tekstowe, bez typów z obrazami
+// fiszka ze wspólnej talii: tylko znane pola; obrazki jako id (treść idzie osobno przez shared_images)
+var sBox = b => b && typeof b === 'object' && okId(String(b.id ?? '')) ? { id: String(b.id), x: sNum(b.x, 0, 1), y: sNum(b.y, 0, 1), w: sNum(b.w, 0, 1), h: sNum(b.h, 0, 1), label: sStr(b.label, 200) || '', hint: sStr(b.hint, 200) || '' } : null;
 function sNote(x) {
   if (!x || typeof x !== 'object') return null;
   const id = sId(x.id, /^[A-Za-z0-9_-]{1,40}$/); if (!id) return null;
-  const type = ['basic', 'cloze'].includes(x.type) ? x.type : null; if (!type) return null;
+  const type = ['basic', 'cloze', 'occl'].includes(x.type) ? x.type : null; if (!type) return null;
   const n = { id, type, mod: sNum(x.mod, 0, 1e13), created: sNum(x.created, 0, 1e13) };
   for (const [k, max] of [['front', 2000], ['back', 2000], ['hint', 1000], ['extra', 2000], ['wrong', 600], ['text', 4000], ['title', 200]]) if (typeof x[k] === 'string') n[k] = x[k].slice(0, max);
-  if ('reverse' in x) n.reverse = sBool(x.reverse);
+  for (const k of ['reverse', 'revOnly', 'hideAll']) if (k in x) n[k] = sBool(x[k]);
+  for (const k of ['imageId', 'backImageId']) if (k in x) n[k] = okId(x[k]) ? x[k] : null;
+  for (const k of ['imgSrc', 'bimgSrc']) if (typeof x[k] === 'string' && PACK_IMG_OK.test(x[k])) n[k] = x[k];
+  if (type === 'occl') {
+    n.boxes = sArr(x.boxes, 80, sBox).filter(Boolean); if (!n.boxes.length) return null;
+    n.style = x.style === 'pin' ? 'pin' : 'box'; n.title = n.title || '';
+  } else if (type === 'cloze' ? !n.text : n.front == null && !n.imageId) return null;
+  if (type === 'basic') { n.front = n.front || ''; n.back = n.back || ''; }
   return n;
 }
 // teleturniej: stan od gospodarza – tylko znane pola; liczby jako liczby, id tylko „bezpieczne” (litery/cyfry), kolory jako #hex
@@ -2755,7 +2821,7 @@ function weakData(deckId) {
     const key = c.deckId + '|' + sec;
     const sd = secs[key] || (secs[key] = { name: sec, deck: deckById(c.deckId)?.name || '', n: 0, ok: 0, cards: 0, weak: 0, ids: [] });
     sd.n += n; sd.ok += n - bad - hard * .5; sd.cards++; sd.ids.push(c.id); if (score >= .5) sd.weak++;
-    cards.push({ c, score, n, bad, lapses, label: stripHtml(cardView(c).label || '') });
+    cards.push({ c, score, n, bad, lapses, get label() { return stripHtml(cardView(c).label || ''); } });   // ⚡ podpis liczony dopiero dla pokazanych
   }
   const sections = Object.values(secs).filter(s => s.n).map(s => ({ ...s, acc: Math.max(0, Math.round(s.ok / s.n * 100)) })).sort((a, b) => a.acc - b.acc);
   cards.sort((a, b) => b.score - a.score);
@@ -2811,7 +2877,7 @@ ROUTES.widget = () => {
 Object.assign(ACTIONS, {
   'widget-copy': async el => {
     const url = appBase() + el.dataset.h;
-    try { await navigator.clipboard.writeText(url); toast('Skopiowano link skrótu ✓'); } catch { prompt('Skopiuj link:', url); }
+    copyText(url, 'Skopiowano link skrótu ✓');
   },
 });
 ;
@@ -4090,7 +4156,7 @@ on('review', (c, g, wasNew) => {
   floatText(`+${xp} XP${combo >= 5 ? `  🔥×${combo}` : ''}`, combo >= 10 && combo % 10 === 0);
   // cel dzienny liczony w punktach nauki (przewijanie 10× mniej) – przekroczenie progu tą powtórką
   const goal = S.settings.goal || 50, pf = typeof studyPoints === 'function' ? studyPoints : () => 1;
-  const pts = S.log.filter(l => l.t >= dayStart()).reduce((a, l) => a + pf(l), 0), last = S.log[S.log.length - 1];
+  const sod = dayStart(), pts = S.log.filter(l => l.t >= sod).reduce((a, l) => a + pf(l), 0), last = S.log[S.log.length - 1];
   if (pts >= goal && pts - (last ? pf(last) : 1) < goal) { emit('goal'); setTimeout(() => celebrate('🎯 Cel dzienny osiągnięty!', `${goal} pkt nauki – świetna robota!`), 300); grantDailyCase(); }
 });
 on('sessionEnd', s => { combo = 0; if (!s.cram && s.done >= 5) grantDailyCase(); if (s.done >= 10) setTimeout(() => confetti(80), 200); });
@@ -4364,9 +4430,7 @@ Object.assign(ACTIONS, {
   },
   invite: async () => {
     const url = APP_URL() + '#/friend/' + S.settings.sync.profileId;
-    const text = `Uczę się w Fiszkach 🧠 Dołącz i rywalizuj ze mną w rankingu! ${url}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszki', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(text); toast('Skopiowano zaproszenie – wyślij je znajomemu'); } catch { prompt('Skopiuj i wyślij znajomemu:', url); }
+    await shareLink({ text: 'Uczę się w Fiszkach 🧠 Dołącz i rywalizuj ze mną w rankingu!', url });
   },
 });
 ;
@@ -6566,8 +6630,7 @@ Object.assign(ACTIONS, {
     const fresh = st.mode === 'mem' ? { ...st, seed: Math.random() * 1e9 | 0 } : { ...st, cards: shuffle([...st.cards]) }; startBot(fresh, lv); },
   'bt-share': async el => {
     const link = el.dataset.link, text = `⚔️ Wyzywam Cię na bitwę w Fiszkach! Kod: ${B.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Bitwa – Fiszki', text, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${link}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', link); }
+    await shareLink({ title: 'Bitwa – Fiszki', text, url: link });
   },
   'bt-sticker': el => {
     if (Date.now() - lastSticker < 2500) return; lastSticker = Date.now();
@@ -7935,8 +7998,7 @@ Object.assign(ACTIONS, {
   },
   'cloud-invite': async () => {
     const url = APP_URL() + '#/friend/' + SB_PROFILE.code, text = `Uczę się w Fiszkach 🧠 Dodaj mnie do rankingu – mój kod: ${SB_PROFILE.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszki', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', url); }
+    await shareLink({ text, url });
   },
   'copy-sql': async () => { const t = $('#sql-box'); try { await navigator.clipboard.writeText(t.value); toast('Skopiowano skrypt SQL ✓'); } catch { t.select(); document.execCommand('copy'); toast('Skopiowano'); } },
 });
@@ -9670,8 +9732,7 @@ Object.assign(ACTIONS, {
   },
   'show-share': async () => {
     const url = location.href.split('#')[0] + '#/show?pin=' + SHOW.pin, text = `🎤 Zagraj ze mną w Fiszkowy Show! PIN: ${SHOW.pin}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszkowy Show', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast('Skopiowano zaproszenie'); } catch { prompt('Skopiuj:', url); }
+    await shareLink({ title: 'Fiszkowy Show', text, url });
   },
   'show-lobby-start': () => {
     if (!SHOW || SHOW.role !== 'host') return;
@@ -10057,8 +10118,7 @@ Object.assign(ACTIONS, {
   'ref-share': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
     const text = `Uczę się z Fiszkami 📚 – dołącz z mojego linku, a dostaniesz ${REF_GEMS_NEW} 💎 na start i darmową skrzynkę! Mój kod: ${SB_PROFILE.code}`;
-    if (navigator.share) { try { await navigator.share({ title: 'Fiszki – zaproszenie', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    ACTIONS['ref-copy']();
+    await shareLink({ title: 'Fiszki – zaproszenie', text, url });
   },
   'ref-qr': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
@@ -10075,7 +10135,7 @@ Object.assign(ACTIONS, {
   'qr-close': () => document.querySelector('.qr-overlay')?.remove(),
   'ref-copy': async () => {
     const url = refLink(); if (!url) return toast('Najpierw zaloguj się na konto');
-    try { await navigator.clipboard.writeText(url); toast('Skopiowano link polecający ✓'); } catch { prompt('Skopiuj link:', url); }
+    copyText(url, 'Skopiowano link polecający ✓');
   },
 });
 ;
@@ -10174,12 +10234,13 @@ on('start', () => setTimeout(() => { try { leagueAward(); } catch { /* */ } }, 6
    Bez zmian w bazie: zmiany lecą jako ukryte wiadomości czatu między znajomymi (tabela messages, limit ~2 kB):
      {sdi: {id, name, owner, members}, text}  – zaproszenie (widoczne w czacie, z przyciskiem „Dołącz”)
      {sd: id, notes: [...]}                   – paczka nowych / zmienionych fiszek (ukryta)
+     {sd: id, part: {id, i, n, s}}            – kawałek jednej długiej fiszki (składany u odbiorcy)
      {sd: id, del: [noteId…]}                 – usunięte fiszki (ukryta)
      {sd: id, members: [...]}                 – nowa lista członków (ukryta)
    Fiszki zachowują swoje id u wszystkich, więc zmiana jednej osoby nadpisuje starszą wersję (nowsze „mod” wygrywa).
    Zdjęcia nie mieszczą się w wiadomości – idą osobno do tabeli shared_images (odczyt po id dla zalogowanych), a odbiorca dociąga brakujące. */
 
-var SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'title', 'created', 'mod', 'imageId', 'backImageId', 'imgSrc', 'boxes', 'hideAll', 'style'];
+var SHARE_FIELDS = ['id', 'type', 'front', 'back', 'hint', 'extra', 'wrong', 'text', 'reverse', 'revOnly', 'title', 'created', 'mod', 'imageId', 'backImageId', 'imgSrc', 'bimgSrc', 'boxes', 'hideAll', 'style'];
 // 🖼️ obrazki fiszek do udostępnienia: wysyłka do shared_images (raz na obrazek) i dociąganie brakujących
 var noteImgIds = ns => [...new Set(ns.flatMap(n => [n.imageId, n.backImageId]).filter(id => id && okId(id)))];
 async function imgPublish(ids) {
@@ -10207,42 +10268,67 @@ var sharedDecks = () => S.decks.filter(d => d.share?.id);
 var deckByShare = sid => S.decks.find(d => d.share?.id === sid);
 var shareNote = n => Object.fromEntries(SHARE_FIELDS.filter(k => n[k] !== undefined && n[k] !== '').map(k => [k, n[k]]));
 
-// paczki po ≤ 1700 znaków (limit wiadomości ~2 kB)
-function shareBundles(notes) {
-  const out = []; let cur = [], size = 0;
+// paczki mieszczące się w limicie serwera: length(body::text) < 2000. Postgres dopisuje spację po każdym „:” i „,”,
+// więc liczymy je z zapasem (wcześniej duże paczki po cichu przepadały). Za długa fiszka idzie w kawałkach.
+var SHARE_MAX = 1800, jbLen = j => j.length + (j.match(/[:,]/g) || []).length;
+function shareBundles(notes) {   // → [{ ids, body }]
+  const out = []; let cur = [], ids = [], size = 0;
+  const flush = () => { if (cur.length) out.push({ ids, body: { notes: cur } }); cur = []; ids = []; size = 0; };
   for (const n of notes) {
-    const j = JSON.stringify(shareNote(n)); if (j.length > 1700) continue;
-    if (size + j.length > 1700 && cur.length) { out.push(cur); cur = []; size = 0; }
-    cur.push(shareNote(n)); size += j.length + 1;
+    const x = shareNote(n), j = JSON.stringify(x), l = jbLen(j) + 2;
+    if (l > SHARE_MAX) { flush();
+      const pid = 'p' + uid(), parts = []; let s = '', sl = 0;
+      for (const ch of j) { const k = JSON.stringify(ch).length - 2 + (/[:,]/.test(ch) ? 1 : 0); if (sl + k > SHARE_MAX - 150) { parts.push(s); s = ''; sl = 0; } s += ch; sl += k; } parts.push(s);
+      if (parts.length > 60) { console.warn('fiszka za długa do wspólnej talii', n.id); continue; }
+      parts.forEach((p, i) => out.push({ ids: i === parts.length - 1 ? [n.id] : [], body: { part: { id: pid, i, n: parts.length, s: p } } })); continue; }
+    if (size + l > SHARE_MAX) flush();
+    cur.push(x); ids.push(n.id); size += l;
   }
-  if (cur.length) out.push(cur);
-  return out;
+  flush(); return out;
 }
 var friendIds = () => new Set((CLOUD_FRIENDS || []).map(f => f.id));
 async function sendTo(uids, body) { for (const u of uids) if (u !== myId()) await sendMsg(u, 'text', body); }
 
 // ---------- wysyłanie zmian (po zapisie, z opóźnieniem)
-var shareTimer = null, sharePushing = false;
-on('save', () => { if (!sharedDecks().length) return; clearTimeout(shareTimer); shareTimer = setTimeout(sharePush, 4000); });
+// Serwer przyjmuje 30 wiadomości na minutę. Wysyłamy w tym tempie, a fiszkę oznaczamy jako wysłaną dopiero,
+// gdy naprawdę dotarła – po błędzie albo zamknięciu aplikacji reszta dosyła się później.
+var shareTimer = null, sharePushing = false, SH_SENT = [];
+var shareSoon = ms => { clearTimeout(shareTimer); shareTimer = setTimeout(sharePush, ms); };
+on('save', () => { if (sharedDecks().length && !sharePushing) shareSoon(4000); });
+async function shareSend(u, body) {
+  const now = Date.now(); SH_SENT = SH_SENT.filter(t => now - t < 65e3);
+  if (SH_SENT.length >= 24) throw Object.assign(new Error('tempo'), { wait: 66e3 - (now - SH_SENT[0]) });   // zapas na zwykłe wiadomości
+  SH_SENT.push(now);
+  const r = await SB.from('messages').insert({ from_id: myId(), to_id: u, kind: 'text', body });
+  if (!r.error) return;
+  if (/row-level|policy|blocked/i.test(r.error.message)) throw Object.assign(new Error(r.error.message), { skip: true });   // już nie znajomy / zablokował
+  throw new Error(r.error.message);
+}
 async function sharePush() {
-  if (sharePushing || !cloudOn()) return; sharePushing = true;
+  if (sharePushing || !cloudOn()) return; sharePushing = true; let again = 0;
   try {
     const fr = friendIds();
     for (const d of sharedDecks()) {
-      const sh = d.share, to = (sh.members || []).filter(u => u !== myId() && fr.has(u)); if (!to.length) continue;
-      sh.sent = sh.sent || {};
-      const notes = S.notes.filter(n => n.deckId === d.id);
-      const changed = notes.filter(n => (n.mod || n.created || 0) > (sh.sent[n.id] || 0));
-      const ids = new Set(notes.map(n => n.id)), gone = Object.keys(sh.sent).filter(id => !ids.has(id));
-      if (!changed.length && !gone.length) continue;
-      await imgPublish(noteImgIds(changed));
-      for (const b of shareBundles(changed)) await sendTo(to, { sd: sh.id, notes: b });
-      if (gone.length) await sendTo(to, { sd: sh.id, del: gone.slice(0, 120) });
-      changed.forEach(n => { sh.sent[n.id] = n.mod || n.created || Date.now(); }); gone.forEach(id => delete sh.sent[id]);
-      touch(d);
+      const sh = d.share, dead = new Set(), to = (sh.members || []).filter(u => u !== myId() && fr.has(u)); if (!to.length) continue;
+      sh.sent = sh.sent || {}; const todo = sh.todo = sh.todo || {};
+      const send = async (us, body) => { for (const u of us) { if (dead.has(u)) continue; try { await shareSend(u, body); } catch (e) { if (!e.skip) throw e; dead.add(u); } } };
+      const notes = S.notes.filter(n => n.deckId === d.id), byId = new Map(notes.map(n => [n.id, n]));
+      // nowi członkowie: cała talia (kolejka zapisana w talii – przetrwa zamknięcie aplikacji)
+      for (const u of Object.keys(todo)) {
+        if (!to.includes(u)) { if (!(sh.members || []).includes(u)) delete todo[u]; continue; }
+        const ns = todo[u].map(id => byId.get(id)).filter(Boolean); await imgPublish(noteImgIds(ns));
+        for (const b of shareBundles(ns)) { await send([u], { sd: sh.id, ...b.body }); if (b.ids.length) { const done = new Set(b.ids); todo[u] = todo[u].filter(id => !done.has(id)); } }
+        delete todo[u];
+      }
+      const mod = n => n.mod || n.created || 0, changed = notes.filter(n => mod(n) > (sh.sent[n.id] || 0)), was = new Map(changed.map(n => [n.id, mod(n)]));
+      const gone = Object.keys(sh.sent).filter(id => !byId.has(id));
+      if (changed.length) await imgPublish(noteImgIds(changed));
+      for (const b of shareBundles(changed)) { await send(to, { sd: sh.id, ...b.body }); b.ids.forEach(id => { sh.sent[id] = was.get(id); }); }
+      for (let i = 0; i < gone.length; i += 40) { const part = gone.slice(i, i + 40); await send(to, { sd: sh.id, del: part }); part.forEach(id => delete sh.sent[id]); }
+      if (changed.length || gone.length) touch(d);
     }
-    DB.set('state', S);
-  } catch (e) { console.warn('share push', e); } finally { sharePushing = false; }
+  } catch (e) { console.warn('share push', e); again = e.wait || 60e3; }
+  finally { sharePushing = false; DB.set('state', S); if (again) shareSoon(Math.max(3000, again)); }
 }
 
 // ---------- odbiór (wywoływane po każdym wczytaniu wiadomości)
@@ -10252,7 +10338,12 @@ function shareApply(m) {
   // 🔒 zmiany tylko od członków talii; listę członków poszerza tylko właściciel
   if (!(sh.members || []).includes(m.from_id)) return false;
   if (b.members && m.from_id === sh.owner) sh.members = [...new Set([...(sh.members || []), ...b.members])].slice(0, 50);
-  for (const x of b.notes || []) {
+  let notes = b.notes || [];
+  if (b.part && typeof MSGS !== 'undefined') {   // długa fiszka w kawałkach: składamy, gdy są wszystkie
+    const ps = MSGS.filter(x => x.from_id === m.from_id && x.body?.sd === b.sd && x.body.part?.id === b.part.id).map(x => x.body.part), by = new Map(ps.map(p => [p.i, p.s]));
+    if (by.size === b.part.n) try { notes = [sNote(JSON.parse(Array.from({ length: b.part.n }, (_, i) => by.get(i)).join('')))].filter(Boolean); } catch { notes = []; }
+  }
+  for (const x of notes) {
     if (!x?.id || (S.tomb[x.id] && S.tomb[x.id] >= (x.mod || 0))) continue;
     let n = noteById(x.id);
     if (n && n.deckId !== d.id) continue;      // nie pozwalamy „przejąć” fiszki z innej talii
@@ -10261,11 +10352,13 @@ function shareApply(m) {
     n.mod = x.mod || Date.now(); syncCards(n); sh.sent[n.id] = n.mod;
   }
   for (const id of b.del || []) { const n = noteById(id); if (n && n.deckId === d.id) deleteNote(n, true); delete sh.sent[id]; }
-  if ((b.notes || []).some(x => x.imageId || x.backImageId)) setTimeout(() => imgFetchMissing().catch(() => {}), 500);
+  if (notes.some(x => x.imageId || x.backImageId)) setTimeout(() => imgFetchMissing().catch(() => {}), 500);
   return true;
 }
+var SHARE_WOKEN = false;
 function shareScan() {
   if (typeof MSGS === 'undefined' || !cloudOn()) return;
+  if (!SHARE_WOKEN) { SHARE_WOKEN = true; if (sharedDecks().length) shareSoon(5000); }   // zalogowano – doślij, co czekało
   const me = myId(); let changed = false;
   for (const d of sharedDecks()) {   // każda wspólna talia ma własny „przeczytane do”
     const sh = d.share, last = +(sh.lastIn || 0);
@@ -10287,17 +10380,15 @@ async function shareInvite(d, fid) {
   if (!d.share) { d.share = { id: 'sd' + uid(), owner: myId(), members: [myId()], sent: {} }; }
   const sh = d.share;
   if (sh.members.includes(fid)) return toast('Ten znajomy już jest w tej talii');
-  sh.members = [...sh.members, fid]; touch(d); save();
   const f = (CLOUD_FRIENDS || []).find(x => x.id === fid);
-  await sendMsg(fid, 'text', { sdi: { id: sh.id, name: d.name, owner: sh.owner, members: sh.members }, text: `👥 Zapraszam Cię do wspólnej talii „${d.name}”` });
-  // nowa osoba dostaje od razu wszystkie fiszki
-  const notes = S.notes.filter(n => n.deckId === d.id && n.type !== 'occl');
-  await imgPublish(noteImgIds(notes));
-  for (const b of shareBundles(notes)) await sendMsg(fid, 'text', { sd: sh.id, notes: b });
-  notes.forEach(n => { sh.sent[n.id] = Math.max(sh.sent[n.id] || 0, n.mod || n.created || 0); });
+  const members = [...sh.members, fid];
+  if (!await sendMsg(fid, 'text', { sdi: { id: sh.id, name: d.name.slice(0, 60), owner: sh.owner, members }, text: `👥 Zapraszam Cię do wspólnej talii „${d.name}”` })) return;   // nie wysłało się – nikogo nie dopisujemy
+  // nowa osoba dostaje wszystkie fiszki (także obrazy z lukami) – kolejka w tle, w tempie, które przyjmuje serwer
+  sh.members = members; const ids = S.notes.filter(n => n.deckId === d.id).map(n => n.id); (sh.todo = sh.todo || {})[fid] = ids; touch(d); save();
   // pozostali członkowie dowiadują się o nowej osobie
   await sendTo(sh.members.filter(u => u !== fid && friendIds().has(u)), { sd: sh.id, members: sh.members });
-  touch(d); save(); toast(`👥 Zaproszono ${f?.nick || 'znajomego'} do „${d.name}”`); render();
+  shareSoon(200);
+  touch(d); save(); toast(`👥 Zaproszono ${f?.nick || 'znajomego'} – fiszki (${ids.length}) wysyłają się w tle`, 3500); render();
 }
 function shareAccept(m) {
   const inv = m.body?.sdi; if (!inv?.id) return;
@@ -10315,7 +10406,8 @@ function shareCardHTML(d) {
   const names = (sh?.members || []).map(u => u === myId() ? 'Ty' : fr.find(f => f.id === u)?.nick || 'znajomy');
   const can = fr.filter(f => !(sh?.members || []).includes(f.id));
   return `<details class="share-box"${sh ? ' open' : ''}><summary>👥 ${sh ? `Wspólna talia · ${names.length} os.` : 'Zrób z tego wspólną talię'}</summary>
-    ${sh ? `<p class="small" style="margin:6px 0">Razem: <b>${names.map(esc).join(', ')}</b>. Nowe i zmienione fiszki trafiają do wszystkich (bez zdjęć), a każdy ma własny postęp nauki.</p>` : '<p class="small muted" style="margin:6px 0">Zaproś znajomych – wszyscy dodajecie fiszki do tej talii na kolokwium, a każdy uczy się po swojemu.</p>'}
+    ${sh ? `<p class="small" style="margin:6px 0">Razem: <b>${names.map(esc).join(', ')}</b>. Nowe i zmienione fiszki trafiają do wszystkich (także zdjęcia), a każdy ma własny postęp nauki.</p>` : '<p class="small muted" style="margin:6px 0">Zaproś znajomych – wszyscy dodajecie fiszki do tej talii na kolokwium, a każdy uczy się po swojemu.</p>'}
+    ${(() => { const left = Object.values(sh?.todo || {}).reduce((a, x) => a + x.length, 0); return left ? `<p class="small muted" style="margin:0 0 6px">📨 Wysyłam jeszcze ${left} ${plural(left, 'fiszkę', 'fiszki', 'fiszek')}…</p>` : ''; })()}
     ${can.length ? `<div class="row nowrap"><select id="share-fid" class="grow">${can.map(f => `<option value="${f.id}">${esc(f.nick || 'Znajomy')}</option>`).join('')}</select><button class="sm primary" data-act="share-invite" data-id="${d.id}">Zaproś</button></div>`
       : `<p class="small muted" style="margin:0">${fr.length ? 'Wszyscy znajomi już są w tej talii.' : 'Dodaj znajomych w rankingu, żeby ich zaprosić.'}</p>`}
     ${sh ? `<button class="sm ghost" data-act="share-leave" data-id="${d.id}" style="margin-top:6px">Opuść wspólną talię (fiszki zostaną u Ciebie)</button>` : ''}</details>`;
@@ -10327,9 +10419,13 @@ Object.assign(ACTIONS, {
 });
 
 // 🖼️ jednorazowo: fiszki z obrazkami i obrazy z lukami wysłane wcześniej bez zdjęć idą do członków ponownie
-on('start', () => { if (S.stats.shareImgV === 1) return; S.stats.shareImgV = 1;
-  for (const d of sharedDecks()) { const sh = d.share; if (!sh.sent) continue; for (const n of S.notes) if (n.deckId === d.id && (n.imageId || n.backImageId || n.type === 'occl')) delete sh.sent[n.id]; }
+on('start', () => { if (S.stats.shareImgV === 2) return; S.stats.shareImgV = 2;
+  // v410: wcześniej część fiszek (obrazki, duże paczki) nie docierała – założyciel talii wysyła wszystko jeszcze raz (powtórki odbiorca pomija)
+  for (const d of sharedDecks()) { const sh = d.share; if (sh.sent) for (const n of S.notes) if (n.deckId === d.id && (sh.owner === myId() || n.imageId || n.backImageId || n.type === 'occl')) delete sh.sent[n.id]; }
   save(); });
+
+// niedokończona wysyłka z poprzedniego uruchomienia
+on('start', () => { if (sharedDecks().length) shareSoon(15e3); });
 ;
 
 /* ===== creatures.js ===== */
@@ -12809,7 +12905,7 @@ Object.assign(ACTIONS, {
   'coop-shared': el => { COOP_SHARED = el.dataset.v === '1'; if (COOP_SHARED && !deckById(COOP_SRC)) COOP_SRC = (S.decks.find(d => S.cards.some(c => c.deckId === d.id)) || {}).id || ''; if (!COOP_SHARED && !deckById(COOP_SRC)) COOP_SRC = 'all'; if (COOP?.host) coopBeat(); render(); },
   'coop-save-set': () => { const L = COOP_LASTSET; if (!L) return; importPack({ deck: L.name, subject: '', reverse: false, items: L.cards.filter(x => x.o !== 'r').map(x => ({ front: x.q, back: x.a, hint: '' })), bad: 0 }); COOP_LASTSET = null; },
   'coop-leave': () => { coopLeave(); go('#/coop'); render(); },
-  'coop-share': el => { const link = el.dataset.link, txt = `Chodź bić hydrę w Fiszkach! Kod lobby: ${COOP.code}`; if (navigator.share) navigator.share({ title: 'Fiszki – lobby', text: txt, url: link }).catch(() => {}); else { navigator.clipboard?.writeText(`${txt} ${link}`); toast('📋 Skopiowano zaproszenie'); } },
+  'coop-share': el => { const link = el.dataset.link, txt = `Chodź bić hydrę w Fiszkach! Kod lobby: ${COOP.code}`; shareLink({ title: 'Fiszki – lobby', text: txt, url: link }); },
 });
 HUB_OF.coop = 'arena';
 // pasek sekcji Przygody nad lobby
@@ -14165,24 +14261,27 @@ var REM = [
 ];
 var REM_GHOST_MIN = 10, REM_EXAM = [7, 3, 1];
 var remSt = () => (S.stats.rem = S.stats.rem || {});
-var remDue = d => S.cards.filter(c => c.deckId === d.id && !c.sus && c.srs.state !== 'new' && c.srs.due <= Date.now() && fightable(c));
+var remDue = d => dataMemo('remDue:' + d.id, () => { const now = Date.now(); return S.cards.filter(c => c.deckId === d.id && !c.sus && c.srs.state !== 'new' && c.srs.due <= now && fightable(c)); }).slice();
 // 👻 wzrost: dni od najstarszej zaległości → bardzo szybko rośnie (3 dni ≈ ×2,3 · 7 dni ≈ ×5 · max ×8)
 var remAge = cs => cs.length ? Math.max(0, Math.floor((Date.now() - Math.min(...cs.map(c => c.srs.due))) / DAY)) : 0;
 var remGrow = days => Math.min(8, 1 + .3 * days + .04 * days * days);
 var remLast = () => logMemo('remLast', () => { const m = {}; for (const l of S.log) if (!m[l.c] || l.t > m[l.c]) m[l.c] = l.t; return m; });
 var remMiss = () => logMemo('remMiss', () => { const m = {}, since = Date.now() - 21 * DAY; for (const l of S.log) if (l.t >= since && l.g === 1) m[l.c] = (m[l.c] || 0) + 1; return m; });
-function remDailyDeck() {
-  let best = null, bn = 0;
-  for (const d of S.decks) { if (d.paused) continue; const n = remDue(d).length * 3 + S.cards.filter(c => c.deckId === d.id && (c.srs.lapses || 0) > 0).length; if (n > bn && S.cards.filter(c => c.deckId === d.id && c.srs.state !== 'new' && fightable(c)).length >= 5) { bn = n; best = d; } }
+// ⚡ jedno przejście po kartach (wcześniej trzy przejścia na każdą talię, dla każdego węzła ścieżki)
+var remDailyDeck = () => dataMemo('remDaily', () => {
+  const now = Date.now(), m = {}; let best = null, bn = 0;
+  for (const c of S.cards) { const x = m[c.deckId] = m[c.deckId] || { due: 0, lap: 0, seen: 0 }; if ((c.srs.lapses || 0) > 0) x.lap++;
+    if (c.srs.state === 'new' || !fightable(c)) continue; x.seen++; if (!c.sus && c.srs.due <= now) x.due++; }
+  for (const d of S.decks) { const x = m[d.id]; if (d.paused || !x || x.seen < 5) continue; const n = x.due * 3 + x.lap; if (n > bn) { bn = n; best = d; } }
   return best;
-}
+});
 function remCards(t, d) {
   const now = Date.now(), base = S.cards.filter(c => c.deckId === d.id && !c.sus && fightable(c));
   if (t === 0) return remDue(d).sort((a, b) => a.srs.due - b.srs.due);
   if (t === 1) { const ms = remMiss(); return base.filter(c => (c.srs.lapses || 0) > 0 || ms[c.id]).sort((a, b) => ((b.srs.lapses || 0) + 2 * (ms[b.id] || 0)) - ((a.srs.lapses || 0) + 2 * (ms[a.id] || 0))); }
   if (t === 2) return shuffle(base.filter(c => c.srs.state !== 'new'));
   if (t === 3) { const L = remLast(); return base.filter(c => c.srs.ivl >= 21 && now - (L[c.id] || 0) >= 14 * DAY).sort((a, b) => (remLast()[a.id] || 0) - (remLast()[b.id] || 0)); }
-  const due = remDue(d), rest = base.filter(c => c.srs.state !== 'new' && !due.includes(c)).sort((a, b) => (b.srs.lapses || 0) - (a.srs.lapses || 0));
+  const due = remDue(d), ds = new Set(due), rest = base.filter(c => c.srs.state !== 'new' && !ds.has(c)).sort((a, b) => (b.srs.lapses || 0) - (a.srs.lapses || 0));
   return [...due, ...rest];
 }
 // stan dostępności: { ok, why, info, len, diff, grow }
@@ -14315,8 +14414,7 @@ function grpEnsure(d) {
 }
 async function grpShare(d) {
   grpEnsure(d); const url = grpLink(d), text = `👥 Ucz się ze mną fiszek „${d.name.replace(/^👥\s*/, '')}” w Fiszkach – zobaczymy, kto szybciej opanuje!`;
-  if (navigator.share) return navigator.share({ title: 'Fiszki – wspólna nauka', text, url }).catch(() => {});
-  try { await navigator.clipboard.writeText(url); toast('🔗 Link skopiowany – wyślij go znajomemu'); } catch { prompt('Skopiuj link:', url); }
+  return shareLink({ title: 'Fiszki – wspólna nauka', text, url, msg: '🔗 Skopiowano – wyślij znajomemu' });
 }
 // ktoś otworzył link: dodaj zapraszającego do znajomych i poproś o talię
 async function grpJoin(shid, code, name) {
@@ -14590,7 +14688,8 @@ document.addEventListener('change', e => { if (e.target.id === 'set-ret') { S.se
 
 var PACK_IMG_RE = /\[\s*obraz\s*:\s*([^\]]+)\]/gi, PACK_IMG_OK = /^(assets\/[\w\-\/.]+\.(webp|png|jpe?g)|shared:[A-Za-z0-9_:.-]{1,80})$/i;
 // pobiera obrazek pakietu (ta sama strona) i zapisuje go jak zdjęcie fiszki
-async function packImage(src) { if (src.startsWith('shared:')) { const id = src.slice(7); if (!IMG[id] && typeof imgFetchShared === 'function') await imgFetchShared([id]); return IMG[id] ? putImage(IMG[id]) : null; }
+async function packImage(src, imgs) { if (imgs && src.startsWith('shared:') && okImgData(imgs[src.slice(7)])) return putImage(imgs[src.slice(7)]);   // plik z talią: obrazki w środku
+  if (src.startsWith('shared:')) { const id = src.slice(7); if (!IMG[id] && typeof imgFetchShared === 'function') await imgFetchShared([id]); return IMG[id] ? putImage(IMG[id]) : null; }
   try { const r = await fetch(src); if (!r.ok) return null; const b = await r.blob();
   const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); return await putImage(url); } catch { return null; } }
 function parsePack(text) {
@@ -14603,7 +14702,7 @@ function parsePack(text) {
     const tc = line.match(/^#\s*tags\s+column\s*:\s*(\d+)/i); if (tc) { out.tagCol = +tc[1] - 1; continue; }
     if (line.startsWith('#')) continue;
     line = line.replace(/^(\d+[.)]|[-•*])\s+/, '');
-    if (/\{\{c\d+::/.test(line)) { out.items.push({ cloze: line.slice(0, 4000) }); continue; }
+    if (/\{\{c\d+::/.test(line)) { out.items.push({ cloze: line.replace(/\\n/g, '\n').slice(0, 4000) }); continue; }
     // 🖼️ obraz z lukami (image occlusion): [luki: assets/…/plik.webp | tytuł] x,y,w,h=etykieta; … (x,y,w,h w % obrazka)
     const oc = line.match(/^\[\s*luki\s*:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]\s*(.+)$/i);
     if (oc) { const src = oc[1].trim(); if (!PACK_IMG_OK.test(src)) { out.bad++; continue; }
@@ -14621,7 +14720,8 @@ function parsePack(text) {
     const takeImg = t => { let src = ''; t = t.replace(PACK_IMG_RE, (m, u) => { if (!src && PACK_IMG_OK.test(u.trim())) src = u.trim(); return ''; }).trim(); return [t, src]; };
     const [front, img] = takeImg(parts[0].trim()), [back, bimg] = takeImg(parts[1].trim());
     if (!front && !img) { out.bad++; continue; }
-    out.items.push({ front: front.slice(0, 2000), back: back.replace(/\\n/g, '\n').slice(0, 2000), hint, ...(tag ? { tag } : {}), ...(wrong ? { wrong } : {}), ...(img ? { img } : {}), ...(bimg ? { bimg } : {}) });
+    const nl = t => t.replace(/\\n/g, '\n');
+    out.items.push({ front: nl(front).slice(0, 2000), back: nl(back).slice(0, 2000), hint: nl(hint), ...(tag ? { tag } : {}), ...(wrong ? { wrong } : {}), ...(img ? { img } : {}), ...(bimg ? { bimg } : {}) });
   }
   // skopiowana lista ze strony Quizletu: pojęcie i definicja w kolejnych liniach, bez separatora
   const QL_NOISE = /^(pojęcia w tym zestawie|terms in this set|\d+\s*\/\s*\d+|ucz się|fiszki|test|dopasowania|zagraj|udostępnij|zapisz|flashcards|learn|match|share|save)\b/i;
@@ -14629,31 +14729,102 @@ function parsePack(text) {
   if (!out.items.length && loose.length >= 2) { for (let i = 0; i + 1 < loose.length; i += 2) out.items.push({ front: loose[i].slice(0, 2000), back: loose[i + 1].slice(0, 2000), hint: '' }); out.paired = true; out.bad = loose.length % 2; }
   return out;
 }
-function importPack(P) {
-  if (!P.items.length) return toast('Brak fiszek do zaimportowania');
-  const name = P.deck || 'Nowa talia';
-  const d = S.decks.find(x => x.name.trim().toLowerCase() === name.toLowerCase()) || newDeck(name);
-  if (P.subject && !d.subject) { d.subject = P.subject; touch(d); }
-  const have = new Set(S.notes.filter(n => n.deckId === d.id).map(n => (String((n.type === 'cloze' ? n.text : n.front) || '').trim() + (n.imgSrc ? ' ' + n.imgSrc : '')).toLowerCase()));
-  const imgJobs = [];
-  let n = 0, skip = 0;
-  for (const x of P.items) {
-    if (x.occl) { const k = ('occl ' + x.occl.src + ' ' + x.occl.title).toLowerCase();
-      if (S.notes.some(n => n.deckId === d.id && n.type === 'occl' && ('occl ' + (n.imgSrc || '') + ' ' + (n.title || '')).toLowerCase() === k)) { skip++; continue; }
-      const note = addNote({ deckId: d.id, created: Date.now() + n, type: 'occl', imageId: null, imgSrc: x.occl.src, boxes: x.occl.boxes, title: x.occl.title, hideAll: true, hint: '', extra: '', style: 'box' });
-      imgJobs.push([note, x.occl.src, null]); n++; continue; }
-    const key = ((x.cloze || x.front).trim() + (x.img ? ' ' + x.img : '')).toLowerCase(); if (have.has(key)) { skip++; continue; } have.add(key);
-    const created = Date.now() + n;
-    if (x.cloze) addNote({ deckId: d.id, created, type: 'cloze', text: x.cloze, extra: '', hint: '' });
-    else { const note = addNote({ deckId: d.id, created, type: 'basic', front: x.front, back: x.back, hint: x.hint, extra: x.tag || '', ...(x.wrong ? { wrong: x.wrong } : {}), reverse: P.reverse, ...(x.img ? { imgSrc: x.img } : {}) });
-      if (x.img || x.bimg) imgJobs.push([note, x.img, x.bimg]); }
-    n++;
+// ---------- talia ↔ JSON (link i plik): bez strat – dodatkowe pola, kierunki, znaki „|”, nowe linie, style obrazów
+var noteImgRef = (id, src) => src && PACK_IMG_OK.test(src) && !src.startsWith('shared:') ? src : id && IMG[id] ? 'shared:' + id : src && PACK_IMG_OK.test(src) ? src : '';
+function noteItem(n) {
+  const img = noteImgRef(n.imageId, n.imgSrc), bimg = noteImgRef(n.backImageId, n.bimgSrc), com = { ...(n.hint ? { hint: n.hint } : {}), ...(n.extra ? { tag: n.extra } : {}) };
+  if (n.type === 'cloze') return { cloze: n.text, ...com };
+  if (n.type === 'occl') return img && n.boxes?.length ? { occl: { src: img, title: n.title || '', boxes: n.boxes, hideAll: n.hideAll !== false, style: n.style || 'box' }, ...com } : null;
+  if (!n.front && !img && !n.back && !bimg) return null;
+  return { front: n.front || '', back: n.back || '', ...com, ...(n.wrong ? { wrong: n.wrong } : {}), ...(img ? { img } : {}), ...(bimg ? { bimg } : {}), ...(n.reverse ? { reverse: 1 } : {}), ...(n.revOnly ? { revOnly: 1 } : {}) };
+}
+var deckNotes = d => S.notes.filter(n => n.deckId === d.id).sort((a, b) => a.created - b.created);
+var cleanDeckName = d => d.name.replace(/^(👥|🏫)\s*/, '');
+// notes podane = tylko wybrane fiszki (wtedy bez „src” – to nie jest aktualizacja całej talii)
+function deckPackJSON(d, notes) {
+  return JSON.stringify({ fiszki: 2, ...(notes ? {} : { src: d.id }), deck: (cleanDeckName(d) + (notes ? ' – wybrane' : '')).slice(0, 80), subject: d.subject || '', items: (notes || deckNotes(d)).map(noteItem).filter(Boolean) });
+}
+function parsePackJSON(t) {
+  let j; try { j = JSON.parse(t); } catch { return null; } if (!j || !j.fiszki || !Array.isArray(j.items)) return null;
+  const st = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', im = v => typeof v === 'string' && PACK_IMG_OK.test(v) ? v : '';
+  const items = j.items.slice(0, 20000).map(x => {
+    if (!x || typeof x !== 'object') return null;
+    const com = { hint: st(x.hint, 1000), tag: st(x.tag, 2000) };
+    if (x.cloze) return { cloze: st(x.cloze, 4000), ...com };
+    if (x.occl) { const o = x.occl, src = im(o.src), boxes = sArr(o.boxes, 80, sBox).filter(Boolean); return src && boxes.length ? { occl: { src, title: st(o.title, 200), boxes, hideAll: o.hideAll !== false, style: o.style === 'pin' ? 'pin' : 'box' }, ...com } : null; }
+    const r = { front: st(x.front, 4000), back: st(x.back, 4000), ...com, ...(x.wrong ? { wrong: st(x.wrong, 600) } : {}), ...(im(x.img) ? { img: x.img } : {}), ...(im(x.bimg) ? { bimg: x.bimg } : {}), ...(x.reverse ? { reverse: true } : {}), ...(x.revOnly ? { revOnly: true } : {}) };
+    return r.front || r.img || r.back || r.bimg ? r : null;
+  }).filter(Boolean);
+  return { deck: st(j.deck, 80), subject: st(j.subject, 40), src: okId(j.src) ? j.src : '', reverse: false, items, bad: j.items.length - items.length, loose: [], imgs: j.imgs && typeof j.imgs === 'object' ? j.imgs : null };
+}
+var parseAnyPack = t => String(t || '').trimStart().startsWith('{') && parsePackJSON(t) || parsePack(t);
+// ---------- porównanie z talią, którą już masz: klucz = pytanie + obrazek
+var packKey = (front, img) => (String(front || '').replace(/\\n/g, '\n').trim() + (img ? ' ' + img : '')).toLowerCase();
+var itemKey = x => x.occl ? packKey('occl ' + x.occl.title, x.occl.src) : packKey(x.cloze || x.front, x.img);
+var noteKeys = n => { const t = n.type === 'occl' ? 'occl ' + (n.title || '') : n.type === 'cloze' ? n.text : n.front; return [packKey(t, n.imgSrc), ...(n.imageId ? [packKey(t, 'shared:' + n.imageId)] : []), ...(n.type === 'occl' ? [] : [packKey(t)])]; };
+function packDiff(P, d) {
+  const by = new Map(); for (const x of P.items) if (!by.has(itemKey(x))) by.set(itemKey(x), x);
+  const used = new Set(), pairs = [], stale = [];
+  for (const n of S.notes) { if (n.deckId !== d.id) continue; const k = noteKeys(n).find(k => by.has(k)); if (k === undefined) { stale.push(n); continue; } if (!used.has(k)) pairs.push([n, by.get(k)]); used.add(k); }
+  const changed = pairs.filter(([n, x]) => n.type === 'basic' && !x.cloze && !x.occl && (x.back !== n.back || (x.wrong || '') !== (n.wrong || '')));
+  return { stale, changed, fresh: [...by].filter(([k]) => !used.has(k)).map(([, x]) => x) };
+}
+function addPackItems(P, d, items) {
+  const jobs = [], t0 = Date.now(); let i = 0;
+  for (const x of items) {
+    const base = { deckId: d.id, created: t0 + i++, hint: x.hint || '', extra: x.tag || '' };
+    if (x.occl) { const o = x.occl; jobs.push([addNote({ ...base, type: 'occl', imageId: null, imgSrc: o.src, boxes: o.boxes.map(b => ({ ...b })), title: o.title, hideAll: o.hideAll !== false, style: o.style || 'box' }), o.src, null]); continue; }
+    if (x.cloze) { addNote({ ...base, type: 'cloze', text: x.cloze }); continue; }
+    const n = addNote({ ...base, type: 'basic', front: x.front, back: x.back, ...(x.wrong ? { wrong: x.wrong } : {}), reverse: !!(x.reverse || P.reverse), ...(x.revOnly ? { revOnly: true } : {}), ...(x.img ? { imgSrc: x.img } : {}), ...(x.bimg ? { bimgSrc: x.bimg } : {}) });
+    if (x.img || x.bimg) jobs.push([n, x.img, x.bimg]);
   }
-  save(); emit('cardsAdded', n); IMPORT_TXT = '';
-  if (imgJobs.length) (async () => { for (const [note, a, b] of imgJobs) { if (a) note.imageId = await packImage(a); if (b) note.backImageId = await packImage(b); touch(note); }
-    save(); render(); })();
-  toast(`📥 Dodano ${n} ${plural(n, 'fiszkę', 'fiszki', 'fiszek')} do „${d.name}”${skip ? ` · pominięto ${skip} powtórzonych` : ''}`, 4500);
-  go('#/deck/' + d.id);
+  if (jobs.length) packImages(jobs, P.imgs);
+  return i;
+}
+async function packImages(jobs, imgs) {
+  let bad = 0; const memo = {}, get = src => memo[src] = memo[src] || packImage(src, imgs);   // ten sam obrazek w wielu fiszkach – pobierany raz
+  for (let i = 0; i < jobs.length; i += 6) await Promise.all(jobs.slice(i, i + 6).map(async ([n, a, b]) => {
+    const [x, y] = await Promise.all([a ? get(a) : null, b ? get(b) : null]); if (x) n.imageId = x; if (y) n.backImageId = y; if ((a && !x) || (b && !y)) bad++; if (x || y) touch(n); }));
+  save(); render(); if (bad) toast(`🖼️ ${bad} ${plural(bad, 'obrazek', 'obrazki', 'obrazków')} nie pobrało się – spróbuję ponownie przy następnym uruchomieniu`, 4500);
+}
+// obrazki, które nie pobrały się przy imporcie (np. brak internetu) – ponawiamy przy starcie
+on('start', () => setTimeout(() => { if (navigator.onLine === false) return;
+  const jobs = S.notes.filter(n => (n.imgSrc && !n.imageId) || (n.bimgSrc && !n.backImageId)).filter(n => cloudOn() || ![n.imgSrc, n.bimgSrc].some(x => x?.startsWith('shared:'))).slice(0, 60)
+    .map(n => [n, n.imgSrc && !n.imageId ? n.imgSrc : null, n.bimgSrc && !n.backImageId ? n.bimgSrc : null]);
+  if (jobs.length) packImages(jobs); }, 9000));
+var freeDeckName = name => { const has = x => S.decks.some(d => d.name.trim().toLowerCase() === x.toLowerCase()); if (!has(name)) return name; let i = 2; while (has(`${name} (${i})`)) i++; return `${name} (${i})`; };
+// Import pakietu. Zwraca talię (albo null, gdy anulowano). P.linked = talia od kogoś z linku / pliku:
+// przypadkowo taka sama nazwa nie może nadpisać Twojej talii – wtedy domyślnie powstaje osobna.
+async function importPack(P) {
+  if (!P?.items?.length) { toast('Brak fiszek do zaimportowania'); return null; }
+  const name = P.deck || 'Nowa talia', same = P.src && (S.decks.find(x => x.from === P.src) || deckById(P.src));
+  let d = same || S.decks.find(x => x.name.trim().toLowerCase() === name.toLowerCase()), how = 'add', D = null;
+  if (d && S.notes.some(n => n.deckId === d.id)) {
+    D = packDiff(P, d);
+    const f = (n, a, b, c) => `${n} ${plural(n, a, b, c)}`;
+    if (!D.stale.length && !D.changed.length && !D.fresh.length) { toast(`✓ Masz już tę talię – „${d.name}” jest aktualna`, 3500); IMPORT_TXT = ''; go('#/deck/' + d.id); return d; }
+    const strange = P.linked && !same;
+    if (D.stale.length || D.changed.length || strange) {
+      const upd = ['update', same || !P.linked ? 'Zaktualizuj moją talię' : 'Zastąp moją talię', 'Postęp nauki takich samych fiszek zostaje'], add = ['add', 'Dodaj tylko nowe', `${f(D.fresh.length, 'fiszka', 'fiszki', 'fiszek')} do „${d.name}”`], copy = ['copy', 'Zapisz jako osobną talię', `„${freeDeckName(name)}” – Twoja zostaje bez zmian`];
+      how = await askBox({ icon: '📚', title: `Masz już talię „${d.name}”`, intro: strange ? 'Ta z linku nazywa się tak samo, ale może być zupełnie inna.' : 'Przyszła inna wersja tej talii.',
+        steps: [['➕', `${f(D.fresh.length, 'nowa fiszka', 'nowe fiszki', 'nowych fiszek')}`], ['✏️', `${f(D.changed.length, 'fiszka', 'fiszki', 'fiszek')} z inną odpowiedzią`], ['🗑️', `${f(D.stale.length, 'Twoja fiszka', 'Twoje fiszki', 'Twoich fiszek')} spoza nowej wersji (aktualizacja przeniesie je do kosza)`]],
+        choices: strange ? [copy, add, upd] : [upd, add, copy] });
+      if (!how) return null;
+    }
+  }
+  if (how === 'copy') { d = null; D = null; }
+  if (!d) { d = newDeck(how === 'copy' ? freeDeckName(name) : name); if (P.src && how !== 'copy') d.from = P.src; }
+  if (how === 'copy' && P.src && !S.decks.some(x => x.from === P.src) && !deckById(P.src)) d.from = P.src;
+  if (P.subject && !d.subject) { d.subject = P.subject; touch(d); }
+  if (how === 'update') {
+    D.stale.forEach(n => deleteNote(n));   // do kosza – da się przywrócić
+    for (const [n, x] of D.changed) { n.back = x.back; n.wrong = x.wrong || ''; if (x.hint && !n.hint) n.hint = x.hint; if (x.tag) n.extra = x.tag; touch(n); }
+  }
+  const n = addPackItems(P, d, D ? D.fresh : [...new Map(P.items.map(x => [itemKey(x), x])).values()]), skip = P.items.length - n;
+  save(); if (n) emit('cardsAdded', n); IMPORT_TXT = '';
+  const bits = [n ? `dodano ${n}` : '', how === 'update' && D.changed.length ? `poprawiono ${D.changed.length}` : '', how === 'update' && D.stale.length ? `do kosza ${D.stale.length}` : '', how !== 'update' && skip ? `pominięto ${skip} powtórzonych` : ''].filter(Boolean);
+  toast(`📥 „${d.name}”: ${bits.join(' · ') || 'bez zmian'}`, 4000);
+  go('#/deck/' + d.id); return d;
 }
 var IMPORT_TXT = '', IMPORT_SRC = '';
 // 🔗 talia w linku: pakiet tekstowy skompresowany (deflate) w adresie – działa bez konta i bez serwera; zdjęcia nie wchodzą
@@ -14671,41 +14842,53 @@ function deckPackText(d) {
         return `[luki: ${s0} | ${cl(n.title || '').replace(/[\]|]/g, ' ')}] ` + n.boxes.map(b => `${(b.x * 100).toFixed(1)},${(b.y * 100).toFixed(1)},${(b.w * 100).toFixed(1)},${(b.h * 100).toFixed(1)}=${cl(b.label || '').replace(/;/g, ',')}`).join('; '); }
       return n.type === 'cloze' ? cl(n.text) : (n.front || n.imageId) && n.back ? [(src || im(n.imageId)) + cl(n.front), im(n.backImageId) + cl(n.back), ...(n.hint ? [cl(n.hint)] : []), ...(n.wrong ? ['✗ ' + cl(n.wrong).replace(/\\n/g, '; ')] : [])].join(' | ') : ''; }).filter(Boolean)].join('\n');
 }
-async function deckLink(d) {
-  if (typeof imgPublish === 'function') await imgPublish(noteImgIds(S.notes.filter(n => n.deckId === d.id)));   // 🖼️ obrazki talii – żeby odbiorca je zobaczył
-  const z = await packZip(deckPackText(d)), base = location.origin + location.pathname;
-  // krótki link (#/t/ID) – talia zapisana w bazie; bez konta / stara baza → długi link z całą talią w adresie
-  if (typeof cloudOn === 'function' && cloudOn()) {
-    const key = 'dl:' + d.id, prev = S.stats.deckLinks?.[key];
-    if (prev && prev.z === z.length + z.slice(-16)) return `${base}#/t/${prev.id}`;
+// gotowy link do talii (albo wybranych fiszek) → { url, short, noImg, big }
+async function deckLink(d, notes) {
+  const ns = notes || deckNotes(d), txt = deckPackJSON(d, notes), z = await packZip(txt), base = location.origin + location.pathname, online = typeof cloudOn === 'function' && cloudOn();
+  const imgs = noteImgIds(ns).filter(id => IMG[id] && txt.includes('shared:' + id));
+  // krótki link (#/t/ID) – talia zapisana w bazie; bez konta → długi link z całą talią w adresie
+  if (online && z.length < 790000) {
+    const key = 'dl:' + d.id, prev = S.stats.deckLinks?.[key], h = z.length + '.' + idHash(z);
+    await imgPublish(imgs);   // 🖼️ obrazki – żeby odbiorca je zobaczył
+    const noImg = imgs.filter(id => !S.stats.imgPub?.[id]).length;
+    if (!notes && prev?.z === h) return { url: `${base}#/t/${prev.id}`, short: true, noImg };
     const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', id = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => AB[b % AB.length]).join('');
     try { const r = await SB.from('deck_links').insert({ id, owner: SB_USER.id, name: d.name.slice(0, 80), data: z });
-      if (!r.error) { (S.stats.deckLinks = S.stats.deckLinks || {})[key] = { id, z: z.length + z.slice(-16) }; save(); return `${base}#/t/${id}`; } } catch { /* stara baza */ }
+      if (!r.error) { if (!notes) { (S.stats.deckLinks = S.stats.deckLinks || {})[key] = { id, z: h }; save(); } return { url: `${base}#/t/${id}`, short: true, noImg }; } } catch { /* brak sieci / stara baza */ }
   }
-  return `${base}#/import?d=${z}`;
+  return { url: `${base}#/import?d=${z}`, short: false, noImg: online ? 0 : imgs.length, big: z.length > 6000 };
 }
 // otwarcie linku (krótkiego lub długiego): od razu cała talia u odbiorcy i strona talii gotowa do nauki
-var PACK_DONE = '';
-async function importZip(z) {
-  const t = await packUnzip(z), P = parsePack(t);
-  if (!P.items.length) { IMPORT_TXT = t; return go('#/import'); }
-  importPack(P); const d = S.decks.find(x => x.name.trim().toLowerCase() === (P.deck || 'Nowa talia').toLowerCase());
-  if (d) { celebrate(`📚 Masz talię „${d.name}”!`, `${S.notes.filter(n => n.deckId === d.id).length} fiszek – możesz od razu się uczyć`); location.replace(location.pathname + '#/deck/' + d.id); }
+var PACK_BUSY = '', PACK_ERR = '';
+async function openPack(text, linked = true) {   // wspólne dla linku, pliku i talii czekającej na założenie konta
+  const P = parseAnyPack(text); if (!P.items.length) { toast('W tej talii nie ma fiszek', 3500); return null; }
+  P.linked = linked; const n0 = S.notes.length, d = await importPack(P);
+  if (d && S.notes.length > n0) celebrate(`📚 Masz talię „${d.name}”!`, `${S.notes.filter(n => n.deckId === d.id).length} fiszek – możesz od razu się uczyć`);
+  return d;
 }
+async function importZip(z) {
+  const d = await openPack(await packUnzip(z)); IMPORT_SRC = '';
+  location.replace(location.pathname + (d ? '#/deck/' + d.id : '#/'));
+}
+var packWait = (ic, t, sub, btn = '') => ({ tab: 'home', html: `<div class="card center" style="padding:40px 16px"><div style="font-size:44px">${ic}</div><h2>${t}</h2><p class="muted small">${sub}</p>${btn}</div>` });
 ROUTES.t = parts => {
   const id = (parts[1] || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8);
-  if (id && PACK_DONE !== id) {
-    PACK_DONE = id;
-    const tryGet = async (n = 0) => {
-      if (typeof SB === 'undefined' || !SB) { if (n < 40) return setTimeout(() => tryGet(n + 1), 250); return toast('Brak połączenia z bazą – spróbuj za chwilę', 4000); }
+  if (!id) return packWait('🔗', 'Link jest niepełny', 'Poproś o wysłanie go jeszcze raz.', '<button class="primary" data-go="#/">Na start</button>');
+  if (PACK_ERR.startsWith(id + '|')) return packWait('😕', 'Nie udało się otworzyć talii', esc(PACK_ERR.slice(id.length + 1)), '<div class="row" style="justify-content:center"><button class="primary" data-act="pack-retry">🔄 Spróbuj ponownie</button><button data-go="#/">Na start</button></div>');
+  if (PACK_BUSY !== id) {
+    PACK_BUSY = id;
+    (async () => {
+      for (let i = 0; i < 40 && !(typeof SB !== 'undefined' && SB); i++) await new Promise(r => setTimeout(r, 250));
+      if (typeof SB === 'undefined' || !SB) throw new Error('Brak połączenia z bazą – sprawdź internet.');
       const r = await SB.rpc('get_deck_link', { p_id: id });
-      if (r.error || !r.data) { PACK_DONE = ''; return toast('Nie znaleziono tej talii (link nieaktualny?)', 4500); }
-      importZip(r.data).catch(() => toast('Nie udało się otworzyć talii', 4000));
-    };
-    tryGet();
+      if (r.error) throw new Error('Baza nie odpowiada – sprawdź internet.'); if (!r.data) throw new Error('Nie ma takiej talii – link jest błędny albo został usunięty.');
+      await importZip(r.data).catch(e => { console.warn(e); throw new Error('Dane talii są uszkodzone. Poproś o nowy link.'); });
+    })().catch(e => { PACK_ERR = id + '|' + e.message; }).finally(() => { PACK_BUSY = ''; if (parseRoute().parts[0] === 't') render(); });
   }
-  return { tab: 'home', html: '<div class="card center" style="padding:40px 16px"><div style="font-size:44px">📚</div><h2>Pobieram talię…</h2><p class="muted small">Za chwilę będzie gotowa do nauki.</p></div>' };
+  return packWait('📚', 'Pobieram talię…', 'Za chwilę będzie gotowa do nauki.');
 };
+ACTIONS['pack-retry'] = () => { PACK_ERR = ''; render(); };
+window.addEventListener('hashchange', () => { PACK_ERR = ''; });
 ROUTES.import = (parts, q) => {
   const f = q.get('f') || '', fv = f + '#' + (q.get('v') || '');   // ?v=… wymusza ponowne pobranie (zaktualizowany pakiet)
   if (f && fv !== IMPORT_SRC && /^assets\/imports\/[\w.-]+\.txt$/.test(f)) {
@@ -14714,14 +14897,15 @@ ROUTES.import = (parts, q) => {
       .catch(() => toast('Nie udało się pobrać pakietu – spróbuj za 1–2 min (GitHub publikuje plik)', 5000));
   }
   const dz = q.get('d') || '';
-  if (dz && 'z:' + dz.length + dz.slice(-12) !== IMPORT_SRC) { IMPORT_SRC = 'z:' + dz.length + dz.slice(-12); importZip(dz).catch(() => toast('Ten link do talii jest uszkodzony albo niepełny', 4500)); }
-  const P = parsePack(IMPORT_TXT);
+  if (dz && 'z:' + dz.length + dz.slice(-12) !== IMPORT_SRC) { IMPORT_SRC = 'z:' + dz.length + dz.slice(-12); importZip(dz).catch(() => { toast('Ten link do talii jest niepełny – komunikator mógł go uciąć. Poproś o krótki link albo plik.', 6000); go('#/'); }); return packWait('📚', 'Otwieram talię…', 'Za chwilę będzie gotowa do nauki.'); }
+  if (dz) return packWait('📚', 'Otwieram talię…', 'Za chwilę będzie gotowa do nauki.');
+  const P = parseAnyPack(IMPORT_TXT);
   return { tab: 'add', html: `
   <div class="row nowrap"><button class="iconbtn" data-go="#/add">‹</button><h1 class="grow" style="margin:0">📥 Pakiet fiszek</h1></div>
   <div class="card">
     <p class="small muted" style="margin-top:0">Wklej pakiet przygotowany np. przez Claude ze zdjęć slajdów albo notatek. Jedna fiszka w linii: <code>pytanie | odpowiedź</code> albo z tabulatorem (eksport z <b>Quizletu</b>), luki: <code>{{c1::…}}</code>, nazwa talii: <code>#talia: …</code>.</p>
     <textarea id="pack-in" rows="9" placeholder="#talia: Anatomia – kończyna dolna&#10;Najdłuższa kość człowieka | kość udowa (femur)&#10;Mięsień {{c1::czworogłowy}} prostuje staw kolanowy">${esc(IMPORT_TXT)}</textarea>
-    <div class="row"><button class="grow" data-act="pack-paste">📋 Wklej ze schowka</button><button class="grow" data-act="pack-preview">👀 Podgląd</button></div>
+    <div class="row"><button class="grow" data-act="pack-paste">📋 Wklej ze schowka</button><button class="grow" data-act="pack-file">📄 Z pliku</button><button class="grow" data-act="pack-preview">👀 Podgląd</button></div>
   </div>
   ${P.items.length ? `<div class="card"><div class="row nowrap"><b class="grow">${esc(P.deck || 'Nowa talia')}</b><span class="small muted">${P.items.length} ${plural(P.items.length, 'fiszka', 'fiszki', 'fiszek')}${P.subject ? ' · ' + esc(P.subject) : ''}</span></div>
     <div class="pack-list">${P.items.slice(0, 40).map(x => x.occl ? `<div class="pack-it"><span class="tag">obraz z lukami</span><b>${esc(x.occl.title || 'Obraz')}</b><span>${x.occl.boxes.length} ${plural(x.occl.boxes.length, 'luka', 'luki', 'luk')}</span></div>` : x.cloze ? `<div class="pack-it"><span class="tag">luka</span>${fmt(x.cloze.replace(/\{\{c\d+::(.*?)(::.*?)?\}\}/g, '[$1]'))}</div>`
@@ -14731,16 +14915,12 @@ ROUTES.import = (parts, q) => {
     <button class="primary block" data-act="pack-import" style="min-height:54px">📥 Dodaj do aplikacji</button></div>` : ''}` };
 };
 Object.assign(ACTIONS, {
-  'deck-link': async el => {
-    const d = deckById(el.dataset.id); if (!d) return;
-    try { const url = await deckLink(d), n = S.notes.filter(x => x.deckId === d.id).length, t = `📚 Talia „${d.name}” (${n} fiszek) – otwórz i dodaj do Fiszek:`;
-      if (navigator.share) { try { await navigator.share({ title: d.name, text: t, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-      await navigator.clipboard.writeText(url); toast('🔗 Skopiowano link do talii', 2500);
-    } catch { toast('Nie udało się przygotować linku', 3000); }
-  },
+  'pack-file': async () => { const file = await pickFile('.json,.txt,.csv,.tsv'); if (!file) return; const t = await file.text().catch(() => '');
+    if (parsePackJSON(t)) return openPack(t).catch(() => toast('Nie udało się otworzyć pliku', 3500));
+    IMPORT_TXT = t.slice(0, 2e6); render(); },
   'pack-paste': async () => { try { IMPORT_TXT = await navigator.clipboard.readText(); render(); } catch { toast('Wklej ręcznie w pole (przytrzymaj → Wklej)'); } },
   'pack-preview': () => { IMPORT_TXT = $('#pack-in')?.value || ''; render(); },
-  'pack-import': () => { IMPORT_TXT = $('#pack-in')?.value || IMPORT_TXT; importPack(parsePack(IMPORT_TXT)); },
+  'pack-import': () => { IMPORT_TXT = $('#pack-in')?.value || IMPORT_TXT; importPack(parseAnyPack(IMPORT_TXT)); },
 });
 document.addEventListener('input', e => { if (e.target.id === 'pack-in') IMPORT_TXT = e.target.value; });
 // wejście w zakładce Dodaj
@@ -14753,31 +14933,6 @@ viewAdd = function (editId, ...a) {
 // jednorazowo: stare dopiski „literówka” z pakietu Angielski kolokwium → wyjaśnienia, na czym polegał błąd
 var QL_HINT_FIX = {"w Quizlecie: „Adjust a footstraps” (literówka)": "Błąd w Quizlecie: „Adjust a footstraps”. Rodzajnik „a” (= jeden) nie stoi przed liczbą mnogą – footstraps to wiele pasków, więc „the footstraps”.", "w Quizlecie: „Grap the handle” (literówka)": "Błąd w Quizlecie: „Grap”. Takiego słowa nie ma – chwytać = grab. Skojarzenie: grab ≈ grabie, którymi chwytasz liście.", "w Quizlecie: „Joins” (literówka)": "Błąd w Quizlecie: „Joins”. Join = łączyć, dołączać. Staw to joint – z „t” na końcu (stawy = joints).", "w Quizlecie: „Chichen pox” (literówka)": "Błąd w Quizlecie: „Chichen pox”. Kurczak = chicken, ospa wietrzna = chickenpox (pisane razem).", "w Quizlecie było „Menrally handicapped” – to znaczy co innego (niepełnosprawny umysłowo); ruchowa = physically disabled": "W Quizlecie było „Mentally handicapped” – to znaczy niepełnosprawny umysłowo. Niepełnosprawność ruchowa = physically disabled.", "w Quizlecie: „rouing” (literówka)": "Błąd w Quizlecie: „rouing” – to zapis wymowy. Wiosłować = row [czyt. rou], wioślarstwo = rowing.", "w Quizlecie było „Recoverment” – takiego słowa nie ma": "Błąd w Quizlecie: „Recoverment” – takiego słowa nie ma. Recover = wyzdrowieć, recovery = wyzdrowienie.", "w Quizlecie było „Cycle” (= jeździć na rowerze); kolarstwo jako sport = cycling": "W Quizlecie było „Cycle” – to czasownik (jeździć na rowerze). Kolarstwo jako sport = cycling.", "w Quizlecie: „Achivemnet” (literówka)": "Błąd w Quizlecie: „Achivemnet” – przestawione litery. Achieve (osiągnąć) + -ment = achievement.", "w Quizlecie: „lin on your back” (literówka)": "Błąd w Quizlecie: „lin”. Lie = leżeć / połóż się. Nie myl z lay (= kłaść coś).", "w Quizlecie: „bent your knees” (literówka)": "Błąd w Quizlecie: „bent”. Polecenie to bend (zegnij); bent to forma przeszła – „knees bent” = ze zgiętymi kolanami."};
 on('start', () => { let n = 0; for (const x of S.notes) if (x.hint && QL_HINT_FIX[x.hint]) { x.hint = QL_HINT_FIX[x.hint]; touch(x); n++; } if (n) save(); });
-// 🔄 ponowny import talii, którą już masz (np. poprawiona wersja z linku): zamiast dokładać stare + nowe fiszki,
-// pytamy „Zastąpić nową wersją?” – takie same pytania zachowują postęp nauki (dostają nową odpowiedź),
-// fiszki, których nie ma w nowej wersji, są usuwane.
-var packKey = (front, img) => (String(front || '').trim() + (img ? ' ' + img : '')).toLowerCase();
-var importPack0 = importPack;
-importPack = function (P) {
-  if (!P || !P.items?.length || P.__upd) return importPack0(P);
-  const name = P.deck || 'Nowa talia', d = S.decks.find(x => x.name.trim().toLowerCase() === name.toLowerCase());
-  const ns = d ? S.notes.filter(n => n.deckId === d.id) : [];
-  if (!ns.length) return importPack0(P);
-  const byKey = new Map(P.items.map(x => [packKey(x.cloze || x.front, x.img), x]));
-  const stale = ns.filter(n => !byKey.has(packKey(n.type === 'cloze' ? n.text : n.front, n.imgSrc)));
-  const changed = ns.filter(n => { const x = byKey.get(packKey(n.type === 'cloze' ? n.text : n.front, n.imgSrc)); return x && !x.cloze && (x.back !== n.back || (x.wrong || '') !== (n.wrong || '')); });
-  const add = P.items.length - (ns.length - stale.length);
-  if (!stale.length && !changed.length) { P.__upd = 1; return importPack0(P); }
-  askBox({ icon: '🔄', title: `Masz już talię „${d.name}”`, intro: `W aplikacji: ${ns.length} fiszek, w nowej wersji: ${P.items.length}.`,
-    steps: [['🗑️', `${stale.length} starych fiszek nie ma w nowej wersji – zostaną usunięte`], ['✏️', `${changed.length} fiszek dostanie poprawioną odpowiedź (postęp nauki zostaje)`], ['➕', `${Math.max(0, add)} nowych fiszek`]],
-    ok: 'Zastąp nową wersją', cancel: 'Dodaj tylko nowe' }).then(yes => {
-    if (yes) {
-      stale.forEach(n => deleteNote(n, true));
-      for (const n of changed) { const x = byKey.get(packKey(n.front, n.imgSrc)); n.back = x.back; n.wrong = x.wrong || ''; if (x.hint) n.hint = x.hint; touch(n); }
-    }
-    P.__upd = 1; importPack0(P); render();
-  });
-};
 ;
 
 /* ===== deeplink.js ===== */
@@ -14804,7 +14959,7 @@ async function pendText(p) {
 async function pendRemember(p) {
   const old = pendGet(); if (pendKey(old) === pendKey(p) && old.name) return;
   pendSet(p); authGate();
-  try { const P = parsePack(await pendText(p)); pendSet({ ...p, name: P.deck || 'Talia', n: P.items.length }); authGate(); } catch { /* nazwa nieznana – i tak zadziała */ }
+  try { const P = parseAnyPack(await pendText(p)); pendSet({ ...p, name: P.deck || 'Talia', n: P.items.length }); authGate(); } catch { /* nazwa nieznana – i tak zadziała */ }
 }
 var PEND_BUSY = false;
 // po zalogowaniu (i pierwszej synchronizacji): dodaj talię z linku (z urządzenia albo z danych konta)
@@ -14815,11 +14970,10 @@ async function pendProcess() {
   const clear = () => { pendSet(null); if (meta) SB.auth.updateUser({ data: { pending_deck: null } }).catch(() => {}); };
   try {
     if (done.includes(k)) return clear();
-    const t = await pendText(p), P = parsePack(t);
-    if (!P.items.length) return clear();
-    importPack(P); S.stats.linksDone = [...done, k].slice(-50); save(); clear();
-    const d = S.decks.find(x => x.name.trim().toLowerCase() === (P.deck || 'Nowa talia').toLowerCase());
-    if (d) { celebrate(`📚 Masz talię „${d.name}”!`, `${S.notes.filter(n => n.deckId === d.id).length} fiszek dodanych do Twoich zestawów`); location.replace(location.pathname + '#/deck/' + d.id); }
+    const t = await pendText(p);
+    if (!parseAnyPack(t).items.length) return clear();
+    const d = await openPack(t, !p.f); S.stats.linksDone = [...done, k].slice(-50); save(); clear();
+    location.replace(location.pathname + (d ? '#/deck/' + d.id : '#/'));
   } catch { toast('Nie udało się pobrać udostępnionej talii – otwórz link jeszcze raz', 5000); }
   finally { PEND_BUSY = false; }
 }
@@ -14866,13 +15020,113 @@ function linkFromText(t) {
 }
 Object.assign(ACTIONS, {
   'link-copy': async () => { const p = pendGet(); if (!p) return; const u = pendUrl(p);
-    try { await navigator.clipboard.writeText(u); toast('📋 Skopiowano – otwórz aplikację Fiszki i stuknij „Wklej link do talii”', 6000); } catch { prompt('Skopiuj link:', u); } },
+    copyText(u, '📋 Skopiowano – otwórz aplikację Fiszki i stuknij „Wklej link do talii”'); },
   'link-paste': async () => {
     let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* brak zgody */ }
     if (!linkFromText(t)) t = prompt('Wklej link do talii od znajomego:') || '';
     const h = linkFromText(t); if (!h) return t && toast('To nie wygląda na link do talii Fiszek', 4000);
-    SHARE_WAITED = false; PACK_DONE = ''; location.hash = h;
+    SHARE_WAITED = false; PACK_ERR = ''; go(h);
   },
+});
+;
+
+/* ===== copy.js ===== */
+'use strict';
+/* 📤 Udostępnianie i kopiowanie: jedno okienko dla talii i dla zaznaczonych fiszek
+   (link, kod QR, plik ze zdjęciami, tekst do Quizletu/Anki) + kopiowanie i przenoszenie fiszek między taliami.
+   Link przygotowujemy PRZED stuknięciem „Wyślij” – iPhone pozwala na schowek i „Udostępnij” tylko od razu po dotknięciu. */
+
+function sheet(html, cls = '') {
+  document.querySelector('.sheet-ov')?.remove();
+  const ov = document.createElement('div'); ov.className = 'dmenu-ov sheet-ov';
+  ov.innerHTML = `<div class="dmenu sheet ${cls}" role="dialog" aria-modal="true">${html}</div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', key); window.removeEventListener('hashchange', close); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-x]')) close(); });
+  document.addEventListener('keydown', key); window.addEventListener('hashchange', close); document.body.append(ov);
+  if (typeof emo8Decorate === 'function') emo8Decorate(ov);
+  return { ov, close, $: s => ov.querySelector(s) };
+}
+// tekst „pytanie [tab] odpowiedź” – wkleja się do Quizletu, Anki, Excela i z powrotem do Fiszek
+function notesText(notes) {
+  const one = t => String(t || '').replace(/\s*[\r\n]+\s*/g, '; ').replace(/\t/g, ' ').trim();
+  return notes.map(n => n.type === 'cloze' ? `${one(n.text.replace(CLOZE_RE, '[…]'))}\t${one([...n.text.matchAll(CLOZE_RE)].map(m => m[2]).join(', '))}`
+    : n.type === 'occl' ? '' : n.front && n.back ? `${one(n.front)}\t${one(n.back)}` : '').filter(Boolean).join('\n');
+}
+// plik z talią: wszystko w środku razem ze zdjęciami (działa bez konta i bez internetu)
+async function deckFile(d, notes) {
+  const j = JSON.parse(deckPackJSON(d, notes)), imgs = {};
+  for (const x of j.items) for (const s of [x.img, x.bimg, x.occl?.src]) if (s?.startsWith('shared:') && IMG[s.slice(7)]) imgs[s.slice(7)] = IMG[s.slice(7)];
+  await shareOrDownload(new Blob([JSON.stringify({ ...j, imgs })], { type: 'application/json' }), `${j.deck.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'talia'}.fiszki.json`);
+}
+function shareDeckSheet(d, notes) {
+  const ns = notes || deckNotes(d), n = ns.length; if (!n) return toast('Najpierw dodaj fiszki');
+  const name = cleanDeckName(d), cnt = `${n} ${plural(n, 'fiszka', 'fiszki', 'fiszek')}`;
+  const row = (k, ic, t, sub, cls = '') => `<button class="sh-row ${cls}" data-k="${k}"><span>${ic}</span><span class="grow"><b>${t}</b><small>${sub}</small></span></button>`;
+  const w = sheet(`<b class="dmenu-t">📤 ${notes ? 'Wybrane fiszki' : esc(name)}</b><small class="muted">${notes ? `z talii „${esc(name)}” · ` : ''}${cnt}</small>
+    <div class="sh-link" aria-live="polite"><span class="sh-url"><i class="sh-spin"></i> Przygotowuję link…</span></div>
+    <div class="sh-main"><button class="primary" data-k="send" disabled>📤 Wyślij</button><button data-k="copy" disabled>📋 Kopiuj link</button><button data-k="qr" disabled>📷 QR</button></div>
+    <p class="small sh-note" hidden></p>
+    ${row('file', '💾', 'Wyślij jako plik', 'Razem ze zdjęciami. Odbiorca: Dodaj → Pakiet fiszek → Z pliku')}
+    ${row('text', '📝', 'Kopiuj jako tekst', 'Do Quizletu, Anki, Excela albo wiadomości')}
+    ${notes ? '' : row('dup', '📄', 'Zrób kopię u siebie', 'Druga taka talia, z czystym postępem')}
+    <button class="ghost" data-x>Zamknij</button>`, 'sh-sheet');
+  let L = null;
+  deckLink(d, notes).then(r => { L = r; if (!w.ov.isConnected) return;
+    w.$('.sh-url').textContent = r.url.replace(/^https?:\/\//, ''); w.ov.querySelectorAll('.sh-main button').forEach(b => { b.disabled = false; });
+    const note = [r.big ? '⚠️ Bez logowania link zawiera całą talię i jest bardzo długi – część komunikatorów go utnie. Zaloguj się (krótki link) albo wyślij plik.' : '',
+      r.noImg ? `🖼️ ${r.noImg} ${plural(r.noImg, 'zdjęcie nie wejdzie', 'zdjęcia nie wejdą', 'zdjęć nie wejdzie')} do linku – ze zdjęciami wyślij plik.` : ''].filter(Boolean).join(' ');
+    if (note) { const p = w.$('.sh-note'); p.textContent = note; p.hidden = false; }
+    if (r.url.length > 1800) w.$('[data-k="qr"]').disabled = true;
+  }).catch(e => { console.warn(e); if (w.ov.isConnected) w.$('.sh-url').textContent = 'Nie udało się przygotować linku – wyślij plik.'; });
+  w.ov.addEventListener('click', async e => {
+    const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; e.stopPropagation();
+    if (k === 'send') { if (await shareLink({ title: name, text: `📚 Fiszki „${name}” (${cnt}) – otwórz i ucz się:`, url: L.url, msg: '🔗 Skopiowano link – wklej go znajomemu' })) w.close(); }
+    else if (k === 'copy') { await copyText(L.url, '🔗 Skopiowano link'); const b = w.$('[data-k="copy"]'); if (b) { b.textContent = '✓ Skopiowano'; setTimeout(() => { if (b.isConnected) b.textContent = '📋 Kopiuj link'; }, 1800); } }
+    else if (k === 'qr') { try { await refQrLib(); } catch { return toast('Nie udało się przygotować kodu QR – sprawdź internet'); }
+      const q = qrcode(0, 'L'); q.addData(L.url); q.make(); const box = w.$('.sh-link'); box.classList.toggle('qr'); box.querySelector('.qr-img')?.remove();
+      if (box.classList.contains('qr')) box.insertAdjacentHTML('beforeend', `<div class="qr-img">${q.createSvgTag({ cellSize: 6, margin: 2, scalable: true })}</div>`); }
+    else if (k === 'file') { try { await deckFile(d, notes); } catch (er) { toast('Nie udało się przygotować pliku', 3000); } }
+    else if (k === 'text') { const t = notesText(ns), m = t ? t.split('\n').length : 0; if (!m) return toast('Te fiszki to same obrazy – wyślij plik'); await copyText(t, `📝 Skopiowano ${m} ${plural(m, 'fiszkę', 'fiszki', 'fiszek')} jako tekst`); }
+    else if (k === 'dup') { w.close(); deckDup(d); }
+  });
+}
+// ---------- kopie i przenoszenie
+var NOTE_COPY_SKIP = ['id', 'mod', 'created', 'deckId', 'ptMiss', 'star'];
+function copyNotes(notes, to) {   // nowe fiszki z czystym postępem; obrazki współdzielone
+  const t0 = Date.now(); notes.forEach((n, i) => { const x = structuredClone(n); for (const k of NOTE_COPY_SKIP) delete x[k]; addNote({ ...x, deckId: to.id, created: t0 + i }); });
+}
+function moveNotes(notes, to) {   // te same fiszki – postęp nauki zostaje
+  const ids = new Set(notes.map(n => n.id)); for (const n of notes) { n.deckId = to.id; touch(n); }
+  for (const c of S.cards) if (ids.has(c.noteId)) { c.deckId = to.id; if (c.sus === 'pause' && !to.paused) delete c.sus; touch(c); }
+}
+function deckDup(d) {
+  const c = newDeck(freeDeckName(cleanDeckName(d) + ' – kopia')); if (d.subject) c.subject = d.subject; if (d.mix) c.mix = d.mix;
+  const ns = deckNotes(d); copyNotes(ns, c); save(); toast(`📄 Skopiowano ${ns.length} ${plural(ns.length, 'fiszkę', 'fiszki', 'fiszek')} do „${c.name}”`, 3000); go('#/deck/' + c.id);
+}
+var selNotes = () => S.notes.filter(n => NOTE_SEL?.has(n.id)).sort((a, b) => a.created - b.created);
+function moveSheet() {
+  const ns = selNotes(); if (!ns.length) return; const from = ns[0].deckId;
+  const w = sheet(`<b class="dmenu-t">📁 ${ns.length} ${plural(ns.length, 'fiszka', 'fiszki', 'fiszek')} do innej talii</b>
+    <div class="seg mv-seg"><button class="on" data-m="copy">Kopiuj</button><button data-m="move">Przenieś</button></div><small class="muted mv-sub">Oryginały zostają tutaj, kopie zaczynają naukę od nowa.</small>
+    <div class="mv-list"><button data-d="" class="sh-row"><span>➕</span><b class="grow">Nowa talia…</b></button>${S.decks.filter(d => d.id !== from).sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(d => `<button class="sh-row" data-d="${d.id}"><span>📚</span><b class="grow">${esc(d.name)}</b></button>`).join('')}</div>
+    <button class="ghost" data-x>Anuluj</button>`);
+  let mode = 'copy';
+  w.ov.addEventListener('click', e => {
+    const m = e.target.closest('[data-m]'), b = e.target.closest('[data-d]');
+    if (m) { mode = m.dataset.m; w.ov.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === m)); w.$('.mv-sub').textContent = mode === 'copy' ? 'Oryginały zostają tutaj, kopie zaczynają naukę od nowa.' : 'Fiszki znikną z tej talii, a postęp nauki zostaje.'; }
+    if (!b) return;
+    let to = deckById(b.dataset.d); if (!to) { const name = prompt('Nazwa nowej talii:'); if (!name?.trim()) return; to = newDeck(freeDeckName(name.trim())); }
+    (mode === 'copy' ? copyNotes : moveNotes)(ns, to); NOTE_SEL = null; save(); w.close(); render();
+    toast(`${mode === 'copy' ? '📄 Skopiowano' : '📁 Przeniesiono'} ${ns.length} ${plural(ns.length, 'fiszkę', 'fiszki', 'fiszek')} do „${to.name}”`, 3000);
+  });
+}
+Object.assign(ACTIONS, {
+  'deck-link': el => { const d = deckById(el.dataset.id); if (d) shareDeckSheet(d); },
+  'deck-dup': el => { const d = deckById(el.dataset.id); if (d) deckDup(d); },
+  'note-move': () => moveSheet(),
+  'note-share': el => { const d = deckById(el.dataset.id), ns = selNotes(); if (d && ns.length) shareDeckSheet(d, ns); },
+  'note-copytext': () => { const t = notesText(selNotes()); t ? copyText(t, `📋 Skopiowano ${t.split('\n').length} jako tekst`) : toast('To same obrazy – użyj „Udostępnij” → plik'); },
 });
 ;
 

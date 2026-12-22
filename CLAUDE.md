@@ -6,3 +6,4 @@
 - Pliki pod linią `# lazy` w `scripts.txt` (tryby w testach) trafiają do `bundle-x.js`, który doładowuje się tylko u admina i testerów (`lazyLoad()` w `admin.js`). Commituj też `bundle-x.js`.
 - Przy każdej wydanej zmianie podbij `APP_VERSION` w `app.js` i `CACHE` w `sw.js` (`fiszki-vNNN`).
 - Test lokalny: `python3 -m http.server 8765` + Playwright.
+- Udostępnianie i kopiowanie talii: `copy.js` (okienko), `import.js` (format i import), `share.js` (wspólna talia). Po zmianach w nich lub w nauce: `node tests/share-images.test.js` i `node tests/share-copy.test.js`.
