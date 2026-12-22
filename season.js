@@ -2,18 +2,18 @@
 /* 🗓️ Sezony: co 4 tygodnie nowy sezon z własną ścieżką 25 poziomów nagród.
    Punkty sezonu liczą się z historii nauki (S.log – synchronizuje się, więc działa na każdym urządzeniu):
    fiszka wpisana dobrze = 2 pkt, inna wpisana / wybrana w teście = 1 pkt, przewinięta (min. 1,5 s) = 1 pkt, przeklikana = 0.
-   40 pkt = 1 poziom → 1000 pkt na komplet (~36 fiszek dziennie). Na 25. poziomie czeka Skarbiec legend.
+   40 pkt = 1 poziom → 1000 pkt na komplet (~36 fiszek dziennie). Na 25. poziomie czeka 3000 💎.
    Nagrody odbiera się ręcznie (stałe id → bez dublowania między urządzeniami). */
 const SEASON_EPOCH = new Date('2026-11-02T00:00').getTime(), SEASON_LEN = 28, SEASON_STEP = 40, SEASON_TIERS = 25;
 const SEASON_THEMES = [['🍂', 'Opadające liście', '#d97706'], ['❄️', 'Szron', '#0ea5e9'], ['🌸', 'Kwitnienie', '#ec4899'], ['🌊', 'Ocean', '#0891b2'],
   ['⚡', 'Burza', '#7c3aed'], ['🌋', 'Wulkan', '#dc2626'], ['🌌', 'Gwiazdy', '#4338ca'], ['🏔️', 'Szczyt', '#0f766e']];
-// nagroda poziomu: g = złoto 🪙, d = kryształy 💎, c = skrzynka; co 5. poziom większa
+// nagroda poziomu: d = kryształy 💎, c = skrzynka; co 5. poziom większa
 function seasonReward(t) {
-  const big = { 5: { c: 'forge' }, 10: { c: 'epic' }, 15: { c: 'weapon' }, 20: { c: 'skin' }, 25: { c: 'royal' } }[t];
+  const big = { 5: { c: 'weapon' }, 10: { c: 'look' }, 15: { c: 'weapon' }, 20: { c: 'look' }, 25: { d: 3000 } }[t];
   if (big) return big;
-  return [{ g: 80 }, { d: 60 }, { c: 'daily' }, { g: 120 }][(t - 1) % 4];
+  return [{ d: 80 }, { d: 60 }, { c: 'daily' }, { d: 120 }][(t - 1) % 4];
 }
-const seasonRewardTxt = r => r.g ? `${r.g} 🪙` : r.d ? `${r.d} 💎` : (typeof CASES !== 'undefined' && CASES[r.c] ? `${CASES[r.c].icon} ${CASES[r.c].name}` : r.c);
+const seasonRewardTxt = r => r.d ? `${r.d} 💎` : (typeof CASES !== 'undefined' && CASES[r.c] ? `${CASES[r.c].icon} ${CASES[r.c].name}` : r.c);
 const seasonIdx = (t = Date.now()) => Math.max(0, Math.floor((dayStart(t) - SEASON_EPOCH) / (SEASON_LEN * DAY)));
 function seasonInfo() {
   const i = seasonIdx(), start = SEASON_EPOCH + i * SEASON_LEN * DAY, end = start + SEASON_LEN * DAY, th = SEASON_THEMES[i % SEASON_THEMES.length];
@@ -26,12 +26,10 @@ function seasonInfo() {
 function seasonClaim(t) {
   const s = seasonInfo(); if (t > s.tier || s.claimed.has(t)) return null;
   const r = seasonReward(t), id = `season-${s.i}-${t}`;
-  if (r.g) S.wallet.push({ id, n: r.g, why: 'sgold', t: Date.now() });
-  else if (r.d) S.wallet.push({ id, n: r.d, why: 'season', t: Date.now() });
+  if (r.d) S.wallet.push({ id, n: r.d, why: 'season', t: Date.now() });
   else if (typeof CASES !== 'undefined' && CASES[r.c]) addItem('case', r.c, 1, id);
   return r;
 }
-if (typeof GOLD_WHY !== 'undefined') GOLD_WHY.add('sgold');
 function seasonCardHTML(compact) {
   const s = seasonInfo(), full = s.tier >= SEASON_TIERS, nextR = full ? null : seasonReward(s.tier + 1);
   const bar = full ? 100 : Math.round(100 * s.into / SEASON_STEP);
@@ -50,7 +48,7 @@ ROUTES.season = () => {
   return { tab: 'profile', html: `<div class="row nowrap"><button class="iconbtn" data-go="#/quests">‹</button><h1 class="grow">Sezon ${s.n}</h1></div>
     <div class="se-hero" style="--sc:${s.color}"><span class="se-big">${s.icon}</span><div><b>${esc(s.name)}</b><small>${new Date(s.start).toLocaleDateString('pl', { day: 'numeric', month: 'short' })} – ${new Date(s.end - DAY).toLocaleDateString('pl', { day: 'numeric', month: 'short' })} · zostało ${s.daysLeft} ${plural(s.daysLeft, 'dzień', 'dni', 'dni')}</small></div>
       <div class="se-pts"><b>${s.pts}</b><small>pkt sezonu</small></div></div>
-    <p class="small muted">Punkty zdobywasz nauką: fiszka wpisana dobrze = 2 pkt, inna odpowiedź albo przewinięta fiszka = 1 pkt (przeklikane się nie liczą). Co ${SEASON_STEP} pkt nowy poziom. Na ${SEASON_TIERS}. poziomie: 👑 Skarbiec legend. Po 4 tygodniach ścieżka startuje od nowa z nowym motywem – nieodebrane nagrody przepadają.</p>
+    <p class="small muted">Punkty zdobywasz nauką: fiszka wpisana dobrze = 2 pkt, inna odpowiedź albo przewinięta fiszka = 1 pkt (przeklikane się nie liczą). Co ${SEASON_STEP} pkt nowy poziom. Na ${SEASON_TIERS}. poziomie: 3000 💎. Po 4 tygodniach ścieżka startuje od nowa z nowym motywem – nieodebrane nagrody przepadają.</p>
     ${s.open.length > 1 ? `<button class="primary block" data-act="season-claim" data-t="all">🎁 Odbierz wszystko (${s.open.length})</button><div class="spacer"></div>` : ''}
     <div class="card se-track">${rows}</div>` };
 };
@@ -59,7 +57,7 @@ Object.assign(ACTIONS, {
     const s = seasonInfo(), ts = el.dataset.t === 'all' ? s.open : [+el.dataset.t], got = ts.map(seasonClaim).filter(Boolean);
     if (!got.length) return; save();
     if (typeof celebrate === 'function') celebrate(`🗓️ Nagrody sezonu`, got.map(seasonRewardTxt).join(' · '));
-    if (got.some(r => r.c === 'royal') && typeof confetti === 'function') confetti(160);
+    if (got.some(r => r.d >= 1000) && typeof confetti === 'function') confetti(160);
     render();
   },
 });

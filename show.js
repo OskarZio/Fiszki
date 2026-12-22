@@ -354,17 +354,8 @@ function showPickCat(id) {
   if (R.k === 'bet') return showBetPhase();
   showAsk();
 }
-// nagroda w kryształach za miejsce (gra z min. 1 rywalem), max 60 💎 dziennie
-function showReward() {
-  if (!SHOW || SHOW.rewarded || SHOW.phase !== 'end') return 0;
-  SHOW.rewarded = true;
-  const rank = showRanking(), place = rank.findIndex(p => p.id === SHOW.myId) + 1;
-  if (rank.length < 2 || !place) return 0;
-  const base = [0, 20, 12, 6][place] || 2, t0 = dayStart();
-  const today = S.wallet.filter(w => w.why === 'show' && w.t >= t0).reduce((a, w) => a + w.n, 0), n = Math.max(0, Math.min(base, 60 - today));
-  if (n) { S.wallet.push({ id: uid(), n, why: 'show', t: Date.now() }); save(); }
-  SHOW.myReward = n; return n;
-}
+// teleturniej jest dla zabawy – bez wypłat 💎
+function showReward() { return 0; }
 function showBetPhase() {
   SHOW.phase = 'bet'; SHOW.betEnd = Date.now() + BET_SEC * 1000;
   SHOW.players.forEach(p => { p.bet = p.bot ? pick([100, 250, 250, 500]) : undefined; });

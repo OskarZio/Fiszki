@@ -7,3 +7,5 @@
 - Przy każdej wydanej zmianie podbij `APP_VERSION` w `app.js` i `CACHE` w `sw.js` (`fiszki-vNNN`).
 - Test lokalny: `python3 -m http.server 8765` + Playwright.
 - Udostępnianie i kopiowanie talii: `copy.js` (okienko), `import.js` (format i import), `share.js` (wspólna talia). Po zmianach w nich lub w nauce: `node tests/share-images.test.js` i `node tests/share-copy.test.js`.
+- Ekonomia (`shop.js`): jedna waluta 💎, trzy skrzynki (`daily`, `weapon`, `look`), kuźnia bez czekania (`forge.js`). Wycofane przedmioty zostają w `S.items`, a ich wartość dolicza `legacyGems()` – nie usuwaj ich z zapisu. Po zmianach: `node tests/economy.test.js`.
+- `celebrate()` w trakcie nauki niczego nie pokazuje – trafia do podsumowania na końcu sesji.

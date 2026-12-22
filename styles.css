@@ -4739,3 +4739,16 @@ body.noanim :is(.fc-inner, .fc-inner > .face), body.noanim .answerbar * { transi
 body:has(.selbar) #toast { bottom: auto; top: calc(16px + var(--sat)); }
 /* „Cofnij” nie przesuwa karty */
 .study-meta { min-height: 44px; }
+
+/* ===== v411: prostsze nagrody ===== */
+.rew-sum { text-align: left; } .rew-l { display: flex; flex-direction: column; padding: 8px 0; border-top: 1px solid var(--line); } .rew-l:first-of-type { margin-top: 8px; } .rew-l b { font-size: 14.5px; } .rew-l small { color: var(--muted); font-weight: 400; line-height: 1.35; } .rew-sum > button { width: 100%; margin-top: 8px; }
+.celebrate { flex-direction: column; } .cel-more { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); width: 100%; }
+.cr-odds { background: none; border: 0; box-shadow: none !important; padding: 6px 0 !important; min-height: 32px; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--accent); text-align: left; justify-content: flex-start; } .cr-how { display: block; text-align: right; line-height: 1.3; }
+.case-hero { display: inline-grid; place-items: center; width: 100%; height: 100%; } .case-hero img { max-width: 100%; max-height: 100%; }
+.fi-up { animation: fiUp .5s cubic-bezier(.2,.9,.3,1); } @keyframes fiUp { 35% { transform: scale(1.03); box-shadow: 0 0 0 3px var(--rc); } }
+body.noanim .fi-up { animation: none; } @media (prefers-reduced-motion: reduce) { .fi-up { animation: none; } }
+#view .case-list { display: flex; flex-direction: column; gap: 10px; }
+#view .case-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; text-align: left; min-height: 0; }
+#view .case-row .ci { margin: 0; width: 64px; } #view .case-row .ci img { width: 64px; height: 64px; object-fit: contain; } #view .case-row .cr-mid { text-align: left; align-items: flex-start; min-width: 0; } #view .case-row .cr-what { text-align: left; min-height: 0; }
+#view .case-row .cr-btns { width: auto; margin: 0; } #view .case-row .cr-btns button { white-space: nowrap; }
+.case-btns { flex-wrap: wrap; } .case-btns .primary { flex: 1 0 100%; order: -1; min-height: 50px; }

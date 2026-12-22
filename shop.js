@@ -1,6 +1,6 @@
 'use strict';
-/* Kryształy 💎, sklep, skrzynki z ruletką (losowanie naklejek), album naklejek i efekty zwycięstwa.
-   Saldo jest liczone z historii (osiągnięcia, cele dzienne, gry, bitwy) + zapis wydatków – dzięki temu
+/* Kryształy 💎 (jedyna waluta), sklep, 3 skrzynki z ruletką i efekty zwycięstwa.
+   Saldo jest liczone z historii (osiągnięcia, cele dzienne, bitwy) + zapis wydatków – dzięki temu
    synchronizacja między urządzeniami nie gubi ani nie dubluje kryształów. */
 
 const RARITY = {
@@ -21,7 +21,7 @@ const stE = s => s?.img ? `<img class="st-img" src="${s.img}" alt="${s.e}" dragg
   : !s ? '' : stStyle() === 'svg' && typeof stickerArt === 'function' && stickerArt(s) ? stickerArt(s)
   : stStyle() !== 'emoji' && FLUENT_ST.has(s.id) ? `<img class="st-img fl" src="assets/fluent/${s.id}.webp" alt="${s.e}" draggable="false">` : (s.e || '');
 // 📦 skrzynki 8-bit (assets/crates): każdy rodzaj ma własną; boss, łup PvP i skrzynka do złapania w walce też
-const CRATE_OF = { prest: 'gem', weapon: 'bc_fire', forge: 'basic', royal: 'bc_holy', skin: 'magic', basic: 'basic', epic: 'epic', daily: 'daily', cats: 'cats', animals: 'animals', food: 'food', magic: 'magic', gif: 'gif', hero: 'hero', boss: 'boss', pvp: 'ice', grab: 'gem' };
+const CRATE_OF = { prest: 'gem', look: 'magic', weapon: 'bc_fire', forge: 'basic', royal: 'bc_holy', skin: 'magic', basic: 'basic', epic: 'epic', daily: 'daily', cats: 'cats', animals: 'animals', food: 'food', magic: 'magic', gif: 'gif', hero: 'hero', boss: 'boss', pvp: 'ice', grab: 'gem' };
 const crateImg = (k, cls = '') => `<img class="crate-img ${cls}" src="assets/crates/${CRATE_OF[k] || 'basic'}.webp" alt="" draggable="false">`;
 const caseIco = k => crateImg(k, 'case-img');
 const STICKERS = [
@@ -53,30 +53,21 @@ const STICKERS = [
 // 🔴 ultra rzadkie dropy w każdej skrzynce: mityczna naklejka i mega pula kryształów (po 0,1%)
 // 💎 w skrzynkach jako kryształ 8-bit
 const GEM8 = 'assets/gear8/crystal128.webp';
-const MYTHIC_P = .1, MEGA_GEMS_P = .1, MEGA_GEMS = 3000;
-// mityczna naklejka nie wypada ze skrzynki z GIF-ami (tam tylko mega kryształy)
-const mythicP = k => CASES[k]?.gif ? 0 : MYTHIC_P;
 const FREE_STICKERS = ['wave', 'thumb', 'phew'];
 const stickerById = id => STICKERS.find(s => s.id === id);
 // cele osiągnięć kolekcjonerskich = aktualna liczba naklejek
 if (typeof ACHIEVEMENTS !== 'undefined') for (const [id, n] of [['album_full', STICKERS.filter(x => !x.hatch && x.r !== 'divine').length], ['legends_all', STICKERS.filter(x => x.r === 'legendary' && !x.hatch).length], ['hatch_all', STICKERS.filter(x => x.hatch).length]]) { const a = ACHIEVEMENTS.find(x => x.id === id); if (a) a.goal = n; }
 const CASES = {
-  // 📦 skrzynki ulepszeń i skinów: tylko cegły do kuźni, żetony ulepszeń (poziom postaci, ulepszenie broni, wyższa rzadkość) i skiny.
-  // cur: 'gold' = płacisz 🪙 złotem (zarobione w walkach); bez cur = 💎 kryształy. Broń wypada tylko ze skrzyń z bronią.
-  weapon: { name: 'Skrzynia z bronią', icon: '⚔️', cur: 'gold', price: 600, pool: { gear: 100 }, gear: { common: 40, rare: 33, epic: 19, legendary: 7, mythic: 1 } },
-  forge: { name: 'Skrzynka kowala', icon: '🛠️', cur: 'gold', price: 800, pool: { mat: 72, wup: 18, lvl: 7, rar: 3 },
-    mat: { common: 30, rare: 30, epic: 20, legendary: 10, mythic: 4, ice: 3, void: 3 } },
-  epic: { name: 'Skrzynka mistrza', icon: '🎁', price: 900, pool: { lvl: 28, wup: 25, mat: 22, skin: 15, rar: 10 },
-    mat: { rare: 30, epic: 30, legendary: 20, mythic: 10, ice: 5, void: 5 } },
-  skin: { name: 'Skrzynka skinów', icon: '🎨', price: 1500, pool: { skin: 100 } },
-  royal: { name: 'Skarbiec legend', icon: '👑', price: 6000, pool: { gear: 100 }, gear: { epic: 25, legendary: 50, mythic: 25 } },   // 👑 jedyna naprawdę droga skrzynia: zawsze epicki lub lepszy, co czwarta mityczna
-  basic: { name: 'Skrzynka zapasów', icon: '📦', price: 0, freeOnly: true, pool: { mat: 80, wup: 12, lvl: 6, rar: 2 }, mat: { common: 50, rare: 30, epic: 14, legendary: 6 } },
-  daily: { name: 'Codzienna skrzynka', icon: '🌞', price: 0, freeOnly: true, pool: { mat: 70, wup: 15, lvl: 12, rar: 3 }, mat: { common: 40, rare: 32, epic: 18, legendary: 8, ice: 2 } },
+  // 📦 tylko 3 skrzynki: codzienna (za naukę), z bronią i z wyglądem. Duplikat zawsze zamienia się w 💎.
+  daily: { name: 'Codzienna skrzynka', icon: '🌞', price: 0, freeOnly: true, pool: { gems: 52, potion: 30, gear: 12, skin: 6 }, gear: { common: 55, rare: 30, epic: 12, legendary: 3 }, gems: [[40, 50], [70, 30], [120, 14], [250, 5], [1000, 1]] },
+  weapon: { name: 'Skrzynia z bronią', icon: '⚔️', price: 600, pool: { gear: 100 }, gear: { common: 40, rare: 33, epic: 19, legendary: 7, mythic: 1 } },
+  look: { name: 'Skrzynka wyglądu', icon: '🎨', price: 800, pool: { cos: 50, skin: 44, hero: 6 } },
+  // 👑 wycofany: otworzysz go tylko, jeśli masz go już w ekwipunku
+  royal: { name: 'Skarbiec legend', icon: '👑', price: 0, freeOnly: true, old: true, pool: { gear: 100 }, gear: { epic: 25, legendary: 50, mythic: 25 } },
 };
-const caseCur = c => c.cur === 'gold' ? '🪙' : '💎';
-const casePriceTxt = c => `${c.price} ${caseCur(c)}`;
-// stare skrzynki tematyczne z naklejkami → zamieniają się w skrzynkę zapasów
-const CASE_OLD = { cats: 'basic', animals: 'basic', food: 'basic', magic: 'basic', gif: 'basic' };
+const casePriceTxt = c => `${c.price} 💎`;
+// dawne rodzaje skrzynek liczą się jako nowe (przedmioty w zapisie zostają bez zmian – synchronizacja niczego nie gubi)
+const CASE_ALIAS = { daily: ['daily', 'basic', 'cats', 'animals', 'food', 'magic', 'gif'], weapon: ['weapon', 'forge'], look: ['look', 'epic', 'skin'], royal: ['royal'] };
 // Komplet naklejek danej rzadkości = jednorazowa premia
 const SET_BONUS = { common: 200, rare: 400, epic: 800, legendary: 2000, mythic: 5000, divine: 15000 };
 const setComplete = r => STICKERS.filter(s => s.r === r && !s.hatch).every(s => hasItem('sticker', s.id) || hasItem('shiny', s.id));
@@ -117,25 +108,31 @@ function earnedCoins() {
   // dni z celem dziennym: liczone od wpisów 'goal-<dzień>' w portfelu (te same na każdym urządzeniu); stare – według celu z tego urządzenia, tylko jeśli wpisu brak
   const goalDone = new Set(S.wallet.filter(w => /^goal-/.test(w.id)).map(w => w.id.slice(5)));
   c += Object.entries(perDay).filter(([k, n]) => !goalDone.has(k) && n >= (S.settings.goal || 50)).length * 20 + Math.floor(study);
-  for (const g of S.games) if (!g.practice) c += Math.floor((g.correct || 0) / 4);
+  for (const g of S.games) if (!g.practice && (g.t || 0) < SIMP_T) c += Math.floor((g.correct || 0) / 4);
   for (const b of S.battles) c += battleReward(b);
   if (!S.stats?.stRetired) for (const r in SET_BONUS) if (setComplete(r)) c += SET_BONUS[r];   // po wycofaniu albumu premia jest w portfelu (st-set-bonus)
   return c;
 }
-function battleReward(b) { return b.bot ? ({ 1: 20, 0: 10, '-1': 5 }[b.won] || 0) : ({ 1: 50, 0: 25, '-1': 10 }[b.won] || 0); }
-// 🪙 dwie waluty: 💎 kryształy (naklejki, skrzynki, skiny, motywy) i 🪙 złoto (bohater: broń, kuźnia, mikstury, boostery).
-// Złoto zdobywasz w walkach (bossowie, wieża, łup). Starsze wpisy zostają kryształami (granica: S.stats.goldT).
-const GOLD_WHY = new Set(['boss', 'tower', 'loot', 'loot-dup', 'boss-event', 'gold-start', 'forge', 'forge-slot', 'gear', 'potion', 'boost', 'hero', 'hero-case', 'sk-reset', 'weapon-case', 'duel']);
-const goldWhy = why => GOLD_WHY.has(String(why || '').replace(/-[^-]*$/, '')) || GOLD_WHY.has(String(why || ''));
-const isGold = w => goldWhy(w.why) && w.t >= (S.stats.goldT || Infinity);
-const coins = () => earnedCoins() + S.wallet.reduce((a, w) => a + (isGold(w) ? 0 : w.n), 0);
-const gold = () => S.wallet.reduce((a, w) => a + (isGold(w) ? w.n : 0), 0);
+// od v411 💎 są za naukę, wyzwania, bossów i wygrane – drobne wypłaty (gry pamięciowe, remisy, porażki) zniknęły; stare wpisy liczą się po staremu
+const SIMP_T = new Date('2026-12-23T00:00').getTime();
+function battleReward(b) { if ((b.t || 0) >= SIMP_T) return b.won === 1 ? (b.bot ? 20 : 50) : 0; return b.bot ? ({ 1: 20, 0: 10, '-1': 5 }[b.won] || 0) : ({ 1: 50, 0: 25, '-1': 10 }[b.won] || 0); }
+// 💎 jedna waluta. Dawne złoto to zwykłe wpisy w portfelu, więc samo wlicza się 1:1. Wycofane rzeczy (cegły, żetony, 4 mikstury)
+// zostają w zapisie jako przedmioty, a ich wartość dolicza się do salda – dzięki temu nic nie zdubluje się przy synchronizacji.
+const LEGACY_VAL = { forgemat: { common: 20, rare: 40, mat: 40, epic: 80, legendary: 160, mythic: 300, ice: 100, green: 100, void: 200 }, uptok: { lvl: 300, wup: 150, rar: 600 }, potion: { guard: 50, bomb: 80, time: 50, phoenix: 150 } };
+let LEGACY = { a: null, n: -1, v: 0 };
+function legacyGems() {
+  const a = S.items; if (LEGACY.a === a && LEGACY.n === a.length) return LEGACY.v;
+  const q = {}; for (const i of a) if (LEGACY_VAL[i.kind]?.[i.key]) { const k = i.kind + '|' + i.key; q[k] = (q[k] || 0) + (i.q ?? 1); }
+  let v = 0; for (const k in q) { const [t, x] = k.split('|'); v += Math.max(0, q[k]) * LEGACY_VAL[t][x]; }
+  LEGACY = { a, n: a.length, v }; return v;
+}
+const coins = () => earnedCoins() + legacyGems() + S.wallet.reduce((a, w) => a + w.n, 0);
 function spend(n, why) {
-  if (goldWhy(why) && S.stats.goldT) { if (gold() < n) { toast(`Brakuje ${n - gold()} 🪙 złota – zdobywaj je w walkach z bossami`); return false; } S.wallet.push({ id: uid(), n: -n, why, t: Date.now() }); save(); return true; }
   if (coins() < n) { toast(`Brakuje ${n - coins()} 💎`); return false; }
   S.wallet.push({ id: uid(), n: -n, why, t: Date.now() }); save(); return true;
 }
-const itemCount = (kind, key) => S.items.filter(i => i.kind === kind && i.key === key).reduce((a, i) => a + (i.q ?? 1), 0);
+const itemCount = (kind, key) => kind === 'case' && CASE_ALIAS[key] ? CASE_ALIAS[key].reduce((a, k) => a + itemCountRaw('case', k), key === 'look' ? itemCountRaw('skincase', 'free') : 0) : itemCountRaw(kind, key);
+const itemCountRaw = (kind, key) => S.items.filter(i => i.kind === kind && i.key === key).reduce((a, i) => a + (i.q ?? 1), 0);
 const hasItem = (kind, key) => itemCount(kind, key) > 0;
 // 🎁 następna darmowa skrzynka: najpierw ta sama, potem dowolna inna, którą masz w ekwipunku
 const nextFreeCase = k => hasItem('case', k) ? k : Object.keys(CASES).find(x => hasItem('case', x)) || null;
@@ -144,11 +141,11 @@ let ownedStickers = () => [...new Set([...FREE_STICKERS, ...STICKERS.filter(s =>
 const stickerTile = (id, extra = '') => { const s = stickerById(id); if (!s) return ''; return `<span class="mini-st${fxCls(shinyLv(id))}" style="--rc:${RARITY[s.r].color}" title="${esc(s.name)}"${extra}>${stE(s)}</span>`; };
 const showcaseHTML = ids => (ids || []).filter(id => stickerById(id) || (typeof cosById === 'function' && cosById(id))).slice(0, 3).map(id => stickerById(id) ? stickerTile(id) : cosShowTile(id)).join('');
 const cosShowTile = id => { const c = cosById(id); return `<span class="cos-sc r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)} · ${COS_R[c.r].n}">${cosIconHTML(c)}</span>`; };
-const coinsHTML = () => `<button class="coins-pair" data-act="cur-help" aria-label="Twoje waluty – co to jest"><span class="coins">💎 ${coins()}</span>${S.stats.goldT ? `<span class="coins gold">🪙 ${gold()}</span>` : ''}</button>`;
-// 💰 jedno wyjaśnienie wszystkich walut: skąd są i na co idą (stuknij saldo w dowolnym miejscu)
-ACTIONS['cur-help'] = () => askBox({ icon: '💰', title: 'Twoje waluty', intro: 'Dwie główne waluty – każda z czegoś innego:', cancel: 'Zamknij', ok: 'Do sklepu',
-  steps: [['💎', `<b>Kryształy: ${coins()}</b><br><small>Zarabiasz <b>nauką</b>: wpisane odpowiedzi, cel dnia, zadania, sezon, liga. Wydajesz na skrzynki mistrza i skinów, motywy, naklejki.</small>`],
-    ['🪙', `<b>Złoto: ${gold()}</b><br><small>Zarabiasz <b>walką</b>: bossowie, wieża, pojedynki, Kumulacja, sezon. Wydajesz na skrzynie z bronią, kowala, bohaterów i 👑 Skarbiec legend.</small>`],
+const coinsHTML = () => `<button class="coins-pair" data-act="cur-help" aria-label="Twoje kryształy – skąd je brać"><span class="coins">💎 ${coins()}</span></button>`;
+// 💎 jedno wyjaśnienie: skąd są i na co idą (stuknij saldo w dowolnym miejscu)
+ACTIONS['cur-help'] = () => askBox({ icon: '💎', title: `Masz ${coins()} 💎`, intro: 'Jedna waluta na wszystko.', cancel: 'Zamknij', ok: 'Do sklepu',
+  steps: [['📚', '<b>Zarabiasz nauką</b><br><small>Dobra wpisana odpowiedź, ukończony zestaw, test, cel dnia i zadania dnia.</small>'],
+    ['🐉', '<b>I walką</b><br><small>Bossowie, wieża i wygrane pojedynki.</small>'], ['🛒', '<b>Wydajesz</b><br><small>Na broń, ulepszenia, postacie i wygląd.</small>'],
     ...(typeof PREM !== 'undefined' && PREM.bal != null ? [['💠', `<b>Premium: ${PREM.bal}</b><br><small>Osobna waluta właściciela – tylko na rzeczy premium.</small>`]] : [])] }).then(ok => { if (ok) go('#/shop'); });
 
 function rollRarity(odds) {
@@ -161,39 +158,31 @@ function rollRarity(odds) {
 const mythicSt = () => { const L = STICKERS.filter(x => x.r === 'mythic' && !x.hatch); return L[Math.random() * L.length | 0]; };
 const stPool = theme => STICKERS.filter(s => !s.hatch && (!theme || s.t === theme));
 const rollSticker = (odds, theme) => { const r = rollRarity(odds), all = r === 'divine' ? stPool() : stPool(theme), pool = all.filter(s => s.r === r); const src = pool.length ? pool : all; return src[Math.random() * src.length | 0]; };
-// 🎁 zawartość skrzynek: przedmioty bohatera, mikstury, boostery, cegły do kuźni, złoto, kryształy i skiny postaci
-// ⬆️ żetony ulepszeń (8-bitowe ikony): używasz ich w Ekwipunku albo w zakładce Bohater
-const UPTOK = {
-  lvl: { n: 'Zwój poziomu', d: '+1 poziom postaci (i punkt umiejętności)', img: 'assets/e8/up.webp', r: 'legendary' },
-  wup: { n: 'Młot kowala', d: '+1 ulepszenie założonej broni od razu, bez czekania', img: 'assets/e8/tools.webp', r: 'epic' },
-  rar: { n: 'Gwiazda przemiany', d: 'zamienia założoną broń na wyższą rzadkość (ulepszenia zostają)', img: 'assets/e8/glowstar.webp', r: 'mythic' },
-};
-const CASE_CAT = { gear: ['⚔️', 'Broń i zbroja', '#f59e0b'], mat: ['🧱', 'Cegła do kuźni', '#64748b'], skin: ['🎨', 'Skin postaci', '#ec4899'],
-  lvl: ['⬆️', UPTOK.lvl.n, '#22c55e'], wup: ['🛠️', UPTOK.wup.n, '#3b82f6'], rar: ['💫', UPTOK.rar.n, '#a855f7'] };
+// 🎁 co może wypaść ze skrzynek
+const CASE_CAT = { gear: ['⚔️', 'Broń i zbroja', '#f59e0b'], skin: ['🎨', 'Skin postaci', '#ec4899'], cos: ['👑', 'Prestiż: tytuły, dymki, dodatki', '#8b5cf6'],
+  hero: ['🎭', 'Nowa postać', '#dc2626'], potion: ['🧪', 'Mikstura', '#22c55e'], gems: ['💎', 'Kryształy', '#0ea5e9'] };
+const GEAR_DUP = { common: 30, rare: 80, epic: 200, legendary: 500, mythic: 1500 };   // 💎 za duplikat broni (skrzynie i bossowie)
 const it8 = src => `<img class="st-img it8" src="${src}" alt="" draggable="false">`;
 const RS5 = ['common', 'rare', 'epic', 'legendary', 'mythic'];
 const pickW = o => { const e = Object.entries(o).filter(([, p]) => p > 0), sum = e.reduce((a, [, p]) => a + p, 0); let y = Math.random() * sum; for (const [k, p] of e) { if (y < p) return k; y -= p; } return e[0]?.[0]; };
 const tierPick = t => { const y = Math.random() * 100; let a = 0; for (let i = 0; i < t.length; i++) { a += t[i][1]; if (y < a || i === t.length - 1) return [t[i][0], RS5[i]]; } };
 const gearPool = r => typeof GEAR === 'undefined' ? [] : Object.keys(GEAR).filter(id => GEAR[id].r === r);
 function casePrize(cat, c, k) {
-  if (cat === 'gear') { let r = pickW(c.gear), pool = gearPool(r); for (let i = RS5.indexOf(r); !pool.length && i < RS5.length; i++) pool = gearPool(r = RS5[i]);
-    if (!pool.length) return casePrize('gold', c, k); const id = pool[Math.random() * pool.length | 0], g = GEAR[id];
-    return { kind: 'gear', id, r: g.r, e: '⚔️', name: g.name, ico: it8(fsrc(g.img)) }; }
-  if (cat === 'potion') { const ks = Object.keys(POTIONS), id = ks[Math.random() * ks.length | 0], n = k === 'epic' ? 2 : 1;
-    return { kind: 'potion', id, n, r: id === 'phoenix' ? 'epic' : 'rare', e: '🧪', name: POTIONS[id].name + (n > 1 ? ' ×' + n : ''), ico: it8(fsrc(POTIONS[id].img)) }; }
-  if (cat === 'boost') { const ks = Object.keys(BOOSTS), id = ks[Math.random() * ks.length | 0]; return { kind: 'boost', id, r: 'epic', e: '⏱️', name: BOOSTS[id].name, ico: it8(fsrc(BOOSTS[id].img)) }; }
-  if (cat === 'mat') { const id = pickW(c.mat), m = MATS[id], r = RARITY[id] ? id : 'epic', n = ['common', 'rare'].includes(id) ? 2 : 1;
-    return { kind: 'mat', id, n, r, e: '🧱', name: m.n + (n > 1 ? ' ×' + n : ''), ico: it8(`assets/mat8/${m.img}.webp`) }; }
-  if (cat === 'gold') { const [n, r] = tierPick(c.gold); return { kind: 'gold', id: 'gold' + n, n, r, e: '🪙', name: `+${n} 🪙`, ico: it8('assets/ui8b/gold.webp') }; }
-  if (cat === 'gems') { const [n, r] = tierPick(GEM_PRIZES[k] || GEM_PRIZES.basic); return { kind: 'gems', id: 'gems' + n, n, r, e: '💎', name: `+${n} 💎`, img: GEM8 }; }
+  if (cat === 'gear') { let r = pickW(c.gear || CASES.weapon.gear), pool = gearPool(r); for (let i = RS5.indexOf(r); !pool.length && i < RS5.length; i++) pool = gearPool(r = RS5[i]);
+    if (pool.length) { const id = pool[Math.random() * pool.length | 0], g = GEAR[id]; return { kind: 'gear', id, r: g.r, e: '⚔️', name: g.name, ico: it8(fsrc(g.img)) }; } }
+  if (cat === 'potion') { const ks = Object.keys(POTIONS), id = ks[Math.random() * ks.length | 0]; return { kind: 'potion', id, n: 2, r: 'rare', e: '🧪', name: POTIONS[id].name + ' ×2', ico: it8(fsrc(POTIONS[id].img)) }; }
   if (cat === 'skin' && typeof skinRoll === 'function') { const w = skinRoll(); return { kind: 'skin', id: skinKey(w.line, w.r), line: w.line, r: w.r, e: '🎨', name: `${SKIN_NAME[w.r]} skin · ${CHAR_LINES[w.line]?.name || w.line}`,
     ico: `<img class="st-img it8 skin" src="${skinSrc(w.line, typeof heroForm === 'function' ? heroForm() : 3, w.r)}" alt="" draggable="false">` }; }
-  if (UPTOK[cat]) { const T = UPTOK[cat]; return { kind: 'tok', id: cat, r: T.r, e: CASE_CAT[cat][0], name: T.n, ico: it8(T.img) }; }
-  return casePrize('mat', { mat: { common: 100 } }, k);
+  if (cat === 'cos' && typeof cosRoll === 'function') { const w = cosRoll(); if (w) return { kind: 'cos', id: w.id, r: w.r, e: '👑', name: `${w.n} · ${COS_T1[w.t]}`, ico: cosIconHTML(w) }; }
+  if (cat === 'hero') {   // tylko postacie, których nie masz; komplet → skin
+    const by = {}; for (const [l, G] of Object.entries(HERO_GET)) if (G.t !== 'basic' && !ownsHero(l)) (by[G.t] = by[G.t] || []).push(l);
+    const t = Object.keys(by).length && pickW(Object.fromEntries(Object.keys(by).map(x => [x, HERO_ODDS[x]]))); if (!t) return casePrize('skin', c, k);
+    const l = by[t][Math.random() * by[t].length | 0]; return { kind: 'hero', id: l, r: t, e: '🎭', name: CHAR_LINES[l].name, ico: `<span class="case-hero">${heroArt(l, 0, 'w')}</span>` }; }
+  const [n, r] = tierPick(c.gems || CASES.daily.gems); return { kind: 'gems', id: 'gems' + n, n, r, e: '💎', name: `+${n} 💎`, img: GEM8 };
 }
 function rollPrize(k, odds, force) {
-  const c = CASES[k] || CASES.basic;
-  if (force && CASE_CAT[force]) return casePrize(force, { gear: { epic: 100 }, mat: { epic: 100 }, ...c }, k);
+  const c = CASES[k] || CASES.daily;
+  if (force && CASE_CAT[force]) return casePrize(force, { gear: { epic: 100 }, ...c }, k);
   if (force && RARITY[force] && typeof GEAR !== 'undefined') return casePrize('gear', { gear: { [force]: 100 } }, k);
   return casePrize(pickW(c.pool), c, k);
 }
@@ -205,9 +194,11 @@ function caseDrops(k) {
     const P = w / sum * 100, [ic] = CASE_CAT[cat];
     const byR = (odds, name, ico) => { const s = Object.values(odds).reduce((a, b) => a + b, 0); for (const [r, p] of Object.entries(odds)) add(P * p / s, { kind: cat, e: ic, name: name(r), r: RARITY[r] ? r : 'epic', ico: ico(r) }, cat); };
     if (cat === 'gear') byR(c.gear, r => { const n = gearPool(r).length; return `Losowy przedmiot (${n} do zdobycia)`; }, r => { const g = gearPool(r)[0]; return g ? it8(fsrc(GEAR[g].img)) : ic; });
-    else if (cat === 'mat') byR(c.mat, r => MATS[r].n + ' · ' + MATS[r].d, r => it8(`assets/mat8/${MATS[r].img}.webp`));
+    else if (cat === 'cos') byR(Object.fromEntries(Object.entries(COS_R).map(([r, x]) => [r, x.w])), r => `Prestiż: ${COS_R[r].n.toLowerCase()}`, () => crateImg('prest'));
+    else if (cat === 'hero') byR(HERO_ODDS, r => `Postać: ${HERO_TIER[r][0].toLowerCase()}`, () => crateImg('hero'));
+    else if (cat === 'gems') c.gems.forEach(([n, p], i) => add(P * p / 100, { kind: 'gems', name: `+${n} 💎`, r: RS5[i], ico: it8(GEM8) }, cat));
+    else if (cat === 'potion') Object.entries(POTIONS).forEach(([, x], i, L) => add(P / L.length, { kind: 'potion', name: `${x.name} ×2 – ${x.desc}`, r: 'rare', ico: it8(fsrc(x.img)) }, cat));
     else if (cat === 'skin') byR(typeof SKIN_ODDS !== 'undefined' ? SKIN_ODDS : { rare: 100 }, r => `Skin ${(SKIN_NAME?.[r] || r).toLowerCase()}`, r => typeof skinSrc === 'function' ? `<img class="st-img it8 skin" src="${skinSrc(typeof heroLine === 'function' && hasSkins(heroLine()) ? heroLine() : 'cat', 3, r)}" alt="">` : ic);
-    else if (UPTOK[cat]) add(P, { kind: 'tok', e: ic, name: `${UPTOK[cat].n} – ${UPTOK[cat].d}`, r: UPTOK[cat].r, ico: it8(UPTOK[cat].img) }, cat);
   }
   return out;
 }
@@ -217,11 +208,11 @@ function caseDropsHTML(k) {
   const c = CASES[k], d = caseDrops(k);
   const sum = g => d.filter(x => x.group === g).reduce((a, x) => a + x.p, 0);
   const row = ({ p, x }) => `<div class="drop-row" style="--rc:${RARITY[x.r].color}"><span class="drop-ic">${prIco(x)}</span>
-    <span class="grow"><b>${esc(x.name)}</b><small style="color:${RARITY[x.r].color}">${x.kind === 'respin' ? 'Darmowe losowanie' : RARITY[x.r].name}</small></span><b class="drop-p">${pctFmt(p)}</b></div>`;
+    <span class="grow"><b>${esc(x.name)}</b><small style="color:${RARITY[x.r].color}">${RARITY[x.r].name}</small></span><b class="drop-p">${pctFmt(p)}</b></div>`;
   const sec = (g, title) => d.some(x => x.group === g) ? `<h3>${title} <small class="muted">${pctFmt(sum(g))}</small></h3>${d.filter(x => x.group === g).sort((a, b) => b.p - a.p).map(row).join('')}` : '';
   return `<div class="drops-box"><div class="row nowrap"><span class="drops-crate">${crateImg(k)}</span><div class="grow"><b style="font-size:18px">${c.name}</b><div class="small muted">Zawartość skrzynki i szanse na każdą nagrodę</div></div><button class="iconbtn" data-act="drops-close">✕</button></div>
     <div class="drops-list">${Object.keys(CASE_CAT).map(g => sec(g, CASE_CAT[g][0] + ' ' + CASE_CAT[g][1])).join('')}</div>
-    <p class="small muted" style="margin:0">Szanse sumują się do 100%. Duplikat przedmiotu zamienia się w cegłę do kuźni, duplikat skinu – w kryształy. Żetony ulepszeń używasz w Ekwipunku.</p></div>`;
+    <p class="small muted" style="margin:0">Szanse sumują się do 100%. Duplikat zawsze zamienia się w 💎.${k === 'look' ? ' Gdy masz już wszystkie postacie, zamiast nich wypada skin.' : ''}</p></div>`;
 }
 function showCaseDrops(k) {
   document.querySelector('.drops-ov')?.remove();
@@ -232,43 +223,33 @@ function showCaseDrops(k) {
 const prizeTile = s => `<div class="tile${s.kind ? ' prize-' + s.kind : ''}" style="--rc:${RARITY[s.r].color}"><span>${prIco(s)}</span><small>${esc(s.name)}</small></div>`;
 // przyznanie nagrody ze skrzynki (zwraca true, gdy to duplikat)
 function grantPrize(won, k) {
-  const key = 'case-' + uid();
+  const key = 'case-' + uid(), dup = n => { won.dup = n; S.wallet.push({ id: key, n, why: 'case-dup', t: Date.now() }); };
   if (won.kind === 'gems') { S.wallet.push({ id: key, n: won.n, why: 'case-gems', t: Date.now() }); if (won.r === 'legendary' || won.r === 'mythic') S.stats.jackpot = 1; if (won.r === 'mythic') S.stats.megaGems = 1; }
-  else if (won.kind === 'gold') S.wallet.push({ id: key, n: won.n, why: 'loot', t: Date.now() });
-  else if (won.kind === 'respin') addItem('case', k, 1, 'respin-' + uid());
-  else if (won.kind === 'gear') { if (ownsGear(won.id)) { won.dup = 1; won.matK = MATS[won.r] ? won.r : 'common'; addItem('forgemat', won.matK, 1, key); } else addItem('gear', won.id, 1, key); }
+  else if (won.kind === 'gear') ownsGear(won.id) ? dup(GEAR_DUP[won.r] || 30) : addItem('gear', won.id, 1, key);
   else if (won.kind === 'potion') addItem('potion', won.id, won.n || 1, key);
-  else if (won.kind === 'boost') addItem('boost', won.id, 1, key);
-  else if (won.kind === 'mat') addItem('forgemat', won.id, won.n || 1, key);
-  else if (won.kind === 'tok') addItem('uptok', won.id, 1, key);
-  else if (won.kind === 'skin') { if (skinOwned(won.line, won.r)) { won.dup = 1; S.wallet.push({ id: key, n: SKIN_DUP[won.r], why: 'skin-dup', t: Date.now() }); } else addItem('skin', won.id, 1, key); }
+  else if (won.kind === 'skin') skinOwned(won.line, won.r) ? dup(SKIN_DUP[won.r]) : addItem('skin', won.id, 1, key);
+  else if (won.kind === 'cos') hasItem('cos', won.id) ? dup(COS_R[won.r].dup) : addItem('cos', won.id, 1, key);
+  else if (won.kind === 'hero') addItem('hero', won.id, 1, key);
   if (['legendary', 'mythic'].includes(won.r) && won.kind !== 'gems') S.stats.legendary = 1;
   return !!won.dup;
 }
-const prizeMsg = won => won.kind === 'gems' ? 'Kryształy dodane do salda 💎' : won.kind === 'gold' ? 'Złoto dodane do sakiewki bohatera 🪙'
-  : won.kind === 'respin' ? 'Otwierasz tę skrzynkę jeszcze raz – za darmo!'
-  : won.kind === 'gear' ? (won.dup ? `Masz już ten przedmiot – dostajesz ${MATS[won.matK]?.n || 'cegłę'} do kuźni 🧱.` : 'Nowy przedmiot w ekwipunku bohatera – załóż go w zakładce Bohater ⚔️.')
-  : won.kind === 'skin' ? (won.dup ? `Masz już ten skin – dostajesz +${SKIN_DUP[won.r]} 💎.` : 'Nowy skin postaci – załóż go w Bohater → Postać 🎨.')
-  : won.kind === 'potion' ? 'Mikstura czeka w plecaku na walkę z bossem 🧪.' : won.kind === 'boost' ? 'Booster czeka w zakładce Bohater – włącz go, kiedy chcesz ⏱️.'
-  : won.kind === 'mat' ? 'Cegła do kuźni – skraca ulepszanie broni 🧱.' : won.kind === 'tok' ? `${UPTOK[won.id].d}. Użyj go w Ekwipunku 🎒.` : '';
+const prizeMsg = won => won.dup ? `Masz to już – dostajesz <b>+${won.dup} 💎</b>.` : ({ gems: 'Kryształy dodane do salda.', gear: 'Nowy przedmiot – załóż go w zakładce Bohater.', skin: 'Nowy wygląd postaci we wszystkich ewolucjach.',
+  cos: 'Widać to przy Tobie w rankingu, czacie i pojedynkach.', hero: 'Nowa postać z własnymi umiejętnościami!', potion: 'Czeka na walkę z bossem.' }[won.kind] || '');
+// przyciski pod wygraną: od razu użyj tego, co wypadło
+const prizeUse = won => won.dup || won.kind === 'gems' || won.kind === 'potion' ? '' : won.kind === 'skin' ? `<button class="grow" data-act="skin-eq" data-l="${won.line}" data-r="${won.r}">Załóż</button>`
+  : won.kind === 'cos' ? `<button class="grow" data-act="cos-equip" data-id="${won.id}">${myCos()?.[cosById(won.id).t] === won.id ? '✓ Założone' : 'Załóż'}</button>` : won.kind === 'hero' ? `<button class="grow" data-act="hero-line" data-k="${won.id}">Graj nią</button>`
+  : `<button class="grow" data-act="hero-eq" data-id="${won.id}">${hero().eq[GEAR[won.id].slot] === won.id ? '✓ Założone' : 'Załóż'}</button>`;
 
 // ---------- sklep
 ROUTES.shop = () => {
-  const freeKinds = Object.keys(CASES).filter(k => hasItem('case', k));
-  const freeN = freeKinds.reduce((a, k) => a + itemCount('case', k), 0);
   return { tab: 'train', html: `
   <div class="row nowrap"><button class="iconbtn" data-go="#/battles">‹</button><h1 class="grow">Sklep</h1>${coinsHTML()}</div>
-  <details class="small muted shop-info"><summary>Skąd brać kryształy 💎?</summary>
-    <p><b>✍️ Udowodniona wiedza (najwięcej):</b> wpisana dobra odpowiedź = 1 💎 (prawie dobrze 0,6), 🔥 10 wpisanych dobrze z rzędu = +5 💎, 🌳 karta zapamiętana na 3 tygodnie = +3 💎 (przewijana +1), ukończony zestaw (wpisywanie ×2), testy ABCD / pisemne (do 150 💎 dziennie). Przewijanie bez wpisywania daje mało.</p>
-    <p>Poza tym: bitwy, osiągnięcia (od 30 💎 za łatwe do 600 💎 za legendarne, platyna 2000 💎), dni z celem dziennym (20 💎), zadania dnia, testy, gry pamięciowe – i skrzynki. 🌞 <b>Codzienna skrzynka</b> (lepsze szanse!) za ukończony zestaw fiszek albo cel dzienny.</p></details>
-  ${freeN ? `<div class="banner row nowrap"><span class="grow">🎁 Masz <b>${freeN}</b> darmowe ${plural(freeN, 'skrzynkę', 'skrzynki', 'skrzynek')}: ${freeKinds.map(k => `${crateImg(k, 'inline')} ${CASES[k].name} ×${itemCount('case', k)}`).join(', ')}</span>
-    <button class="primary sm" data-go="#/case/${freeKinds[0]}?free=1">Otwórz</button></div>` : ''}
   <div class="card case-groups"><h2 style="margin-top:0">Skrzynki</h2>
-    <p class="small muted" style="margin:0 0 10px">Skiny postaci, cegły do kuźni i żetony ulepszeń: ⬆️ +1 poziom postaci, 🛠️ +1 ulepszenie broni, 💫 wyższa rzadkość broni. Broń wypada tylko ze skrzyń z bronią. Stuknij skrzynkę, żeby zobaczyć dokładne szanse.</p>
-    <div class="case-list">${['weapon', 'forge', 'epic', 'skin', 'royal'].filter(k => CASES[k]).map(k => { const c = CASES[k], sum = Object.values(c.pool).reduce((a, b) => a + b, 0);
+    <div class="case-list">${['daily', 'weapon', 'look', 'royal'].map(k => { const c = CASES[k], n = itemCount('case', k); if (c.old && n < 1) return '';
       return `<div class="case-row ${k}"><div class="ci" data-act="case-drops" data-k="${k}" role="button" title="Zawartość i szanse">${caseIco(k)}</div>
-        <div class="grow cr-mid"><b data-act="case-drops" data-k="${k}">${c.name}</b><div class="small muted cr-what">${Object.keys(c.pool).map(x => CASE_CAT[x][1]).join(' · ')}</div><div class="odds-bar" title="${Object.entries(c.pool).map(([x, p]) => `${CASE_CAT[x][1]} ${Math.round(p / sum * 100)}%`).join(' · ')}">${Object.entries(c.pool).map(([x, p]) => `<i style="flex:${p};background:${CASE_CAT[x][2]}"></i>`).join('')}</div></div>
-        <div class="cr-btns"><button class="sm ghost" data-act="case-drops" data-k="${k}" title="Zawartość i szanse">📋</button><button class="primary sm${c.cur === 'gold' ? ' gold-btn' : ''}" data-go="#/case/${k}">${casePriceTxt(c)}</button></div></div>`; }).join('')}</div></div>
+        <div class="grow cr-mid"><b data-act="case-drops" data-k="${k}">${c.name}</b><div class="small muted cr-what">${{ daily: 'Kryształy, mikstury, czasem broń albo skin', weapon: 'Zawsze broń albo zbroja', look: 'Skiny, prestiż i nowe postacie', royal: 'Epicki przedmiot lub lepszy' }[k]}</div>
+          <button class="cr-odds" data-act="case-drops" data-k="${k}">Zawartość i szanse</button></div>
+        <div class="cr-btns">${n > 0 ? `<button class="primary sm" data-go="#/case/${k}?free=1">Otwórz${n > 1 ? ` (${n})` : ''}</button>` : c.freeOnly ? '<small class="muted cr-how">za naukę,<br>raz dziennie</small>' : `<button class="primary sm" data-go="#/case/${k}">${casePriceTxt(c)}</button>`}</div></div>`; }).join('')}</div></div>
   <div class="card row nowrap inv-cta" data-go="#/inv"><span style="font-size:34px">🎒</span><div class="grow"><b>Ekwipunek</b>
     <div class="small muted">Skrzynki do otwarcia i naklejki do czatu</div></div><span style="font-size:22px">›</span></div>
   <div class="card"><h2 style="margin-top:0">Efekty zwycięstwa</h2><div class="effects">${EFFECTS.map(e => {
@@ -283,7 +264,7 @@ let SPIN = null;
 ROUTES.case = (parts, q) => {
   const k = parts[1], c = CASES[k]; if (!c) return { html: '<a href="#/shop">Wróć</a>' };
   // tryb testowy (panel hosta): bez kosztu, nic nie trafia do albumu
-  const test = q.get('test') && typeof hostUnlocked === 'function' && hostUnlocked() ? (RARITY[q.get('r')] || ['gems', 'respin', 'jackpot', 'mega', ...Object.keys(CASE_CAT)].includes(q.get('r')) ? q.get('r') : 'any') : '';
+  const test = q.get('test') && typeof hostUnlocked === 'function' && hostUnlocked() ? (RARITY[q.get('r')] || Object.keys(CASE_CAT).includes(q.get('r')) ? q.get('r') : 'any') : '';
   const free = !test && q.get('free') && hasItem('case', k);
   if (!SPIN || SPIN.k !== k) SPIN = { k, phase: 'ready' };
   const tiles = (SPIN.strip || (SPIN.idle = SPIN.idle || Array.from({ length: 9 }, () => rollPrize(k, c.odds)))).map(prizeTile).join('');
@@ -296,10 +277,12 @@ ROUTES.case = (parts, q) => {
   <div class="studybar"><button class="iconbtn" data-act="case-close">✕</button><div class="title">${c.icon} ${c.name}</div>${coinsHTML()}</div>
   <div class="roulette"><div class="marker"></div><div class="strip" id="strip">${tiles}</div></div>
   ${SPIN.phase === 'done' && won ? `<div class="card center reveal" style="--rc:${RARITY[won.r].color}">
-      <div class="big-st">${prIco(won)}</div><b style="font-size:22px">${won.kind === 'gems' ? `+${won.n} kryształów` : won.kind === 'gold' ? `+${won.n} złota` : won.kind === 'respin' ? 'Losuj jeszcze raz!' : esc(won.name)}</b>
-      <div style="color:${RARITY[won.r].color};font-weight:700">${won.kind === 'tok' ? `Żeton ulepszenia · ${RARITY[won.r].name}` : `${CASE_CAT[won.kind]?.[1] || ''} · ${RARITY[won.r].name}`}</div>
+      <div class="big-st">${prIco(won)}</div><b style="font-size:22px">${won.kind === 'gems' ? `+${won.n} kryształów` : esc(won.name)}</b>
+      <div style="color:${RARITY[won.r].color};font-weight:700">${CASE_CAT[won.kind]?.[1].split(':')[0] || ''} · ${RARITY[won.r].name}</div>
       <p class="small muted">${SPIN.test ? '🧪 Tryb testowy – nic nie trafia na konto.' : prizeMsg(won)}</p>
-      <div class="row"><button class="primary grow${won.kind === 'respin' ? ' pulse' : ''}" data-act="case-again" data-k="${k}" data-test="${SPIN.test || ''}">${won.kind === 'respin' ? '🔁 Losuj jeszcze raz' : (() => { const nk = !SPIN.test && nextFreeCase(k); return nk ? `🎁 Otwórz kolejną darmową${nk !== k ? ` · ${CASES[nk].name}` : ''}` : 'Otwórz kolejną'; })()}</button><button class="grow" data-go="${SPIN.test ? '#/host' : won.kind === 'tok' ? '#/inv' : won.kind === 'skin' || won.kind === 'gear' || won.kind === 'mat' ? '#/hero' : '#/shop'}">${SPIN.test ? 'Panel hosta' : won.kind === 'tok' ? 'Użyj żetonu' : won.kind === 'skin' || won.kind === 'gear' || won.kind === 'mat' ? 'Do bohatera' : 'Sklep'}</button></div></div>`
+      ${!SPIN.test && won.kind === 'cos' && !won.dup && ['legendary', 'mythic'].includes(won.r) && !S.settings.showGlobal ? `<button class="block cos-ann" data-act="cos-announce" data-id="${won.id}">📣 Ogłoś wszystkim (zobaczą Twój nick)</button>` : ''}
+      <div class="row case-btns">${SPIN.test ? `<button class="primary grow" data-act="case-again" data-k="${k}" data-test="${SPIN.test}">Jeszcze raz</button><button class="grow" data-go="#/host">Panel hosta</button>`
+        : `${prizeUse(won)}${(() => { const nk = nextFreeCase(k); return nk || !c.freeOnly ? `<button class="primary grow" data-act="case-again" data-k="${k}">${nk ? '🎁 Otwórz następną' : `Jeszcze raz · ${casePriceTxt(c)}`}</button>` : ''; })()}<button class="grow" data-act="case-close">Gotowe</button>`}</div></div>`
     : `<div class="odds center">${(() => { const sum = Object.values(c.pool).reduce((a, b) => a + b, 0); return Object.entries(c.pool).map(([x, p]) => `<span style="color:${CASE_CAT[x][2]}">${CASE_CAT[x][0]} ${CASE_CAT[x][1]} ${Math.round(p / sum * 100)}%</span>`).join(' '); })()}</div>
        <button class="ghost block" data-act="case-drops" data-k="${k}">📋 Zobacz cały drop i szanse</button>
        <button class="primary block" data-act="case-spin" data-k="${k}" data-free="${free ? 1 : ''}" data-test="${test}" ${SPIN.phase === 'spinning' ? 'disabled' : ''} style="min-height:58px;font-size:18px">
@@ -320,7 +303,7 @@ function spinCase(k, free, test) {
   if (test) { /* pokaz: bez opłaty */ }
   else if (c.freeOnly && !free) return toast('Tę skrzynkę dostajesz za codzienną naukę');
   else if (free) { if (!hasItem('case', k)) return; addItem('case', k, -1); }
-  else if (!spend(c.price, c.cur === 'gold' ? (k === 'weapon' ? 'weapon-case' : 'forge-case') : 'case-' + k)) return;
+  else if (!spend(c.price, 'case-' + k)) return;
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch { /* */ }
   const sfx = typeof CASE_SFX !== 'undefined' ? CASE_SFX : null;
   if (sfx) { if (typeof fxUnlock === 'function') fxUnlock(); sfx.open(); }
@@ -332,7 +315,7 @@ function spinCase(k, free, test) {
   const target = WIN * tile + tile / 2 - box / 2 + (Math.random() - .5) * tile * .7;
   el.style.transition = 'none'; el.style.transform = 'translateX(0)';
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    el.style.transition = 'transform 6.2s cubic-bezier(.06,.72,.12,1)'; el.style.transform = `translateX(${-target}px)`;
+    el.style.transition = 'transform 4s cubic-bezier(.08,.72,.12,1)'; el.style.transform = `translateX(${-target}px)`;
   }));
   let last = -1;
   const watch = () => {
@@ -345,18 +328,14 @@ function spinCase(k, free, test) {
   setTimeout(() => {
     if (!test) {
       SPIN.dup = grantPrize(won, k);
-      S.stats.cases = (S.stats.cases || 0) + 1;
+      S.stats.cases = (S.stats.cases || 0) + 1; if (won.kind === 'cos' && !won.dup && S.settings.showGlobal && ['legendary', 'mythic'].includes(won.r)) cosAnnounce(cosById(won.id));
     }
     SPIN.phase = 'done'; save(); render();
     const tr = $('#strip'); if (tr) { tr.style.transition = 'none'; tr.style.transform = `translateX(${-target}px)`; }
     if (sfx) sfx.reveal(['mythic', 'divine'].includes(won.r) ? 'legendary' : won.r); else { tick(880, .15, .12); setTimeout(() => tick(1320, .25, .12), 120); }
     if (won.kind === 'gems' && typeof FX !== 'undefined') setTimeout(() => { const ac = fxCtxGet(); if (ac) FX.sparkle(ac); }, 500);
-    if (won.kind === 'respin') celebrate('🔁 Losuj jeszcze raz!', 'Darmowe ponowne otwarcie skrzynki');
-    else if (won.r === 'divine') { celebrate(`🌈 BOSKA: ${won.name}!`, 'Rzadsza niż mityczna – tęczowa naklejka z holograficznym blaskiem!'); confetti(400); setTimeout(() => confetti(400), 800); setTimeout(() => confetti(300), 1600); }
-    else if (won.r === 'mythic') { celebrate(won.kind === 'gems' ? `💎 +${won.n} – MEGA JACKPOT!` : `🔴 MITYCZNA: ${won.name}!`, won.kind === 'gems' || won.mythicJackpot ? 'Szansa 0,1% – trafia się raz na 1000 skrzynek!' : 'Najrzadsza rzadkość w kolekcji!'); confetti(300); setTimeout(() => confetti(300), 900); }
-    else if (won.kind === 'gems') { if (won.r === 'legendary' || won.r === 'epic') celebrate(`💎 +${won.n}!`, won.r === 'legendary' ? 'JACKPOT!' : 'Kryształy'); else confetti(50); }
-    else if (won.r === 'legendary' || won.r === 'epic') celebrate(`${won.e} ${RARITY[won.r].name}!`, won.name); else confetti(50);
-  }, 6400);
+    confetti({ mythic: 300, legendary: 200, epic: 120 }[won.r] || 50);   // nagrodę widać na karcie – bez dodatkowego okienka
+  }, 4200);
 }
 
 Object.assign(ACTIONS, {
@@ -420,10 +399,9 @@ ROUTES.inv = () => {
   const st = ownedStickers().map(stickerById).filter(Boolean);
   return { tab: 'profile', html: `<div class="row nowrap"><button class="iconbtn" data-go="#/me">‹</button><h1 class="grow">🎒 Ekwipunek</h1>${coinsHTML()}</div>
     ${gifCollectionHTML()}
-    ${upTokHTML()}
     <div class="card"><h2 style="margin-top:0">🎁 Skrzynki do otwarcia</h2>
       ${cases.length ? cases.map(k => `<div class="row nowrap inv-case"><span class="inv-crate">${crateImg(k)}</span><b class="grow">${CASES[k].name} ×${itemCount('case', k)}</b><button class="primary sm" data-go="#/case/${k}?free=1">Otwórz</button></div>`).join('')
-        : '<p class="small muted" style="margin:0">Brak – darmowe skrzynki dostajesz za wygrane bitwy, zestawy fiszek i nagrody dnia. <a href="#/shop">Sklep ›</a></p>'}</div>
+        : '<p class="small muted" style="margin:0">Brak. Codzienną skrzynkę dostajesz raz dziennie za naukę. <a href="#/shop">Sklep ›</a></p>'}</div>
     <div class="card"><div class="row nowrap"><h2 class="grow" style="margin:0">🃏 Naklejki</h2><span class="small muted">${st.length}</span></div>
       <p class="small muted">Stały zestaw dla każdego – wysyłasz je przeciwnikowi w bitwie, w duecie i na czacie ze znajomymi. Stuknij, żeby zobaczyć animację.</p>
       <div class="inv-st">${st.map(s => `<span style="--rc:${RARITY[s.r].color}" data-act="st-preview" data-id="${s.id}" title="${esc(s.name)}">${stE(s)}</span>`).join('')}</div></div>` };
@@ -438,7 +416,13 @@ Object.assign(ACTIONS, {
   },
 });
 
-on('start', () => { if (!S.stats.goldT) { S.stats.goldT = Date.now(); S.wallet.push({ id: 'gold-start', n: 300, why: 'gold-start', t: S.stats.goldT + 1 }); save(); setTimeout(() => toast('🪙 Nowa waluta: złoto na bohatera (broń, kuźnia, mikstury). Na start +300 🪙', 5000), 2500); } });
+// v411: jedna waluta. Nowe osoby dostają 300 💎 na start; dotychczasowym raz pokazujemy, co się zmieniło
+on('start', () => {
+  if (S.stats.simp) return; S.stats.simp = 1;
+  if (!S.stats.goldT) { S.stats.goldT = Date.now(); if (!S.wallet.some(w => w.id === 'gold-start')) S.wallet.push({ id: 'gold-start', n: 300, why: 'gold-start', t: Date.now() }); }
+  else { const v = legacyGems(); setTimeout(() => toast(`💎 Teraz jest jedna waluta. Twoje złoto${v ? `, cegły, żetony i wycofane mikstury (+${v} 💎)` : ''} dodaliśmy do kryształów.`, 7000, '#/shop'), 2500); }
+  save();
+});
 
 // ⚖️ treści z cudzymi prawami (żaby w stylu Pepe, puszki z logo, zdjęcie kota i GIF-y z memów) zostały usunięte – zwrot w kryształach
 const COPY_GONE = { soldiercat: 500, angry: 120, px005: 50, px021: 120, px032: 50, px039: 250, px111: 50, px132: 50, px119: 50, px124: 120 };
@@ -472,7 +456,6 @@ const ST_OLD_T = 1793554663000;   // wpisy „historyczne” (zarobione przed zm
 const ST_REFUND = { common: 20, rare: 60, epic: 180, legendary: 600, mythic: 2500, divine: 5000 };
 on('start', () => {
   let ch = 0;
-  for (const i of S.items || []) if (i.kind === 'case' && CASE_OLD[i.key]) { i.key = CASE_OLD[i.key]; ch = 1; }   // nieotwarte stare skrzynki → zapasów
   const has = id => S.wallet.some(w => w.id === id);
   if (!S.stats.stRetired) {
     let set = 0; for (const r in SET_BONUS) if (setComplete(r)) set += SET_BONUS[r];
@@ -488,42 +471,6 @@ on('start', () => {
   }
   if (ch) save();
 });
-
-// ⬆️ użycie żetonów ulepszeń
-function upTokUse(k) {
-  if (itemCount('uptok', k) < 1) return;
-  const h = hero(), w = h.eq?.w, g = GEAR[w];
-  if (k === 'lvl') {
-    const L = heroLvAt(h.xp); if (L.max) return toast('Bohater ma już maksymalny poziom');
-    addItem('uptok', k, -1); giveXP((L.need - L.cur + 1) / (S.settings.hardcore ? .5 : 1), UPTOK.lvl.n); save(); return render();
-  }
-  if (!g) return toast('Najpierw załóż broń (Bohater → Ekwipunek)');
-  if (typeof forgeJobs === 'function' && forgeJobs(h).some(j => j.id === w)) return toast('Ta broń jest teraz w kuźni – odbierz ją najpierw');
-  if (k === 'wup') {
-    const f = h.forge[w] || 0; if (f >= FORGE_MAX) return toast(`${g.name} ma już maksymalne ulepszenie +${FORGE_MAX}`);
-    addItem('uptok', k, -1); h.forge[w] = f + 1; h.mod = Date.now(); save();
-    celebrate(`🛠️ ${g.name} +${f + 1}!`, 'Kowal ulepszył broń od razu'); return render();
-  }
-  if (k === 'rar') {
-    let i = RS5.indexOf(g.r), pool = [];
-    while (!pool.length && ++i < RS5.length) pool = Object.keys(GEAR).filter(id => GEAR[id].slot === g.slot && GEAR[id].r === RS5[i]);
-    if (!pool.length) return toast('To już broń najwyższej rzadkości');
-    const fresh = pool.filter(id => !ownsGear(id)), nid = (fresh.length ? fresh : pool)[Math.random() * (fresh.length || pool.length) | 0], n = GEAR[nid];
-    if (!confirm(`${g.name} (${RARITY[g.r].name.toLowerCase()}) zamieni się w ${RARITY[n.r].name.toLowerCase()} broń. Ulepszenia z kuźni zostają. Użyć?`)) return;
-    addItem('uptok', k, -1); addItem('gear', nid, 1, 'rar-' + uid()); addItem('gear', w, -1, 'rarout-' + uid());
-    h.forge[nid] = Math.max(h.forge[nid] || 0, h.forge[w] || 0); h.eq.w = nid; h.mod = Date.now(); save();
-    celebrate(`💫 ${n.name}!`, `${RARITY[n.r].name} · ulepszenie +${h.forge[nid] || 0}`); if (['legendary', 'mythic'].includes(n.r)) confetti(160); return render();
-  }
-}
-ACTIONS['uptok-use'] = el => upTokUse(el.dataset.k);
-function upTokHTML(compact) {
-  const ks = Object.keys(UPTOK).filter(k => itemCount('uptok', k) > 0); if (compact && !ks.length) return '';
-  const w = typeof hero === 'function' ? GEAR[hero().eq?.w] : null;
-  return `<div class="${compact ? 'uptok-box' : 'card'}"><h2 style="margin-top:0">⬆️ Żetony ulepszeń</h2>
-    ${ks.length ? `<div class="uptok-list">${ks.map(k => { const T = UPTOK[k]; return `<div class="row nowrap uptok" style="--rc:${RARITY[T.r].color}">${it8(T.img)}<div class="grow"><b>${T.n} ×${itemCount('uptok', k)}</b><small class="muted">${T.d}</small></div><button class="primary sm" data-act="uptok-use" data-k="${k}">Użyj</button></div>`; }).join('')}</div>
-      <p class="small muted" style="margin:8px 0 0">${w ? `Założona broń: <b>${esc(w.name)}</b> · ${RARITY[w.r].name.toLowerCase()} · +${hero().forge[hero().eq.w] || 0}` : 'Młot i Gwiazda działają na założoną broń.'}</p>`
-      : '<p class="small muted" style="margin:0">Brak – wypadają ze Skrzynki kowala (🪙), Skrzynki mistrza i skrzynek za naukę. <a href="#/shop">Sklep ›</a></p>'}</div>`;
-}
 
 // 🎯 cel dzienny zapisany w portfelu (stałe id = dzień): po synchronizacji każde urządzenie liczy go tak samo, niezależnie od własnego ustawienia celu
 function goalWallet() {

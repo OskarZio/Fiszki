@@ -38,7 +38,7 @@ let HOST_ST = null;
     if (r.error) return toast(/function|schema cache|does not exist/i.test(r.error.message || '') ? 'Wgraj nowy supabase.sql (Aktualizacja bazy)' : /no such/.test(r.error.message) ? 'Nie ma gracza o kodzie ' + code : /no backup/.test(r.error.message) ? 'Brak kopii – ten gracz nie był karany od tej wersji bazy' : 'Błąd: ' + r.error.message, 4000);
     toast(`✓ ${el.textContent} – ${r.data || code}`); hostStatsLoad(); if (el.dataset.code) admPlayerPopup(code); };
   ACTIONS['host-ban'] = async el => { const on = el.dataset.on === '1', code = el.dataset.code;
-    if (on && !confirm(`🚫 Wyzerować i zablokować kryształy, złoto i przedmioty gracza ${code}?\nMożesz to potem cofnąć (Odblokuj), ale wyzerowanych rzeczy to nie przywróci.`)) return;
+    if (on && !confirm(`🚫 Wyzerować i zablokować kryształy i przedmioty gracza ${code}?\nMożesz to potem cofnąć (Odblokuj), ale wyzerowanych rzeczy to nie przywróci.`)) return;
     const pass = admPass(); if (!pass) return; const r = await SB.rpc('admin_ban', { p_code: code, p_on: on, p_pass: pass }); if (admPassErr(r)) return;
     if (r.error) return toast(/function|schema cache|does not exist/i.test(r.error.message || '') ? 'Wgraj nowy supabase.sql (Aktualizacja bazy)' : 'Błąd: ' + r.error.message, 4000);
     toast(on ? `🚫 Zablokowano ${code}` : `✅ Odblokowano ${code}`); hostStatsLoad(); if (el.closest('.adm-pop')) admPlayerPopup(code); }; }
@@ -64,10 +64,10 @@ function admStatsHTML() {
       <div class="adm-uhead" data-act="adm-player" data-code="${esc(x.code || '')}" role="button"><b>${esc(x.nick || (x.no_profile ? 'bez profilu' : 'bez nicku'))}${x.me ? ' · Ty' : ''}</b> <span class="muted">${esc(x.code || '')}</span>
         <div class="muted">${x.no_data ? 'jeszcze nic nie zapisał' : `${n(x.gems)} 💎 · ${n(x.items)} przedm.${x.reviews != null ? ` · ${n(x.reviews)} powt.` : ''}`} · konto od ${x.created_at ? new Date(x.created_at).toLocaleDateString('pl-PL') : '?'}${x.updated_at ? ` · ostatnio ${new Date(x.updated_at).toLocaleDateString('pl-PL')}` : ''}</div></div>
       <div class="adm-ubtns">${x.me ? '' : x.friend ? '<span class="muted">✓ znajomy</span>' : `<button class="sm" data-act="adm-friend" data-id="${esc(x.id || '')}">➕ Znajomy</button>`}${x.me ? '' : `<button class="sm" data-act="adm-cls" data-id="${esc(x.id || '')}">🏫 Do klasy</button><button class="sm" data-act="adm-deck" data-id="${esc(x.id || '')}">📤 Fiszki</button>`}${x.code && !x.me ? `<button class="sm ${x.banned ? '' : 'danger'}" data-act="host-ban" data-code="${esc(x.code)}" data-on="${x.banned ? 0 : 1}" title="${x.banned ? 'Odblokuj' : 'Wyzeruj i zablokuj kryształy/przedmioty'}">${x.banned ? '✅ Odblokuj' : '🚫 Zablokuj'}</button>` : ''}</div></div>`).join('') || '—'}</div>
-      <p class="small muted">🚫 Zablokuj = kryształy, złoto i przedmioty gracza znikają i nie da się ich odbudować (każdy zapis jest czyszczony), dopóki nie odblokujesz.</p>
+      <p class="small muted">🚫 Zablokuj = kryształy i przedmioty gracza znikają i nie da się ich odbudować (każdy zapis jest czyszczony), dopóki nie odblokujesz.</p>
       <h4>🛡️ Kara dla gracza</h4><div class="adm-tools">
         <div class="row nowrap"><input id="adm-code" class="grow" placeholder="Kod gracza (np. A88BEB31)" maxlength="12" autocapitalize="characters" style="text-transform:uppercase;margin:0"><button class="primary" data-act="adm-show">🔎 Dane</button></div><div class="spacer"></div>
-        <div class="adm-btns">${[['wallet', '💸 Zabierz kryształy i złoto'], ['items', '🎒 Zabierz przedmioty'], ['stickers', '🃏 Zabierz naklejki'], ['all', '🧹 Zabierz wszystko'],
+        <div class="adm-btns">${[['wallet', '💸 Zabierz kryształy'], ['items', '🎒 Zabierz przedmioty'], ['stickers', '🃏 Zabierz naklejki'], ['all', '🧹 Zabierz wszystko'],
           ['shadow', '👻 Cień (myśli, że ma)'], ['unshadow', '👻 Zdejmij cień'], ['clown', '🤡 Zrób klauna'], ['unclown', '🙂 Zdejmij klauna'], ['flip', '🙃 Ekran do góry nogami'], ['msg', '💬 Wyślij wiadomość'], ['restore', '♻️ Przywróć wszystko']].map(([k, l]) => `<button class="sm${['wallet', 'items', 'stickers', 'all'].includes(k) ? ' danger' : ''}" data-act="host-act" data-k="${k}">${l}</button>`).join('')}</div>
         <p class="small muted">Stuknij gracza na liście wyżej, żeby zobaczyć jego dane i ukarać go w okienku. Zabrane rzeczy znikają też na jego telefonie przy najbliższej synchronizacji – nie da się ich odzyskać. Klaun = 🤡 przed nickiem w rankingu i czacie. ♻️ Przywróć = oddaje wszystko sprzed pierwszej kary (kopia robi się automatycznie) i zdejmuje cień oraz blokadę. 👻 Cień = gracz dalej widzi u siebie wszystko, ale w chmurze tego nie ma: inni nie widzą jego gabloty i prestiżu, a na innym urządzeniu (albo po reinstalacji) ma pusto.</p></div>
       <h4>🚩 Zgłoszenia graczy</h4><div class="small adm-reps">${H.reports == null ? '<span class="muted">Wgraj nowy supabase.sql, żeby zobaczyć zgłoszenia.</span>' : (H.reports || []).map(x => `<div class="adm-rep${x.done ? ' done' : ''}">
@@ -95,7 +95,7 @@ async function admPlayerPopup(code) {
   box.innerHTML = `<div class="row nowrap" style="gap:12px">${typeof avatarHTML === 'function' ? avatarHTML({ avatar: p.avatar, avatarImg: p.avatar_img, cos: st.cos }, 56) : ''}<div class="grow"><b style="font-size:19px">${esc(p.nick || '?')}</b><div class="small muted">${esc(p.code || '')}${p.banned ? ' · 🚫 zablokowany' : ''}${p.clown ? ' · 🤡 klaun' : ''}${p.shadow ? ' · 👻 cień' : ''}</div></div></div>
     ${sus ? '<div class="banner" style="margin-top:12px">⚠️ Podejrzane: dużo kryształów przy małej liczbie powtórek</div>' : ''}
     <div class="adm-data">
-      ${kv('💎 Kryształy + złoto', n(p.gems))}${kv('Wpisów w portfelu / największy', `${n(p.wallet_n)} / ${n(p.biggest)}`)}
+      ${kv('💎 Kryształy', n(p.gems))}${kv('Wpisów w portfelu / największy', `${n(p.wallet_n)} / ${n(p.biggest)}`)}
       ${kv('🔁 Powtórki', n(p.reviews))}${kv('🃏 Fiszki / talie', `${n(p.cards)} / ${n(p.decks)}`)}
       ${kv('⭐ Poziom / Elo', `${n(st.level)} / ${n(st.elo || 1000)}`)}${kv('🔥 Seria dni', n(st.streak))}
       ${Object.entries(p.items || {}).map(([k, v]) => kv(ADM_KIND[k] || k, n(v))).join('')}

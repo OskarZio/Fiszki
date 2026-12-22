@@ -119,7 +119,7 @@ function bossReset(b) {
 async function bossPrestige(kind, id, i) {
   const b = bossFor(kind, id, i); if (!b || b.stars < 4) return;
   if (!(await askBox({ icon: '⭐', title: `Prestiż: ${b.name}`, intro: `Boss wraca jako P${(b.bp || 0) + 1} – trudniejszy, ale bardziej opłacalny.`, ok: 'Biorę prestiż', cancel: 'Jeszcze nie',
-    steps: [['🏆', 'Medale i puchary zaczynasz <b>od nowa</b>'], ['⚔️', 'Boss jest o <b>35% silniejszy</b>'], ['🎰', 'Ma <b>turbo-przeszkadzajki</b>'], ['🪙', 'Nagrody <b>+25%</b> za każdy prestiż']] }))) return;
+    steps: [['🏆', 'Medale i puchary zaczynasz <b>od nowa</b>'], ['⚔️', 'Boss jest o <b>35% silniejszy</b>'], ['🎰', 'Ma <b>turbo-przeszkadzajki</b>'], ['💎', 'Nagrody <b>+25%</b> za każdy prestiż']] }))) return;
   if (kind === 'cat') { S.stats[HCP() + 'cbp_' + id] = (S.stats[HCP() + 'cbp_' + id] || 0) + 1; S.stats[HCP() + 'cb_' + id] = 0; }
   else { const d = deckById(id), r = deckRec(d); r.noAuto = 1; if (kind === 'ch') { r.chP = r.chP || {}; r.chP[i] = (r.chP[i] || 0) + 1; r.ch[i] = 0; } else { r.finP = (r.finP || 0) + 1; r.fin = 0; } if (r.m) delete r.m[kind === 'ch' ? 'ch' + i : 'fin']; touch(d); }
   S.stats.bossPrestige = (S.stats.bossPrestige || 0) + 1; save(); toast('⭐ Boss wszedł na wyższy poziom prestiżu!'); render();
@@ -486,7 +486,6 @@ function hurtMe(n, label) {
   B.me -= dmg; B.lostHp += dmg; B.fxMe = { k: 'hit', n: dmg, t: Date.now() }; B.log.unshift(`💥 ${label}: −${dmg} ❤️`);
   if (B.hs.thorns && bossAlive(B)) { const r = dealBoss(dmg * B.hs.thorns); if (r) B.log.unshift(`🌵 Odbicie: −${r} dla bossa`); }
   if (B.me <= 0 && B.second) { B.me = 1; B.second = false; B.log.unshift('✨ Drugie życie! Zostaje Ci 1 ❤️'); }
-  if (B.me <= 0 && potionN('phoenix') > 0) { addItem('potion', 'phoenix', -1); B.me = Math.round(B.meMax / 2); B.log.unshift('🔥 Feniks! Wstajesz z połową ❤️'); }
   if (B.me <= 0 && B.coop && typeof coopDown === 'function') coopDown();
 }
 const healMe = n => { const B = BOSS; if (n > 0 && !B.down) B.me = Math.min(B.meMax, B.me + Math.round(n)); };
@@ -653,12 +652,10 @@ function grabEvChest() {
   const B = BOSS; if (B?.ev?.k !== 'chest') return; B.ev = null;
   // 🎁 bardzo rzadko w skrzynce jest prawdziwa skrzynka ze sklepu – szansa rośnie z trudnością i prestiżem bossa (max 20%)
   const pCase = Math.min(.2, .02 + .02 * (B.b.diff || 0) + .04 * (B.b.bp || 0) + (S.settings.hardcore ? .02 : 0));
-  if (typeof addItem === 'function' && typeof CASES !== 'undefined' && Math.random() < pCase) {
-    const r = Math.random(), pool = r < .25 + .05 * (B.b.bp || 0) && CASES.epic ? 'epic' : ['basic', 'forge', 'basic', 'forge', 'skin'].filter(k => CASES[k])[Math.random() * 5 | 0] || 'basic';
-    addItem('case', pool, 1); B.log.unshift(`🎁 MEGA ZNALEZISKO: ${CASES[pool].name}!`); S.stats.evCases = (S.stats.evCases || 0) + 1;
-    if (typeof confetti === 'function') confetti(120); toast(`🎁 Rzadki łup: ${CASES[pool].name} – czeka w Kolekcji`, 3500);
-  } else if (Math.random() < .6) { const ks = Object.keys(POTIONS).filter(k => k !== 'phoenix'), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); B.log.unshift(`📦 Złapane! ${POTIONS[k].name}`); }
-  else { const n = 15 + 5 * B.b.diff; S.wallet.push({ id: 'evchest-' + uid(), n, why: 'boss-event', t: Date.now() }); B.log.unshift(`📦 Złapane! +${n} 💎`); }
+  if (Math.random() < pCase) {
+    const k = Math.random() < .6 ? 'weapon' : 'look'; addItem('case', k, 1); B.log.unshift(`🎁 MEGA ZNALEZISKO: ${CASES[k].name}!`); S.stats.evCases = (S.stats.evCases || 0) + 1;
+    confetti(120); toast(`🎁 Rzadki łup: ${CASES[k].name}`, 3500);
+  } else { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); B.log.unshift(`📦 Złapane! ${POTIONS[k].name}`); }
   S.stats.evChests = (S.stats.evChests || 0) + 1; bossSfx('chest'); save(); render();
 }
 // 🧊 rozbijanie lodu: pęknięcia rosną z każdym stuknięciem, odpryski lecą spod palca, a na koniec tafla rozpada się na kawałki
@@ -679,8 +676,7 @@ const LUCKY_GOOD = [
   ['⚡', 'Pełny supercios!', B => { B.ult = Math.min(ultCap(B), B.ult + B.hs.ultNeed); }],
   ['💥', 'Piorun w bossa: −12% jego ❤️', B => dealBoss(Math.round(B.max * .12), 'lucky')],
   ['💪', 'Siła! 3 następne ciosy ×2', B => { B.power = (B.power || 0) + 3; }],
-  ['🧪', 'Darmowa mikstura!', B => { const ks = Object.keys(POTIONS).filter(k => k !== 'phoenix'), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); return POTIONS[k].name; }],
-  ['🪙', 'Worek złota!', B => { const n = 30 + 10 * (B.b.diff || 0); S.wallet.push({ id: 'lucky-' + uid(), n, why: 'boss-event', t: Date.now() }); return `+${n} 🪙`; }],
+  ['🧪', 'Darmowa mikstura!', B => { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); return POTIONS[k].name; }],
 ];
 const LUCKY_BAD = [
   ['💀', 'Pułapka! −15% ❤️', B => hurtMe(Math.round(B.meMax * .15), 'Pułapka')],
@@ -698,7 +694,7 @@ function grabLucky() {
   setTimeout(() => { if (BOSS === B && B.luckyFx && Date.now() - B.luckyFx.t >= 2400) { B.luckyFx = null; if (B.phase === 'fight') render(); } }, 2500);
   save(); if (B.me <= 0 && !B.coop) return bossEnd(false, 'dead'); render();
 }
-function gauntReward() { const B = BOSS, n = 20 + 5 * B.b.diff; S.wallet.push({ id: 'gaunt-' + uid(), n, why: 'boss-event', t: Date.now() }); B.ult = Math.min(ultCap(B), B.ult + 2); B.log.unshift(`🎯 Wyzwanie zaliczone! +${n} 💎 i ⚡ +2 do superciosu`); }
+function gauntReward() { const B = BOSS; B.ult = Math.min(ultCap(B), B.ult + 2); B.log.unshift(`🎯 Wyzwanie zaliczone! ⚡ +2 do superciosu`); }
 // 🐾 pomocnik: stworek z inkubatora, raz na walkę – siła zależy od jego rzadkości
 const PET_FX = { common: ['leczy 20 ❤️', B => healMe(20)], rare: ['blokuje następny atak', B => { B.guard++; }], epic: ['cios ×3', B => dealBoss(Math.min(B.max * .25, 30 * B.hs.atk), 'pomocnik')],
   legendary: ['leczy 30% ❤️ i blokuje atak', B => { healMe(B.meMax * .3); B.guard++; }], mythic: ['cios ×4 i leczy 20% ❤️', B => { dealBoss(Math.min(B.max * .3, 40 * B.hs.atk), 'pomocnik'); healMe(B.meMax * .2); }] };
@@ -736,20 +732,16 @@ function useUlt() {
 function usePotion(k) {
   const B = BOSS; if (!B || B.phase !== 'fight' || potionN(k) < 1 || B.down) return;
   if (B.silence > 0) return toast('🔇 Cisza – mikstury zablokowane');
-  if (k === 'phoenix') return toast('🔥 Feniks działa sam – gdy padniesz');
   if (B.potUsed >= POT_MAX + (B.hs.alch ? 1 : 0)) return toast('Limit mikstur w tej walce');
   addItem('potion', k, -1); B.potUsed++; S.stats.potions = (S.stats.potions || 0) + 1;
   const m = B.hs.alch ? 1.5 : 1, c = bossCard(), v = c && cardView(c);
   if (k === 'heal') { healMe(40 * m); B.log.unshift(`🧪 +${Math.round(40 * m)} ❤️`); }
   if (k === 'power') { B.power = Math.round(3 * m); B.log.unshift('🧪 Siła! Kolejne ciosy ×2'); }
-  if (k === 'guard') { B.guard++; B.log.unshift('🧪 Tarcza gotowa'); }
-  if (k === 'bomb') { const n = dealBoss(Math.min(B.max * .3, 30 * B.hs.atk * m), 'bomba'); B.fx = { k: 'boss', n, crit: true, t: Date.now() }; B.log.unshift(`💣 Mocny cios! −${n}`); }
   if (k === 'hint' && B.cur && v) {
     if (B.cur.opts) { const wrong = B.cur.opts.filter(o => norm(o) !== norm(v.ans)); B.cur.hidden = shuffle(wrong).slice(0, 2); }
     else B.cur.hint = v.ans.split(/\s+/).map(w => w[0] + '·'.repeat(Math.max(0, Math.min(8, w.length - 1)))).join(' ');
     B.log.unshift('🔮 Podpowiedź');
   }
-  if (k === 'time') { B.timeFree = 5; B.qAt = Date.now(); B.ice = null; B.bugs = []; B.log.unshift('⏱️ 5 pytań bez limitu czasu i przeszkadzajek'); }
   B.fxMe = { k: 'potion', t: Date.now() }; bossSay('potion'); save();
   if (!bossAlive(B)) return bossEnd(true);
   render();
@@ -758,8 +750,7 @@ function usePotion(k) {
 // ---------- 🎁 skrzynia: losowanie z widocznymi szansami, duplikaty ulepszają przedmiot
 const TIER_ODDS = [{ common: 60, rare: 30, epic: 9, legendary: 1, mythic: 0 }, { common: 45, rare: 35, epic: 15, legendary: 4.5, mythic: .5 }, { common: 30, rare: 38, epic: 22, legendary: 8, mythic: 2 },
   { common: 18, rare: 35, epic: 30, legendary: 13, mythic: 4 }, { common: 10, rare: 30, epic: 35, legendary: 18, mythic: 7 }];
-const LOOT_CAT = [['gear', 30, '⚔️ Przedmiot'], ['potion', 34, '🧪 Mikstura / power-up'], ['gems', 22, '💎 Kryształy'], ['boost', 10, '⏱️ Booster'], ['egg', 4, '👑 Złote jajo']];
-const DUP_GEMS = { common: 30, rare: 80, epic: 200, legendary: 500, mythic: 1500 };
+const LOOT_CAT = [['gear', 30, '⚔️ Przedmiot'], ['potion', 34, '🧪 Mikstura'], ['gems', 22, '💎 Kryształy'], ['boost', 10, '⏱️ Booster'], ['egg', 4, '👑 Złote jajo']];
 const RAR_ORDER = ['mythic', 'legendary', 'epic', 'rare', 'common'];
 function rollTier(odds) { let r = Math.random() * 100; for (const k of RAR_ORDER) { if (r < odds[k]) return k; r -= odds[k]; } return 'common'; }
 function rollLoot(tier) {
@@ -767,15 +758,14 @@ function rollLoot(tier) {
   if (cat === 'gear') { const RS = ['common', 'rare', 'epic', 'legendary', 'mythic']; let r = rollTier(TIER_ODDS[t]), pool = Object.keys(GEAR).filter(id => GEAR[id].r === r);
     for (let k = RS.indexOf(r); !pool.length && k < RS.length; k++) { r = RS[k]; pool = Object.keys(GEAR).filter(id => GEAR[id].r === r); }   // brak przedmiotów tej rzadkości → najbliższa wyższa
     return { k: 'gear', id: pool[Math.random() * pool.length | 0], r }; }
-  if (cat === 'potion') { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; return { k: 'potion', id: k, n: 1 + (t >= 3 ? 1 : 0), r: k === 'phoenix' ? 'epic' : 'rare' }; }
+  if (cat === 'potion') { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; return { k: 'potion', id: k, n: 1 + (t >= 3 ? 1 : 0), r: 'rare' }; }
   if (cat === 'gems') return { k: 'gems', n: Math.round((12 + 8 * t) * (.7 + Math.random() * .6)) * gemMul(), r: t >= 3 ? 'epic' : 'rare' };
   if (cat === 'boost') { const ks = Object.keys(BOOSTS); return { k: 'boost', id: ks[Math.random() * ks.length | 0], r: 'epic' }; }
   return { k: 'egg', r: 'legendary' };
 }
 function grantLoot(it, key) {
   if (it.k === 'gear') {
-    // duplikat = 🧱 materiał do kuźni (skraca ulepszanie o 1 h); rzadsze dają więcej
-    if (ownsGear(it.id)) { it.dup = true; it.mat = 1; it.matK = MATS?.[it.r] ? it.r : 'common'; addItem('forgemat', it.matK, 1, key); }
+    if (ownsGear(it.id)) { it.dup = true; it.n = GEAR_DUP[it.r] || 30; S.wallet.push({ id: key, n: it.n, why: 'loot-dup', t: Date.now() }); }
     else addItem('gear', it.id, 1, key);
   }
   if (it.k === 'potion') addItem('potion', it.id, it.n, key);
@@ -785,14 +775,14 @@ function grantLoot(it, key) {
 }
 // 🎰 losowanie łupów ze skrzyni bossa: poziomy pasek dla każdego przedmiotu po kolei, zwalnia i staje na wylosowanym
 const LROLL_MS = 2300, LROLL_GAP = .9;
-const lootIcon = it => it.k === 'gear' ? gearImg(it.id) : it.k === 'potion' ? potionSVG(it.id) : it.k === 'boost' ? `<img class="gear-img" src="${fsrc(BOOSTS[it.id].img)}" alt="">` : it.k === 'egg' ? '<span class="loot-big">👑</span>' : `<img class="gear-img gem8" src="assets/${typeof EMO8 !== 'undefined' && EMO8['🪙'] ? EMO8['🪙'] : 'e8/coin'}.webp" alt="🪙">`;
-const lootHTML = it => `${lootIcon(it)}${it.k === 'gear' ? `<b>${esc(GEAR[it.id].name)}</b><small>${it.dup ? (it.mat ? `DUPLIKAT → ${typeof MATS !== 'undefined' && MATS[it.matK] ? `${MATS[it.matK].n} (${MATS[it.matK].d})` : 'cegła'} do kuźni` : it.up ? `DUPLIKAT → ulepszenie +${it.up}` : `DUPLIKAT → +${it.n} 💎`) : RARITY[it.r].name}</small>`
+const lootIcon = it => it.k === 'gear' ? gearImg(it.id) : it.k === 'potion' ? potionSVG(it.id) : it.k === 'boost' ? `<img class="gear-img" src="${fsrc(BOOSTS[it.id].img)}" alt="">` : it.k === 'egg' ? '<span class="loot-big">👑</span>' : `<img class="gear-img gem8" src="${GEM8}" alt="💎">`;
+const lootHTML = it => `${lootIcon(it)}${it.k === 'gear' ? `<b>${esc(GEAR[it.id].name)}</b><small>${it.dup ? `DUPLIKAT → +${it.n} 💎` : RARITY[it.r].name}</small>`
   : it.k === 'potion' ? `<b>${POTIONS[it.id].name}${it.n > 1 ? ' ×' + it.n : ''}</b><small>${POTIONS[it.id].desc}</small>` : it.k === 'boost' ? `<b>${BOOSTS[it.id].name}</b><small>30 min</small>`
-  : it.k === 'egg' ? '<b>Złote jajo</b><small>do inkubatora</small>' : `<b>+${it.n} 🪙</b><small>złoto</small>`}`;
+  : it.k === 'egg' ? '<b>Złote jajo</b><small>do inkubatora</small>' : `<b>+${it.n} 💎</b><small>kryształy</small>`}`;
 const oddsHTML = tier => { const o = TIER_ODDS[Math.max(0, Math.min(4, tier))];
   return `<details class="odds"><summary>📊 Szanse w tej skrzyni</summary><div class="odds-grid">${LOOT_CAT.map(([, w, n]) => `<span>${n}</span><b>${w}%</b>`).join('')}</div>
     <div class="small muted" style="margin:6px 0 4px">Rzadkość przedmiotu:</div><div class="odds-grid">${['common', 'rare', 'epic', 'legendary', 'mythic'].map(r => `<span style="color:${RARITY[r].color}">${RARITY[r].name}</span><b>${o[r]}%</b>`).join('')}</div>
-    <p class="small muted" style="margin:6px 0 0">Możesz trafić duplikat – wtedy przedmiot dostaje +1 ulepszenia (do +${FORGE_MAX}), potem zamienia się w 💎.</p></details>`; };
+    <p class="small muted" style="margin:6px 0 0">Możesz trafić duplikat – wtedy zamienia się w 💎.</p></details>`; };
 const chestSVG = () => `<svg viewBox="0 0 120 100"><defs><linearGradient id="chw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#78350f"/></linearGradient></defs>
   <g class="chest-lid"><path d="M14 40C14 18 34 10 60 10S106 18 106 40Z" fill="url(#chw)" stroke="#451a03" stroke-width="3"/><path d="M14 40H106" stroke="#fbbf24" stroke-width="5"/><path d="M54 12V40M66 12V40" stroke="#fbbf24" stroke-width="4"/></g>
   <rect x="14" y="40" width="92" height="50" rx="6" fill="url(#chw)" stroke="#451a03" stroke-width="3"/><path d="M54 40V90M66 40V90" stroke="#fbbf24" stroke-width="4"/><rect x="52" y="48" width="16" height="16" rx="3" fill="#fde047" stroke="#92400e" stroke-width="2.5"/></svg>`;
@@ -1074,7 +1064,7 @@ function fightView() {
     <div class="bf-bottom">
       <button class="ult-btn${ultReady ? ' ready' : ''}" data-act="boss-ult" ${ultReady && !B.silence ? '' : 'disabled'} title="${esc(L.ult[1])}"><span class="ult-fill" style="--f:${(ultCharges(B) >= ULT_MAX + (B.ultBonusMax || 0) ? 1 : (B.ult % hs.ultNeed) / hs.ultNeed).toFixed(2)}"></span><b>⚡ ${esc(L.ult[0])}${ultCharges(B) > 1 ? ` <i class="ult-n">×${ultCharges(B)}</i>` : ''}</b><small>${ultReady ? `GOTOWY · ${ultCharges(B)}/${ULT_MAX + (B.ultBonusMax || 0)}` : `${B.ult % hs.ultNeed}/${hs.ultNeed}`}</small></button>
       ${myPet() && !B.petUsed ? `<button class="pet-btn" data-act="boss-pet" title="Pomocnik: ${esc((PET_FX[myPet().cr.r] || PET_FX.common)[0])}">${petImg(myPet().cr)}<small>🐾</small></button>` : ''}
-      <div class="pot-bar">${pots.map(k => `<button data-act="boss-pot" data-k="${k}" ${B.silence || k === 'phoenix' ? 'disabled' : ''} title="${POTIONS[k].name}: ${POTIONS[k].desc}">${potionSVG(k)}<i>${potionN(k)}</i></button>`).join('')}</div>
+      <div class="pot-bar">${pots.map(k => `<button data-act="boss-pot" data-k="${k}" ${B.silence ? 'disabled' : ''} title="${POTIONS[k].name}: ${POTIONS[k].desc}">${potionSVG(k)}<i>${potionN(k)}</i></button>`).join('')}</div>
     </div>
   </div>` };
 }
@@ -1100,7 +1090,7 @@ function endView() {
       return `<div class="lroll" style="--d:${(i * LROLL_GAP - el).toFixed(2)}s;--rc:${RARITY[it.r || 'rare'].color}"><div class="lroll-win"><div class="lroll-strip" style="--at:${at}">${tiles.map(t => `<span class="lr-t" style="--tc:${RARITY[t.r || 'rare'].color}">${lootIcon(t)}</span>`).join('')}</div><i class="lroll-mark"></i></div>
         <div class="lroll-res">${lootHTML(it)}<em class="lr-rar">${RARITY[it.r || 'rare'].name}</em></div></div>`; }).join('')}</div>`
       : `<button class="chest-btn" data-act="boss-chest"><div class="chest closed crate">${bossChestImg(B.chest.tier)}</div><b>🎁 Skrzynia ×${B.chest.n} – stuknij, by otworzyć!</b></button>`) + oddsHTML(B.chest.tier) : '';
-  const msg = won ? `${B.medal ? `🏅 ${MODES[B.mode].name}: <b>${MASTER_T[B.medal]}</b>! · ` : ''}+${B.gems} 🪙 · +${B.xp} XP${B.rep ? ' · metoda opanowana (diament) – mniejsza nagroda' : ''}${B.caught ? ` · 🕵️ przyłapany ${B.caught}×${B.caught >= 2 ? ' (mniejsza skrzynia)' : ''}` : ''}`
+  const msg = won ? `${B.medal ? `🏅 ${MODES[B.mode].name}: <b>${MASTER_T[B.medal]}</b>! · ` : ''}+${B.gems} 💎 · +${B.xp} XP${B.rep ? ' · metoda opanowana (diament) – mniejsza nagroda' : ''}${B.caught ? ` · 🕵️ przyłapany ${B.caught}×${B.caught >= 2 ? ' (mniejsza skrzynia)' : ''}` : ''}`
     : B.why === 'cards' ? `Skończyły się fiszki – boss przetrwał. Serce zostaje. +${B.xp} XP` : `${B.hcReset ? '💀 Świat hardcore utracony – bohater i bossowie hardcore od zera. Główny profil nietknięty. ' : ''}${B.fled ? '🏃 Uciekłeś z walki – liczy się jak porażka. ' : ''}${B.lifeLost ? '🖤 Tracisz serce. ' : ''}+${B.xp} XP. Ulepsz bohatera, kup mikstury i spróbuj znowu.`;
   return { tab: 'arena', focus: true, html: `
   <div class="card center boss-end ${won ? 'won' : 'lost'}">

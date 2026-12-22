@@ -16,7 +16,7 @@ var fmt = s => esc(s).replace(/\n/g, '<br>');
 var MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-var APP_VERSION = '410';   // podbijaj razem z CACHE w sw.js
+var APP_VERSION = '411';   // podbijaj razem z CACHE w sw.js
 var shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -70,8 +70,7 @@ function plural(n, one, few, many) {
 // 🔗 powiadomienie z czymś do odebrania / zrobienia → stuknięcie przenosi prosto tam (skrzynka, boss, osiągnięcia, sezon)
 function notifLink(msg) {
   const t = String(msg || '').toLowerCase();
-  if (/skrzyn/.test(t) && /skin/.test(t) && typeof itemCount === 'function' && itemCount('skincase', 'free') > 0) return '#/hero?tab=char';
-  if (/skrzyn/.test(t)) { const k = typeof nextFreeCase === 'function' ? nextFreeCase('daily') : null; return k ? `#/case/${k}?free=1` : '#/inv'; }
+  if (/skrzyn/.test(t)) { const k = typeof nextFreeCase === 'function' ? nextFreeCase(/wygląd/.test(t) ? 'look' : 'daily') : null; return k ? `#/case/${k}?free=1` : '#/inv'; }
   if (/upiór|pożeracz|zegarmistrz|echo pamięci|przypominajk|boss|rozdział .* nauczon|talia .* nauczona|finałowy/.test(t)) return '#/boss';
   if (/osiągnię/.test(t)) return '#/ach';
   if (/sezon/.test(t)) return '#/season';
@@ -668,23 +667,8 @@ function answer(g) {
   if (scrollY > 0) window.scrollTo(0, 0);   // po długiej odpowiedzi następna karta zaczyna się od góry
   if (!s.card) emit('sessionEnd', s);
 }
-// 💎 Dowód wiedzy (poza bossami): 🔥 seria 10 wpisanych dobrze z rzędu = +5 (max 8 serii dziennie),
-// 🌳 karta pierwszy raz zapamiętana na 3 tygodnie = +3 (gdy wpisana) albo +1 (przewijana) – raz na kartę
-var PROOF_STREAK = 10, PROOF_STREAK_GEMS = 5, PROOF_STREAK_MAX = 8, MATURE_IVL = 21;
-function proofGems(s, c, verdict, ivl0) {
-  const day = dayKey(Date.now());
-  if (verdict) {
-    s.tStreak = verdict === 'ok' ? (s.tStreak || 0) + 1 : verdict === 'close' ? (s.tStreak || 0) : 0;
-    if (s.tStreak && s.tStreak % PROOF_STREAK === 0) {
-      const k = S.wallet.filter(w => w.why === 'type-streak' && dayKey(w.t) === day).length;
-      if (k < PROOF_STREAK_MAX) { const gn = typeof crystN === 'function' ? crystN(PROOF_STREAK_GEMS) : PROOF_STREAK_GEMS; S.wallet.push({ id: `tstreak-${day}-${k}`, n: gn, why: 'type-streak', t: Date.now() }); toast(`🔥 ${s.tStreak} wpisanych dobrze z rzędu! +${gn} 💎`, 2500); }
-    }
-  }
-  if (ivl0 < MATURE_IVL && (c.srs.ivl || 0) >= MATURE_IVL) {
-    const id = 'mature-' + c.id;
-    if (!S.wallet.some(w => w.id === id)) { const n = verdict === 'ok' || verdict === 'close' ? 3 : 1; S.wallet.push({ id, n, why: 'mature', t: Date.now() }); toast(`🌳 Karta zapamiętana na długo! +${n} 💎`, 2200); }
-  }
-}
+// seria wpisanych dobrze z rzędu (osiągnięcia i tytuł „Nieomylny”) – bez wypłat w trakcie nauki
+function proofGems(s, c, verdict) { if (verdict) s.tStreak = verdict === 'ok' ? (s.tStreak || 0) + 1 : verdict === 'close' ? (s.tStreak || 0) : 0; }
 
 // 💎 Ukończony zestaw: im więcej fiszek, tym więcej kryształów; za wpisywanie ×2. Raz dziennie na talię i tryb (żeby nie farmić).
 var SET_GEM = 0.25, SET_TYPE_MUL = 2, SET_MIN = 5, SET_CAP = 120;
@@ -1132,6 +1116,7 @@ function viewStudy(deckId, mode, q) {
       <p class="muted">${s.done ? `Powtórzono ${s.done} ${plural(s.done, 'kartę', 'karty', 'kart')} w ⏱ <b>${fmtDur(s.timeMs || 0)}</b>.` : 'Na teraz nie ma nic do powtórki.'}</p>
       ${sessSummaryHTML(s, deckId, mode)}
       ${setRewardHTML(s.reward)}
+      ${rewHTML()}
       ${s.all && S.cards.some(c => !c.sus && c.srs.state === 'new' && (s.deckId === 'all' || c.deckId === s.deckId) && (!s.only || s.only.has(c.id))) ? `<button class="primary block" data-act="more-new" style="margin:10px 0">➕ Kolejne 20 nowych fiszek</button>` : ''}
       <p class="small muted">Dziś uczysz się już ${fmtDur(studyMsBetween(dayStart()))}.</p>
       <p class="muted small">${nextDueText()}</p></div>
@@ -1972,8 +1957,8 @@ function econGuard(R, keepAll) {
   return R;
 }
 function adminOpFx(o) {
-  const T = { wallet: ['💸', 'Twoje kryształy i złoto zostały zabrane.'], items: ['🎒', 'Twoje przedmioty zostały zabrane.'], stickers: ['🃏', 'Twoje naklejki zostały zabrane.'], all: ['🧹', 'Wszystkie Twoje kryształy, złoto i przedmioty zostały zabrane.'],
-    clown: ['🤡', 'Od teraz w rankingu wszyscy widzą Cię jako klauna.'], restore: ['♻️', 'Twoje kryształy, złoto i przedmioty zostały przywrócone.'], msg: ['💬', ''], flip: ['🙃', 'Ups… coś się przewróciło.'] }[o.what];
+  const T = { wallet: ['💸', 'Twoje kryształy zostały zabrane.'], items: ['🎒', 'Twoje przedmioty zostały zabrane.'], stickers: ['🃏', 'Twoje naklejki zostały zabrane.'], all: ['🧹', 'Wszystkie Twoje kryształy i przedmioty zostały zabrane.'],
+    clown: ['🤡', 'Od teraz w rankingu wszyscy widzą Cię jako klauna.'], restore: ['♻️', 'Twoje kryształy i przedmioty zostały przywrócone.'], msg: ['💬', ''], flip: ['🙃', 'Ups… coś się przewróciło.'] }[o.what];
   if (!T || o.what === 'unclown') return;
   if (o.what === 'flip') { document.body.classList.add('admin-flip'); setTimeout(() => document.body.classList.remove('admin-flip'), 60e3); }
   const ov = document.createElement('div'); ov.className = 'dmenu-ov';
@@ -4063,7 +4048,7 @@ var ACHIEVEMENTS = [
   A('winstreak_3', '🌪️', 'Passa', '3 wygrane bitwy z rzędu', c => c.winStreak || 0, 3),
   A('cases_10', '📦', 'Hazardzista wiedzy', 'Otwórz 10 skrzynek', c => c.cases || 0, 10),
   A('legendary', '🌟', 'Legenda w albumie', 'Wylosuj legendarną naklejkę', c => c.legendary || 0, 1),
-  A('daily_7', '📅', 'Codzienny rytuał', 'Zdobądź 7 codziennych skrzynek', c => c.dailyCases || 0, 7),
+  A('daily_7', '📅', 'Codzienny rytuał', 'Zdobądź 7 codziennych skrzynek za naukę', c => c.dailyCases || 0, 7),
   A('shiny_1', '✨', 'Błyszczy!', 'Ulepsz naklejkę do wersji złotej', c => c.shiny || 0, 1),
   A('saboteur', '🧊', 'Sabotażysta', 'Użyj 10 sabotaży w bitwach', c => c.sabUsed || 0, 10),
   // ---- 💀 trudne (po 150 💎)
@@ -4180,17 +4165,36 @@ function floatText(text, big) {
   const el = document.createElement('div'); el.className = 'floatxp' + (big ? ' big' : ''); el.textContent = text;
   document.body.append(el); setTimeout(() => el.remove(), 1300);
 }
+// 🎁 Jedno miejsce na nagrody: podczas nauki nic nie wyskakuje – wszystko czeka na ekranie końca sesji.
+// Poza nauką kilka komunikatów naraz łączy się w jedno okienko.
+var REW = [], REW_SEEN = false;
+var inStudy = () => parseRoute().parts[0] === 'study' && typeof SESSION !== 'undefined' && !!SESSION;
+function rewHTML() {
+  if (REW.length) REW_SEEN = true;
+  const k = typeof nextFreeCase === 'function' && REW.some(([t]) => /skrzyn/i.test(t)) ? nextFreeCase('daily') : null;
+  return `<div id="rew-sum">${REW.length ? `<div class="set-reward rew-sum"><b>Co wpadło w tej sesji</b>${REW.map(([t, s]) => `<div class="rew-l"><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}${k ? `<button class="sm primary" data-go="#/case/${k}?free=1">🎁 Otwórz skrzynkę</button>` : ''}</div>` : ''}</div>`;
+}
+window.addEventListener('hashchange', () => { if (!REW.length || inStudy()) return; const L = REW, seen = REW_SEEN; REW = []; REW_SEEN = false; if (!seen) for (const [t, s] of L) celebrate(t, s); });
+var celTimer = null;
 function celebrate(title, sub) {
   emit('celebrate');
   if (S.settings.minimal) return;
+  if (inStudy()) { if (!REW.some(x => x[0] === title)) REW.push([title, sub]); const el = document.getElementById('rew-sum'); if (el) el.outerHTML = rewHTML(); return; }
+  const done = el => { clearTimeout(celTimer); celTimer = setTimeout(() => { el.classList.remove('show'); el.classList.add('bye'); setTimeout(() => el.remove(), 400); }, 4200); };
+  const cur = document.querySelector('.celebrate:not(.bye)');
+  if (cur) {   // okienko już jest → dopisz do niego
+    const n = +(cur.dataset.n || 1) + 1; cur.dataset.n = n;
+    if (n <= 3) cur.insertAdjacentHTML('beforeend', `<b class="cel-more">${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`);
+    else { let m = cur.querySelector('.cel-n'); if (!m) { m = document.createElement('span'); m.className = 'cel-n'; cur.append(m); } m.textContent = `…i jeszcze ${n - 3}`; }
+    return done(cur);
+  }
   confetti(140);
   const el = document.createElement('div'); el.className = 'celebrate';
   const l0 = typeof notifLink === 'function' ? notifLink(title + ' ' + (sub || '')) : null, link = l0 && !location.hash.startsWith(l0.split('?')[0]) ? l0 : null;
-  el.innerHTML = `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${link ? '<em class="cel-go">Stuknij – przejdź ›</em>' : ''}`;
+  el.innerHTML = `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`;
   if (link) el.classList.add('link');
   el.onclick = () => { el.remove(); if (link) notifGo(link); };
-  document.body.append(el); setTimeout(() => el.classList.add('show'), 10);
-  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 4200);
+  document.body.append(el); setTimeout(() => el.classList.add('show'), 10); done(el);
 }
 function confetti(n = 120) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || quiet()) return;
@@ -4926,7 +4930,6 @@ function personalHTML() {
     ${chk('stickerAnim', 'Animowane naklejki')}
     ${chk('stickerSound', 'Dźwięki naklejek (np. koza 🐐)')}
     ${chk('sound', 'Dźwięki')}
-    ${chk('loginRewards', '🎁 Nagroda dnia przy wejściu (okienko na start)')}
   </div>`;
 }
 document.addEventListener('change', e => {
@@ -5315,8 +5318,8 @@ document.addEventListener('error', e => {
 
 /* ===== shop.js ===== */
 'use strict';
-/* Kryształy 💎, sklep, skrzynki z ruletką (losowanie naklejek), album naklejek i efekty zwycięstwa.
-   Saldo jest liczone z historii (osiągnięcia, cele dzienne, gry, bitwy) + zapis wydatków – dzięki temu
+/* Kryształy 💎 (jedyna waluta), sklep, 3 skrzynki z ruletką i efekty zwycięstwa.
+   Saldo jest liczone z historii (osiągnięcia, cele dzienne, bitwy) + zapis wydatków – dzięki temu
    synchronizacja między urządzeniami nie gubi ani nie dubluje kryształów. */
 
 var RARITY = {
@@ -5337,7 +5340,7 @@ var stE = s => s?.img ? `<img class="st-img" src="${s.img}" alt="${s.e}" draggab
   : !s ? '' : stStyle() === 'svg' && typeof stickerArt === 'function' && stickerArt(s) ? stickerArt(s)
   : stStyle() !== 'emoji' && FLUENT_ST.has(s.id) ? `<img class="st-img fl" src="assets/fluent/${s.id}.webp" alt="${s.e}" draggable="false">` : (s.e || '');
 // 📦 skrzynki 8-bit (assets/crates): każdy rodzaj ma własną; boss, łup PvP i skrzynka do złapania w walce też
-var CRATE_OF = { prest: 'gem', weapon: 'bc_fire', forge: 'basic', royal: 'bc_holy', skin: 'magic', basic: 'basic', epic: 'epic', daily: 'daily', cats: 'cats', animals: 'animals', food: 'food', magic: 'magic', gif: 'gif', hero: 'hero', boss: 'boss', pvp: 'ice', grab: 'gem' };
+var CRATE_OF = { prest: 'gem', look: 'magic', weapon: 'bc_fire', forge: 'basic', royal: 'bc_holy', skin: 'magic', basic: 'basic', epic: 'epic', daily: 'daily', cats: 'cats', animals: 'animals', food: 'food', magic: 'magic', gif: 'gif', hero: 'hero', boss: 'boss', pvp: 'ice', grab: 'gem' };
 var crateImg = (k, cls = '') => `<img class="crate-img ${cls}" src="assets/crates/${CRATE_OF[k] || 'basic'}.webp" alt="" draggable="false">`;
 var caseIco = k => crateImg(k, 'case-img');
 var STICKERS = [
@@ -5369,30 +5372,21 @@ var STICKERS = [
 // 🔴 ultra rzadkie dropy w każdej skrzynce: mityczna naklejka i mega pula kryształów (po 0,1%)
 // 💎 w skrzynkach jako kryształ 8-bit
 var GEM8 = 'assets/gear8/crystal128.webp';
-var MYTHIC_P = .1, MEGA_GEMS_P = .1, MEGA_GEMS = 3000;
-// mityczna naklejka nie wypada ze skrzynki z GIF-ami (tam tylko mega kryształy)
-var mythicP = k => CASES[k]?.gif ? 0 : MYTHIC_P;
 var FREE_STICKERS = ['wave', 'thumb', 'phew'];
 var stickerById = id => STICKERS.find(s => s.id === id);
 // cele osiągnięć kolekcjonerskich = aktualna liczba naklejek
 if (typeof ACHIEVEMENTS !== 'undefined') for (const [id, n] of [['album_full', STICKERS.filter(x => !x.hatch && x.r !== 'divine').length], ['legends_all', STICKERS.filter(x => x.r === 'legendary' && !x.hatch).length], ['hatch_all', STICKERS.filter(x => x.hatch).length]]) { const a = ACHIEVEMENTS.find(x => x.id === id); if (a) a.goal = n; }
 var CASES = {
-  // 📦 skrzynki ulepszeń i skinów: tylko cegły do kuźni, żetony ulepszeń (poziom postaci, ulepszenie broni, wyższa rzadkość) i skiny.
-  // cur: 'gold' = płacisz 🪙 złotem (zarobione w walkach); bez cur = 💎 kryształy. Broń wypada tylko ze skrzyń z bronią.
-  weapon: { name: 'Skrzynia z bronią', icon: '⚔️', cur: 'gold', price: 600, pool: { gear: 100 }, gear: { common: 40, rare: 33, epic: 19, legendary: 7, mythic: 1 } },
-  forge: { name: 'Skrzynka kowala', icon: '🛠️', cur: 'gold', price: 800, pool: { mat: 72, wup: 18, lvl: 7, rar: 3 },
-    mat: { common: 30, rare: 30, epic: 20, legendary: 10, mythic: 4, ice: 3, void: 3 } },
-  epic: { name: 'Skrzynka mistrza', icon: '🎁', price: 900, pool: { lvl: 28, wup: 25, mat: 22, skin: 15, rar: 10 },
-    mat: { rare: 30, epic: 30, legendary: 20, mythic: 10, ice: 5, void: 5 } },
-  skin: { name: 'Skrzynka skinów', icon: '🎨', price: 1500, pool: { skin: 100 } },
-  royal: { name: 'Skarbiec legend', icon: '👑', price: 6000, pool: { gear: 100 }, gear: { epic: 25, legendary: 50, mythic: 25 } },   // 👑 jedyna naprawdę droga skrzynia: zawsze epicki lub lepszy, co czwarta mityczna
-  basic: { name: 'Skrzynka zapasów', icon: '📦', price: 0, freeOnly: true, pool: { mat: 80, wup: 12, lvl: 6, rar: 2 }, mat: { common: 50, rare: 30, epic: 14, legendary: 6 } },
-  daily: { name: 'Codzienna skrzynka', icon: '🌞', price: 0, freeOnly: true, pool: { mat: 70, wup: 15, lvl: 12, rar: 3 }, mat: { common: 40, rare: 32, epic: 18, legendary: 8, ice: 2 } },
+  // 📦 tylko 3 skrzynki: codzienna (za naukę), z bronią i z wyglądem. Duplikat zawsze zamienia się w 💎.
+  daily: { name: 'Codzienna skrzynka', icon: '🌞', price: 0, freeOnly: true, pool: { gems: 52, potion: 30, gear: 12, skin: 6 }, gear: { common: 55, rare: 30, epic: 12, legendary: 3 }, gems: [[40, 50], [70, 30], [120, 14], [250, 5], [1000, 1]] },
+  weapon: { name: 'Skrzynia z bronią', icon: '⚔️', price: 600, pool: { gear: 100 }, gear: { common: 40, rare: 33, epic: 19, legendary: 7, mythic: 1 } },
+  look: { name: 'Skrzynka wyglądu', icon: '🎨', price: 800, pool: { cos: 50, skin: 44, hero: 6 } },
+  // 👑 wycofany: otworzysz go tylko, jeśli masz go już w ekwipunku
+  royal: { name: 'Skarbiec legend', icon: '👑', price: 0, freeOnly: true, old: true, pool: { gear: 100 }, gear: { epic: 25, legendary: 50, mythic: 25 } },
 };
-var caseCur = c => c.cur === 'gold' ? '🪙' : '💎';
-var casePriceTxt = c => `${c.price} ${caseCur(c)}`;
-// stare skrzynki tematyczne z naklejkami → zamieniają się w skrzynkę zapasów
-var CASE_OLD = { cats: 'basic', animals: 'basic', food: 'basic', magic: 'basic', gif: 'basic' };
+var casePriceTxt = c => `${c.price} 💎`;
+// dawne rodzaje skrzynek liczą się jako nowe (przedmioty w zapisie zostają bez zmian – synchronizacja niczego nie gubi)
+var CASE_ALIAS = { daily: ['daily', 'basic', 'cats', 'animals', 'food', 'magic', 'gif'], weapon: ['weapon', 'forge'], look: ['look', 'epic', 'skin'], royal: ['royal'] };
 // Komplet naklejek danej rzadkości = jednorazowa premia
 var SET_BONUS = { common: 200, rare: 400, epic: 800, legendary: 2000, mythic: 5000, divine: 15000 };
 var setComplete = r => STICKERS.filter(s => s.r === r && !s.hatch).every(s => hasItem('sticker', s.id) || hasItem('shiny', s.id));
@@ -5433,25 +5427,31 @@ function earnedCoins() {
   // dni z celem dziennym: liczone od wpisów 'goal-<dzień>' w portfelu (te same na każdym urządzeniu); stare – według celu z tego urządzenia, tylko jeśli wpisu brak
   const goalDone = new Set(S.wallet.filter(w => /^goal-/.test(w.id)).map(w => w.id.slice(5)));
   c += Object.entries(perDay).filter(([k, n]) => !goalDone.has(k) && n >= (S.settings.goal || 50)).length * 20 + Math.floor(study);
-  for (const g of S.games) if (!g.practice) c += Math.floor((g.correct || 0) / 4);
+  for (const g of S.games) if (!g.practice && (g.t || 0) < SIMP_T) c += Math.floor((g.correct || 0) / 4);
   for (const b of S.battles) c += battleReward(b);
   if (!S.stats?.stRetired) for (const r in SET_BONUS) if (setComplete(r)) c += SET_BONUS[r];   // po wycofaniu albumu premia jest w portfelu (st-set-bonus)
   return c;
 }
-function battleReward(b) { return b.bot ? ({ 1: 20, 0: 10, '-1': 5 }[b.won] || 0) : ({ 1: 50, 0: 25, '-1': 10 }[b.won] || 0); }
-// 🪙 dwie waluty: 💎 kryształy (naklejki, skrzynki, skiny, motywy) i 🪙 złoto (bohater: broń, kuźnia, mikstury, boostery).
-// Złoto zdobywasz w walkach (bossowie, wieża, łup). Starsze wpisy zostają kryształami (granica: S.stats.goldT).
-var GOLD_WHY = new Set(['boss', 'tower', 'loot', 'loot-dup', 'boss-event', 'gold-start', 'forge', 'forge-slot', 'gear', 'potion', 'boost', 'hero', 'hero-case', 'sk-reset', 'weapon-case', 'duel']);
-var goldWhy = why => GOLD_WHY.has(String(why || '').replace(/-[^-]*$/, '')) || GOLD_WHY.has(String(why || ''));
-var isGold = w => goldWhy(w.why) && w.t >= (S.stats.goldT || Infinity);
-var coins = () => earnedCoins() + S.wallet.reduce((a, w) => a + (isGold(w) ? 0 : w.n), 0);
-var gold = () => S.wallet.reduce((a, w) => a + (isGold(w) ? w.n : 0), 0);
+// od v411 💎 są za naukę, wyzwania, bossów i wygrane – drobne wypłaty (gry pamięciowe, remisy, porażki) zniknęły; stare wpisy liczą się po staremu
+var SIMP_T = new Date('2026-12-23T00:00').getTime();
+function battleReward(b) { if ((b.t || 0) >= SIMP_T) return b.won === 1 ? (b.bot ? 20 : 50) : 0; return b.bot ? ({ 1: 20, 0: 10, '-1': 5 }[b.won] || 0) : ({ 1: 50, 0: 25, '-1': 10 }[b.won] || 0); }
+// 💎 jedna waluta. Dawne złoto to zwykłe wpisy w portfelu, więc samo wlicza się 1:1. Wycofane rzeczy (cegły, żetony, 4 mikstury)
+// zostają w zapisie jako przedmioty, a ich wartość dolicza się do salda – dzięki temu nic nie zdubluje się przy synchronizacji.
+var LEGACY_VAL = { forgemat: { common: 20, rare: 40, mat: 40, epic: 80, legendary: 160, mythic: 300, ice: 100, green: 100, void: 200 }, uptok: { lvl: 300, wup: 150, rar: 600 }, potion: { guard: 50, bomb: 80, time: 50, phoenix: 150 } };
+var LEGACY = { a: null, n: -1, v: 0 };
+function legacyGems() {
+  const a = S.items; if (LEGACY.a === a && LEGACY.n === a.length) return LEGACY.v;
+  const q = {}; for (const i of a) if (LEGACY_VAL[i.kind]?.[i.key]) { const k = i.kind + '|' + i.key; q[k] = (q[k] || 0) + (i.q ?? 1); }
+  let v = 0; for (const k in q) { const [t, x] = k.split('|'); v += Math.max(0, q[k]) * LEGACY_VAL[t][x]; }
+  LEGACY = { a, n: a.length, v }; return v;
+}
+var coins = () => earnedCoins() + legacyGems() + S.wallet.reduce((a, w) => a + w.n, 0);
 function spend(n, why) {
-  if (goldWhy(why) && S.stats.goldT) { if (gold() < n) { toast(`Brakuje ${n - gold()} 🪙 złota – zdobywaj je w walkach z bossami`); return false; } S.wallet.push({ id: uid(), n: -n, why, t: Date.now() }); save(); return true; }
   if (coins() < n) { toast(`Brakuje ${n - coins()} 💎`); return false; }
   S.wallet.push({ id: uid(), n: -n, why, t: Date.now() }); save(); return true;
 }
-var itemCount = (kind, key) => S.items.filter(i => i.kind === kind && i.key === key).reduce((a, i) => a + (i.q ?? 1), 0);
+var itemCount = (kind, key) => kind === 'case' && CASE_ALIAS[key] ? CASE_ALIAS[key].reduce((a, k) => a + itemCountRaw('case', k), key === 'look' ? itemCountRaw('skincase', 'free') : 0) : itemCountRaw(kind, key);
+var itemCountRaw = (kind, key) => S.items.filter(i => i.kind === kind && i.key === key).reduce((a, i) => a + (i.q ?? 1), 0);
 var hasItem = (kind, key) => itemCount(kind, key) > 0;
 // 🎁 następna darmowa skrzynka: najpierw ta sama, potem dowolna inna, którą masz w ekwipunku
 var nextFreeCase = k => hasItem('case', k) ? k : Object.keys(CASES).find(x => hasItem('case', x)) || null;
@@ -5460,11 +5460,11 @@ var ownedStickers = () => [...new Set([...FREE_STICKERS, ...STICKERS.filter(s =>
 var stickerTile = (id, extra = '') => { const s = stickerById(id); if (!s) return ''; return `<span class="mini-st${fxCls(shinyLv(id))}" style="--rc:${RARITY[s.r].color}" title="${esc(s.name)}"${extra}>${stE(s)}</span>`; };
 var showcaseHTML = ids => (ids || []).filter(id => stickerById(id) || (typeof cosById === 'function' && cosById(id))).slice(0, 3).map(id => stickerById(id) ? stickerTile(id) : cosShowTile(id)).join('');
 var cosShowTile = id => { const c = cosById(id); return `<span class="cos-sc r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)} · ${COS_R[c.r].n}">${cosIconHTML(c)}</span>`; };
-var coinsHTML = () => `<button class="coins-pair" data-act="cur-help" aria-label="Twoje waluty – co to jest"><span class="coins">💎 ${coins()}</span>${S.stats.goldT ? `<span class="coins gold">🪙 ${gold()}</span>` : ''}</button>`;
-// 💰 jedno wyjaśnienie wszystkich walut: skąd są i na co idą (stuknij saldo w dowolnym miejscu)
-ACTIONS['cur-help'] = () => askBox({ icon: '💰', title: 'Twoje waluty', intro: 'Dwie główne waluty – każda z czegoś innego:', cancel: 'Zamknij', ok: 'Do sklepu',
-  steps: [['💎', `<b>Kryształy: ${coins()}</b><br><small>Zarabiasz <b>nauką</b>: wpisane odpowiedzi, cel dnia, zadania, sezon, liga. Wydajesz na skrzynki mistrza i skinów, motywy, naklejki.</small>`],
-    ['🪙', `<b>Złoto: ${gold()}</b><br><small>Zarabiasz <b>walką</b>: bossowie, wieża, pojedynki, Kumulacja, sezon. Wydajesz na skrzynie z bronią, kowala, bohaterów i 👑 Skarbiec legend.</small>`],
+var coinsHTML = () => `<button class="coins-pair" data-act="cur-help" aria-label="Twoje kryształy – skąd je brać"><span class="coins">💎 ${coins()}</span></button>`;
+// 💎 jedno wyjaśnienie: skąd są i na co idą (stuknij saldo w dowolnym miejscu)
+ACTIONS['cur-help'] = () => askBox({ icon: '💎', title: `Masz ${coins()} 💎`, intro: 'Jedna waluta na wszystko.', cancel: 'Zamknij', ok: 'Do sklepu',
+  steps: [['📚', '<b>Zarabiasz nauką</b><br><small>Dobra wpisana odpowiedź, ukończony zestaw, test, cel dnia i zadania dnia.</small>'],
+    ['🐉', '<b>I walką</b><br><small>Bossowie, wieża i wygrane pojedynki.</small>'], ['🛒', '<b>Wydajesz</b><br><small>Na broń, ulepszenia, postacie i wygląd.</small>'],
     ...(typeof PREM !== 'undefined' && PREM.bal != null ? [['💠', `<b>Premium: ${PREM.bal}</b><br><small>Osobna waluta właściciela – tylko na rzeczy premium.</small>`]] : [])] }).then(ok => { if (ok) go('#/shop'); });
 
 function rollRarity(odds) {
@@ -5477,39 +5477,31 @@ function rollRarity(odds) {
 var mythicSt = () => { const L = STICKERS.filter(x => x.r === 'mythic' && !x.hatch); return L[Math.random() * L.length | 0]; };
 var stPool = theme => STICKERS.filter(s => !s.hatch && (!theme || s.t === theme));
 var rollSticker = (odds, theme) => { const r = rollRarity(odds), all = r === 'divine' ? stPool() : stPool(theme), pool = all.filter(s => s.r === r); const src = pool.length ? pool : all; return src[Math.random() * src.length | 0]; };
-// 🎁 zawartość skrzynek: przedmioty bohatera, mikstury, boostery, cegły do kuźni, złoto, kryształy i skiny postaci
-// ⬆️ żetony ulepszeń (8-bitowe ikony): używasz ich w Ekwipunku albo w zakładce Bohater
-var UPTOK = {
-  lvl: { n: 'Zwój poziomu', d: '+1 poziom postaci (i punkt umiejętności)', img: 'assets/e8/up.webp', r: 'legendary' },
-  wup: { n: 'Młot kowala', d: '+1 ulepszenie założonej broni od razu, bez czekania', img: 'assets/e8/tools.webp', r: 'epic' },
-  rar: { n: 'Gwiazda przemiany', d: 'zamienia założoną broń na wyższą rzadkość (ulepszenia zostają)', img: 'assets/e8/glowstar.webp', r: 'mythic' },
-};
-var CASE_CAT = { gear: ['⚔️', 'Broń i zbroja', '#f59e0b'], mat: ['🧱', 'Cegła do kuźni', '#64748b'], skin: ['🎨', 'Skin postaci', '#ec4899'],
-  lvl: ['⬆️', UPTOK.lvl.n, '#22c55e'], wup: ['🛠️', UPTOK.wup.n, '#3b82f6'], rar: ['💫', UPTOK.rar.n, '#a855f7'] };
+// 🎁 co może wypaść ze skrzynek
+var CASE_CAT = { gear: ['⚔️', 'Broń i zbroja', '#f59e0b'], skin: ['🎨', 'Skin postaci', '#ec4899'], cos: ['👑', 'Prestiż: tytuły, dymki, dodatki', '#8b5cf6'],
+  hero: ['🎭', 'Nowa postać', '#dc2626'], potion: ['🧪', 'Mikstura', '#22c55e'], gems: ['💎', 'Kryształy', '#0ea5e9'] };
+var GEAR_DUP = { common: 30, rare: 80, epic: 200, legendary: 500, mythic: 1500 };   // 💎 za duplikat broni (skrzynie i bossowie)
 var it8 = src => `<img class="st-img it8" src="${src}" alt="" draggable="false">`;
 var RS5 = ['common', 'rare', 'epic', 'legendary', 'mythic'];
 var pickW = o => { const e = Object.entries(o).filter(([, p]) => p > 0), sum = e.reduce((a, [, p]) => a + p, 0); let y = Math.random() * sum; for (const [k, p] of e) { if (y < p) return k; y -= p; } return e[0]?.[0]; };
 var tierPick = t => { const y = Math.random() * 100; let a = 0; for (let i = 0; i < t.length; i++) { a += t[i][1]; if (y < a || i === t.length - 1) return [t[i][0], RS5[i]]; } };
 var gearPool = r => typeof GEAR === 'undefined' ? [] : Object.keys(GEAR).filter(id => GEAR[id].r === r);
 function casePrize(cat, c, k) {
-  if (cat === 'gear') { let r = pickW(c.gear), pool = gearPool(r); for (let i = RS5.indexOf(r); !pool.length && i < RS5.length; i++) pool = gearPool(r = RS5[i]);
-    if (!pool.length) return casePrize('gold', c, k); const id = pool[Math.random() * pool.length | 0], g = GEAR[id];
-    return { kind: 'gear', id, r: g.r, e: '⚔️', name: g.name, ico: it8(fsrc(g.img)) }; }
-  if (cat === 'potion') { const ks = Object.keys(POTIONS), id = ks[Math.random() * ks.length | 0], n = k === 'epic' ? 2 : 1;
-    return { kind: 'potion', id, n, r: id === 'phoenix' ? 'epic' : 'rare', e: '🧪', name: POTIONS[id].name + (n > 1 ? ' ×' + n : ''), ico: it8(fsrc(POTIONS[id].img)) }; }
-  if (cat === 'boost') { const ks = Object.keys(BOOSTS), id = ks[Math.random() * ks.length | 0]; return { kind: 'boost', id, r: 'epic', e: '⏱️', name: BOOSTS[id].name, ico: it8(fsrc(BOOSTS[id].img)) }; }
-  if (cat === 'mat') { const id = pickW(c.mat), m = MATS[id], r = RARITY[id] ? id : 'epic', n = ['common', 'rare'].includes(id) ? 2 : 1;
-    return { kind: 'mat', id, n, r, e: '🧱', name: m.n + (n > 1 ? ' ×' + n : ''), ico: it8(`assets/mat8/${m.img}.webp`) }; }
-  if (cat === 'gold') { const [n, r] = tierPick(c.gold); return { kind: 'gold', id: 'gold' + n, n, r, e: '🪙', name: `+${n} 🪙`, ico: it8('assets/ui8b/gold.webp') }; }
-  if (cat === 'gems') { const [n, r] = tierPick(GEM_PRIZES[k] || GEM_PRIZES.basic); return { kind: 'gems', id: 'gems' + n, n, r, e: '💎', name: `+${n} 💎`, img: GEM8 }; }
+  if (cat === 'gear') { let r = pickW(c.gear || CASES.weapon.gear), pool = gearPool(r); for (let i = RS5.indexOf(r); !pool.length && i < RS5.length; i++) pool = gearPool(r = RS5[i]);
+    if (pool.length) { const id = pool[Math.random() * pool.length | 0], g = GEAR[id]; return { kind: 'gear', id, r: g.r, e: '⚔️', name: g.name, ico: it8(fsrc(g.img)) }; } }
+  if (cat === 'potion') { const ks = Object.keys(POTIONS), id = ks[Math.random() * ks.length | 0]; return { kind: 'potion', id, n: 2, r: 'rare', e: '🧪', name: POTIONS[id].name + ' ×2', ico: it8(fsrc(POTIONS[id].img)) }; }
   if (cat === 'skin' && typeof skinRoll === 'function') { const w = skinRoll(); return { kind: 'skin', id: skinKey(w.line, w.r), line: w.line, r: w.r, e: '🎨', name: `${SKIN_NAME[w.r]} skin · ${CHAR_LINES[w.line]?.name || w.line}`,
     ico: `<img class="st-img it8 skin" src="${skinSrc(w.line, typeof heroForm === 'function' ? heroForm() : 3, w.r)}" alt="" draggable="false">` }; }
-  if (UPTOK[cat]) { const T = UPTOK[cat]; return { kind: 'tok', id: cat, r: T.r, e: CASE_CAT[cat][0], name: T.n, ico: it8(T.img) }; }
-  return casePrize('mat', { mat: { common: 100 } }, k);
+  if (cat === 'cos' && typeof cosRoll === 'function') { const w = cosRoll(); if (w) return { kind: 'cos', id: w.id, r: w.r, e: '👑', name: `${w.n} · ${COS_T1[w.t]}`, ico: cosIconHTML(w) }; }
+  if (cat === 'hero') {   // tylko postacie, których nie masz; komplet → skin
+    const by = {}; for (const [l, G] of Object.entries(HERO_GET)) if (G.t !== 'basic' && !ownsHero(l)) (by[G.t] = by[G.t] || []).push(l);
+    const t = Object.keys(by).length && pickW(Object.fromEntries(Object.keys(by).map(x => [x, HERO_ODDS[x]]))); if (!t) return casePrize('skin', c, k);
+    const l = by[t][Math.random() * by[t].length | 0]; return { kind: 'hero', id: l, r: t, e: '🎭', name: CHAR_LINES[l].name, ico: `<span class="case-hero">${heroArt(l, 0, 'w')}</span>` }; }
+  const [n, r] = tierPick(c.gems || CASES.daily.gems); return { kind: 'gems', id: 'gems' + n, n, r, e: '💎', name: `+${n} 💎`, img: GEM8 };
 }
 function rollPrize(k, odds, force) {
-  const c = CASES[k] || CASES.basic;
-  if (force && CASE_CAT[force]) return casePrize(force, { gear: { epic: 100 }, mat: { epic: 100 }, ...c }, k);
+  const c = CASES[k] || CASES.daily;
+  if (force && CASE_CAT[force]) return casePrize(force, { gear: { epic: 100 }, ...c }, k);
   if (force && RARITY[force] && typeof GEAR !== 'undefined') return casePrize('gear', { gear: { [force]: 100 } }, k);
   return casePrize(pickW(c.pool), c, k);
 }
@@ -5521,9 +5513,11 @@ function caseDrops(k) {
     const P = w / sum * 100, [ic] = CASE_CAT[cat];
     const byR = (odds, name, ico) => { const s = Object.values(odds).reduce((a, b) => a + b, 0); for (const [r, p] of Object.entries(odds)) add(P * p / s, { kind: cat, e: ic, name: name(r), r: RARITY[r] ? r : 'epic', ico: ico(r) }, cat); };
     if (cat === 'gear') byR(c.gear, r => { const n = gearPool(r).length; return `Losowy przedmiot (${n} do zdobycia)`; }, r => { const g = gearPool(r)[0]; return g ? it8(fsrc(GEAR[g].img)) : ic; });
-    else if (cat === 'mat') byR(c.mat, r => MATS[r].n + ' · ' + MATS[r].d, r => it8(`assets/mat8/${MATS[r].img}.webp`));
+    else if (cat === 'cos') byR(Object.fromEntries(Object.entries(COS_R).map(([r, x]) => [r, x.w])), r => `Prestiż: ${COS_R[r].n.toLowerCase()}`, () => crateImg('prest'));
+    else if (cat === 'hero') byR(HERO_ODDS, r => `Postać: ${HERO_TIER[r][0].toLowerCase()}`, () => crateImg('hero'));
+    else if (cat === 'gems') c.gems.forEach(([n, p], i) => add(P * p / 100, { kind: 'gems', name: `+${n} 💎`, r: RS5[i], ico: it8(GEM8) }, cat));
+    else if (cat === 'potion') Object.entries(POTIONS).forEach(([, x], i, L) => add(P / L.length, { kind: 'potion', name: `${x.name} ×2 – ${x.desc}`, r: 'rare', ico: it8(fsrc(x.img)) }, cat));
     else if (cat === 'skin') byR(typeof SKIN_ODDS !== 'undefined' ? SKIN_ODDS : { rare: 100 }, r => `Skin ${(SKIN_NAME?.[r] || r).toLowerCase()}`, r => typeof skinSrc === 'function' ? `<img class="st-img it8 skin" src="${skinSrc(typeof heroLine === 'function' && hasSkins(heroLine()) ? heroLine() : 'cat', 3, r)}" alt="">` : ic);
-    else if (UPTOK[cat]) add(P, { kind: 'tok', e: ic, name: `${UPTOK[cat].n} – ${UPTOK[cat].d}`, r: UPTOK[cat].r, ico: it8(UPTOK[cat].img) }, cat);
   }
   return out;
 }
@@ -5533,11 +5527,11 @@ function caseDropsHTML(k) {
   const c = CASES[k], d = caseDrops(k);
   const sum = g => d.filter(x => x.group === g).reduce((a, x) => a + x.p, 0);
   const row = ({ p, x }) => `<div class="drop-row" style="--rc:${RARITY[x.r].color}"><span class="drop-ic">${prIco(x)}</span>
-    <span class="grow"><b>${esc(x.name)}</b><small style="color:${RARITY[x.r].color}">${x.kind === 'respin' ? 'Darmowe losowanie' : RARITY[x.r].name}</small></span><b class="drop-p">${pctFmt(p)}</b></div>`;
+    <span class="grow"><b>${esc(x.name)}</b><small style="color:${RARITY[x.r].color}">${RARITY[x.r].name}</small></span><b class="drop-p">${pctFmt(p)}</b></div>`;
   const sec = (g, title) => d.some(x => x.group === g) ? `<h3>${title} <small class="muted">${pctFmt(sum(g))}</small></h3>${d.filter(x => x.group === g).sort((a, b) => b.p - a.p).map(row).join('')}` : '';
   return `<div class="drops-box"><div class="row nowrap"><span class="drops-crate">${crateImg(k)}</span><div class="grow"><b style="font-size:18px">${c.name}</b><div class="small muted">Zawartość skrzynki i szanse na każdą nagrodę</div></div><button class="iconbtn" data-act="drops-close">✕</button></div>
     <div class="drops-list">${Object.keys(CASE_CAT).map(g => sec(g, CASE_CAT[g][0] + ' ' + CASE_CAT[g][1])).join('')}</div>
-    <p class="small muted" style="margin:0">Szanse sumują się do 100%. Duplikat przedmiotu zamienia się w cegłę do kuźni, duplikat skinu – w kryształy. Żetony ulepszeń używasz w Ekwipunku.</p></div>`;
+    <p class="small muted" style="margin:0">Szanse sumują się do 100%. Duplikat zawsze zamienia się w 💎.${k === 'look' ? ' Gdy masz już wszystkie postacie, zamiast nich wypada skin.' : ''}</p></div>`;
 }
 function showCaseDrops(k) {
   document.querySelector('.drops-ov')?.remove();
@@ -5548,43 +5542,33 @@ function showCaseDrops(k) {
 var prizeTile = s => `<div class="tile${s.kind ? ' prize-' + s.kind : ''}" style="--rc:${RARITY[s.r].color}"><span>${prIco(s)}</span><small>${esc(s.name)}</small></div>`;
 // przyznanie nagrody ze skrzynki (zwraca true, gdy to duplikat)
 function grantPrize(won, k) {
-  const key = 'case-' + uid();
+  const key = 'case-' + uid(), dup = n => { won.dup = n; S.wallet.push({ id: key, n, why: 'case-dup', t: Date.now() }); };
   if (won.kind === 'gems') { S.wallet.push({ id: key, n: won.n, why: 'case-gems', t: Date.now() }); if (won.r === 'legendary' || won.r === 'mythic') S.stats.jackpot = 1; if (won.r === 'mythic') S.stats.megaGems = 1; }
-  else if (won.kind === 'gold') S.wallet.push({ id: key, n: won.n, why: 'loot', t: Date.now() });
-  else if (won.kind === 'respin') addItem('case', k, 1, 'respin-' + uid());
-  else if (won.kind === 'gear') { if (ownsGear(won.id)) { won.dup = 1; won.matK = MATS[won.r] ? won.r : 'common'; addItem('forgemat', won.matK, 1, key); } else addItem('gear', won.id, 1, key); }
+  else if (won.kind === 'gear') ownsGear(won.id) ? dup(GEAR_DUP[won.r] || 30) : addItem('gear', won.id, 1, key);
   else if (won.kind === 'potion') addItem('potion', won.id, won.n || 1, key);
-  else if (won.kind === 'boost') addItem('boost', won.id, 1, key);
-  else if (won.kind === 'mat') addItem('forgemat', won.id, won.n || 1, key);
-  else if (won.kind === 'tok') addItem('uptok', won.id, 1, key);
-  else if (won.kind === 'skin') { if (skinOwned(won.line, won.r)) { won.dup = 1; S.wallet.push({ id: key, n: SKIN_DUP[won.r], why: 'skin-dup', t: Date.now() }); } else addItem('skin', won.id, 1, key); }
+  else if (won.kind === 'skin') skinOwned(won.line, won.r) ? dup(SKIN_DUP[won.r]) : addItem('skin', won.id, 1, key);
+  else if (won.kind === 'cos') hasItem('cos', won.id) ? dup(COS_R[won.r].dup) : addItem('cos', won.id, 1, key);
+  else if (won.kind === 'hero') addItem('hero', won.id, 1, key);
   if (['legendary', 'mythic'].includes(won.r) && won.kind !== 'gems') S.stats.legendary = 1;
   return !!won.dup;
 }
-var prizeMsg = won => won.kind === 'gems' ? 'Kryształy dodane do salda 💎' : won.kind === 'gold' ? 'Złoto dodane do sakiewki bohatera 🪙'
-  : won.kind === 'respin' ? 'Otwierasz tę skrzynkę jeszcze raz – za darmo!'
-  : won.kind === 'gear' ? (won.dup ? `Masz już ten przedmiot – dostajesz ${MATS[won.matK]?.n || 'cegłę'} do kuźni 🧱.` : 'Nowy przedmiot w ekwipunku bohatera – załóż go w zakładce Bohater ⚔️.')
-  : won.kind === 'skin' ? (won.dup ? `Masz już ten skin – dostajesz +${SKIN_DUP[won.r]} 💎.` : 'Nowy skin postaci – załóż go w Bohater → Postać 🎨.')
-  : won.kind === 'potion' ? 'Mikstura czeka w plecaku na walkę z bossem 🧪.' : won.kind === 'boost' ? 'Booster czeka w zakładce Bohater – włącz go, kiedy chcesz ⏱️.'
-  : won.kind === 'mat' ? 'Cegła do kuźni – skraca ulepszanie broni 🧱.' : won.kind === 'tok' ? `${UPTOK[won.id].d}. Użyj go w Ekwipunku 🎒.` : '';
+var prizeMsg = won => won.dup ? `Masz to już – dostajesz <b>+${won.dup} 💎</b>.` : ({ gems: 'Kryształy dodane do salda.', gear: 'Nowy przedmiot – załóż go w zakładce Bohater.', skin: 'Nowy wygląd postaci we wszystkich ewolucjach.',
+  cos: 'Widać to przy Tobie w rankingu, czacie i pojedynkach.', hero: 'Nowa postać z własnymi umiejętnościami!', potion: 'Czeka na walkę z bossem.' }[won.kind] || '');
+// przyciski pod wygraną: od razu użyj tego, co wypadło
+var prizeUse = won => won.dup || won.kind === 'gems' || won.kind === 'potion' ? '' : won.kind === 'skin' ? `<button class="grow" data-act="skin-eq" data-l="${won.line}" data-r="${won.r}">Załóż</button>`
+  : won.kind === 'cos' ? `<button class="grow" data-act="cos-equip" data-id="${won.id}">${myCos()?.[cosById(won.id).t] === won.id ? '✓ Założone' : 'Załóż'}</button>` : won.kind === 'hero' ? `<button class="grow" data-act="hero-line" data-k="${won.id}">Graj nią</button>`
+  : `<button class="grow" data-act="hero-eq" data-id="${won.id}">${hero().eq[GEAR[won.id].slot] === won.id ? '✓ Założone' : 'Załóż'}</button>`;
 
 // ---------- sklep
 ROUTES.shop = () => {
-  const freeKinds = Object.keys(CASES).filter(k => hasItem('case', k));
-  const freeN = freeKinds.reduce((a, k) => a + itemCount('case', k), 0);
   return { tab: 'train', html: `
   <div class="row nowrap"><button class="iconbtn" data-go="#/battles">‹</button><h1 class="grow">Sklep</h1>${coinsHTML()}</div>
-  <details class="small muted shop-info"><summary>Skąd brać kryształy 💎?</summary>
-    <p><b>✍️ Udowodniona wiedza (najwięcej):</b> wpisana dobra odpowiedź = 1 💎 (prawie dobrze 0,6), 🔥 10 wpisanych dobrze z rzędu = +5 💎, 🌳 karta zapamiętana na 3 tygodnie = +3 💎 (przewijana +1), ukończony zestaw (wpisywanie ×2), testy ABCD / pisemne (do 150 💎 dziennie). Przewijanie bez wpisywania daje mało.</p>
-    <p>Poza tym: bitwy, osiągnięcia (od 30 💎 za łatwe do 600 💎 za legendarne, platyna 2000 💎), dni z celem dziennym (20 💎), zadania dnia, testy, gry pamięciowe – i skrzynki. 🌞 <b>Codzienna skrzynka</b> (lepsze szanse!) za ukończony zestaw fiszek albo cel dzienny.</p></details>
-  ${freeN ? `<div class="banner row nowrap"><span class="grow">🎁 Masz <b>${freeN}</b> darmowe ${plural(freeN, 'skrzynkę', 'skrzynki', 'skrzynek')}: ${freeKinds.map(k => `${crateImg(k, 'inline')} ${CASES[k].name} ×${itemCount('case', k)}`).join(', ')}</span>
-    <button class="primary sm" data-go="#/case/${freeKinds[0]}?free=1">Otwórz</button></div>` : ''}
   <div class="card case-groups"><h2 style="margin-top:0">Skrzynki</h2>
-    <p class="small muted" style="margin:0 0 10px">Skiny postaci, cegły do kuźni i żetony ulepszeń: ⬆️ +1 poziom postaci, 🛠️ +1 ulepszenie broni, 💫 wyższa rzadkość broni. Broń wypada tylko ze skrzyń z bronią. Stuknij skrzynkę, żeby zobaczyć dokładne szanse.</p>
-    <div class="case-list">${['weapon', 'forge', 'epic', 'skin', 'royal'].filter(k => CASES[k]).map(k => { const c = CASES[k], sum = Object.values(c.pool).reduce((a, b) => a + b, 0);
+    <div class="case-list">${['daily', 'weapon', 'look', 'royal'].map(k => { const c = CASES[k], n = itemCount('case', k); if (c.old && n < 1) return '';
       return `<div class="case-row ${k}"><div class="ci" data-act="case-drops" data-k="${k}" role="button" title="Zawartość i szanse">${caseIco(k)}</div>
-        <div class="grow cr-mid"><b data-act="case-drops" data-k="${k}">${c.name}</b><div class="small muted cr-what">${Object.keys(c.pool).map(x => CASE_CAT[x][1]).join(' · ')}</div><div class="odds-bar" title="${Object.entries(c.pool).map(([x, p]) => `${CASE_CAT[x][1]} ${Math.round(p / sum * 100)}%`).join(' · ')}">${Object.entries(c.pool).map(([x, p]) => `<i style="flex:${p};background:${CASE_CAT[x][2]}"></i>`).join('')}</div></div>
-        <div class="cr-btns"><button class="sm ghost" data-act="case-drops" data-k="${k}" title="Zawartość i szanse">📋</button><button class="primary sm${c.cur === 'gold' ? ' gold-btn' : ''}" data-go="#/case/${k}">${casePriceTxt(c)}</button></div></div>`; }).join('')}</div></div>
+        <div class="grow cr-mid"><b data-act="case-drops" data-k="${k}">${c.name}</b><div class="small muted cr-what">${{ daily: 'Kryształy, mikstury, czasem broń albo skin', weapon: 'Zawsze broń albo zbroja', look: 'Skiny, prestiż i nowe postacie', royal: 'Epicki przedmiot lub lepszy' }[k]}</div>
+          <button class="cr-odds" data-act="case-drops" data-k="${k}">Zawartość i szanse</button></div>
+        <div class="cr-btns">${n > 0 ? `<button class="primary sm" data-go="#/case/${k}?free=1">Otwórz${n > 1 ? ` (${n})` : ''}</button>` : c.freeOnly ? '<small class="muted cr-how">za naukę,<br>raz dziennie</small>' : `<button class="primary sm" data-go="#/case/${k}">${casePriceTxt(c)}</button>`}</div></div>`; }).join('')}</div></div>
   <div class="card row nowrap inv-cta" data-go="#/inv"><span style="font-size:34px">🎒</span><div class="grow"><b>Ekwipunek</b>
     <div class="small muted">Skrzynki do otwarcia i naklejki do czatu</div></div><span style="font-size:22px">›</span></div>
   <div class="card"><h2 style="margin-top:0">Efekty zwycięstwa</h2><div class="effects">${EFFECTS.map(e => {
@@ -5599,7 +5583,7 @@ var SPIN = null;
 ROUTES.case = (parts, q) => {
   const k = parts[1], c = CASES[k]; if (!c) return { html: '<a href="#/shop">Wróć</a>' };
   // tryb testowy (panel hosta): bez kosztu, nic nie trafia do albumu
-  const test = q.get('test') && typeof hostUnlocked === 'function' && hostUnlocked() ? (RARITY[q.get('r')] || ['gems', 'respin', 'jackpot', 'mega', ...Object.keys(CASE_CAT)].includes(q.get('r')) ? q.get('r') : 'any') : '';
+  const test = q.get('test') && typeof hostUnlocked === 'function' && hostUnlocked() ? (RARITY[q.get('r')] || Object.keys(CASE_CAT).includes(q.get('r')) ? q.get('r') : 'any') : '';
   const free = !test && q.get('free') && hasItem('case', k);
   if (!SPIN || SPIN.k !== k) SPIN = { k, phase: 'ready' };
   const tiles = (SPIN.strip || (SPIN.idle = SPIN.idle || Array.from({ length: 9 }, () => rollPrize(k, c.odds)))).map(prizeTile).join('');
@@ -5612,10 +5596,12 @@ ROUTES.case = (parts, q) => {
   <div class="studybar"><button class="iconbtn" data-act="case-close">✕</button><div class="title">${c.icon} ${c.name}</div>${coinsHTML()}</div>
   <div class="roulette"><div class="marker"></div><div class="strip" id="strip">${tiles}</div></div>
   ${SPIN.phase === 'done' && won ? `<div class="card center reveal" style="--rc:${RARITY[won.r].color}">
-      <div class="big-st">${prIco(won)}</div><b style="font-size:22px">${won.kind === 'gems' ? `+${won.n} kryształów` : won.kind === 'gold' ? `+${won.n} złota` : won.kind === 'respin' ? 'Losuj jeszcze raz!' : esc(won.name)}</b>
-      <div style="color:${RARITY[won.r].color};font-weight:700">${won.kind === 'tok' ? `Żeton ulepszenia · ${RARITY[won.r].name}` : `${CASE_CAT[won.kind]?.[1] || ''} · ${RARITY[won.r].name}`}</div>
+      <div class="big-st">${prIco(won)}</div><b style="font-size:22px">${won.kind === 'gems' ? `+${won.n} kryształów` : esc(won.name)}</b>
+      <div style="color:${RARITY[won.r].color};font-weight:700">${CASE_CAT[won.kind]?.[1].split(':')[0] || ''} · ${RARITY[won.r].name}</div>
       <p class="small muted">${SPIN.test ? '🧪 Tryb testowy – nic nie trafia na konto.' : prizeMsg(won)}</p>
-      <div class="row"><button class="primary grow${won.kind === 'respin' ? ' pulse' : ''}" data-act="case-again" data-k="${k}" data-test="${SPIN.test || ''}">${won.kind === 'respin' ? '🔁 Losuj jeszcze raz' : (() => { const nk = !SPIN.test && nextFreeCase(k); return nk ? `🎁 Otwórz kolejną darmową${nk !== k ? ` · ${CASES[nk].name}` : ''}` : 'Otwórz kolejną'; })()}</button><button class="grow" data-go="${SPIN.test ? '#/host' : won.kind === 'tok' ? '#/inv' : won.kind === 'skin' || won.kind === 'gear' || won.kind === 'mat' ? '#/hero' : '#/shop'}">${SPIN.test ? 'Panel hosta' : won.kind === 'tok' ? 'Użyj żetonu' : won.kind === 'skin' || won.kind === 'gear' || won.kind === 'mat' ? 'Do bohatera' : 'Sklep'}</button></div></div>`
+      ${!SPIN.test && won.kind === 'cos' && !won.dup && ['legendary', 'mythic'].includes(won.r) && !S.settings.showGlobal ? `<button class="block cos-ann" data-act="cos-announce" data-id="${won.id}">📣 Ogłoś wszystkim (zobaczą Twój nick)</button>` : ''}
+      <div class="row case-btns">${SPIN.test ? `<button class="primary grow" data-act="case-again" data-k="${k}" data-test="${SPIN.test}">Jeszcze raz</button><button class="grow" data-go="#/host">Panel hosta</button>`
+        : `${prizeUse(won)}${(() => { const nk = nextFreeCase(k); return nk || !c.freeOnly ? `<button class="primary grow" data-act="case-again" data-k="${k}">${nk ? '🎁 Otwórz następną' : `Jeszcze raz · ${casePriceTxt(c)}`}</button>` : ''; })()}<button class="grow" data-act="case-close">Gotowe</button>`}</div></div>`
     : `<div class="odds center">${(() => { const sum = Object.values(c.pool).reduce((a, b) => a + b, 0); return Object.entries(c.pool).map(([x, p]) => `<span style="color:${CASE_CAT[x][2]}">${CASE_CAT[x][0]} ${CASE_CAT[x][1]} ${Math.round(p / sum * 100)}%</span>`).join(' '); })()}</div>
        <button class="ghost block" data-act="case-drops" data-k="${k}">📋 Zobacz cały drop i szanse</button>
        <button class="primary block" data-act="case-spin" data-k="${k}" data-free="${free ? 1 : ''}" data-test="${test}" ${SPIN.phase === 'spinning' ? 'disabled' : ''} style="min-height:58px;font-size:18px">
@@ -5636,7 +5622,7 @@ function spinCase(k, free, test) {
   if (test) { /* pokaz: bez opłaty */ }
   else if (c.freeOnly && !free) return toast('Tę skrzynkę dostajesz za codzienną naukę');
   else if (free) { if (!hasItem('case', k)) return; addItem('case', k, -1); }
-  else if (!spend(c.price, c.cur === 'gold' ? (k === 'weapon' ? 'weapon-case' : 'forge-case') : 'case-' + k)) return;
+  else if (!spend(c.price, 'case-' + k)) return;
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch { /* */ }
   const sfx = typeof CASE_SFX !== 'undefined' ? CASE_SFX : null;
   if (sfx) { if (typeof fxUnlock === 'function') fxUnlock(); sfx.open(); }
@@ -5648,7 +5634,7 @@ function spinCase(k, free, test) {
   const target = WIN * tile + tile / 2 - box / 2 + (Math.random() - .5) * tile * .7;
   el.style.transition = 'none'; el.style.transform = 'translateX(0)';
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    el.style.transition = 'transform 6.2s cubic-bezier(.06,.72,.12,1)'; el.style.transform = `translateX(${-target}px)`;
+    el.style.transition = 'transform 4s cubic-bezier(.08,.72,.12,1)'; el.style.transform = `translateX(${-target}px)`;
   }));
   let last = -1;
   const watch = () => {
@@ -5661,18 +5647,14 @@ function spinCase(k, free, test) {
   setTimeout(() => {
     if (!test) {
       SPIN.dup = grantPrize(won, k);
-      S.stats.cases = (S.stats.cases || 0) + 1;
+      S.stats.cases = (S.stats.cases || 0) + 1; if (won.kind === 'cos' && !won.dup && S.settings.showGlobal && ['legendary', 'mythic'].includes(won.r)) cosAnnounce(cosById(won.id));
     }
     SPIN.phase = 'done'; save(); render();
     const tr = $('#strip'); if (tr) { tr.style.transition = 'none'; tr.style.transform = `translateX(${-target}px)`; }
     if (sfx) sfx.reveal(['mythic', 'divine'].includes(won.r) ? 'legendary' : won.r); else { tick(880, .15, .12); setTimeout(() => tick(1320, .25, .12), 120); }
     if (won.kind === 'gems' && typeof FX !== 'undefined') setTimeout(() => { const ac = fxCtxGet(); if (ac) FX.sparkle(ac); }, 500);
-    if (won.kind === 'respin') celebrate('🔁 Losuj jeszcze raz!', 'Darmowe ponowne otwarcie skrzynki');
-    else if (won.r === 'divine') { celebrate(`🌈 BOSKA: ${won.name}!`, 'Rzadsza niż mityczna – tęczowa naklejka z holograficznym blaskiem!'); confetti(400); setTimeout(() => confetti(400), 800); setTimeout(() => confetti(300), 1600); }
-    else if (won.r === 'mythic') { celebrate(won.kind === 'gems' ? `💎 +${won.n} – MEGA JACKPOT!` : `🔴 MITYCZNA: ${won.name}!`, won.kind === 'gems' || won.mythicJackpot ? 'Szansa 0,1% – trafia się raz na 1000 skrzynek!' : 'Najrzadsza rzadkość w kolekcji!'); confetti(300); setTimeout(() => confetti(300), 900); }
-    else if (won.kind === 'gems') { if (won.r === 'legendary' || won.r === 'epic') celebrate(`💎 +${won.n}!`, won.r === 'legendary' ? 'JACKPOT!' : 'Kryształy'); else confetti(50); }
-    else if (won.r === 'legendary' || won.r === 'epic') celebrate(`${won.e} ${RARITY[won.r].name}!`, won.name); else confetti(50);
-  }, 6400);
+    confetti({ mythic: 300, legendary: 200, epic: 120 }[won.r] || 50);   // nagrodę widać na karcie – bez dodatkowego okienka
+  }, 4200);
 }
 
 Object.assign(ACTIONS, {
@@ -5736,10 +5718,9 @@ ROUTES.inv = () => {
   const st = ownedStickers().map(stickerById).filter(Boolean);
   return { tab: 'profile', html: `<div class="row nowrap"><button class="iconbtn" data-go="#/me">‹</button><h1 class="grow">🎒 Ekwipunek</h1>${coinsHTML()}</div>
     ${gifCollectionHTML()}
-    ${upTokHTML()}
     <div class="card"><h2 style="margin-top:0">🎁 Skrzynki do otwarcia</h2>
       ${cases.length ? cases.map(k => `<div class="row nowrap inv-case"><span class="inv-crate">${crateImg(k)}</span><b class="grow">${CASES[k].name} ×${itemCount('case', k)}</b><button class="primary sm" data-go="#/case/${k}?free=1">Otwórz</button></div>`).join('')
-        : '<p class="small muted" style="margin:0">Brak – darmowe skrzynki dostajesz za wygrane bitwy, zestawy fiszek i nagrody dnia. <a href="#/shop">Sklep ›</a></p>'}</div>
+        : '<p class="small muted" style="margin:0">Brak. Codzienną skrzynkę dostajesz raz dziennie za naukę. <a href="#/shop">Sklep ›</a></p>'}</div>
     <div class="card"><div class="row nowrap"><h2 class="grow" style="margin:0">🃏 Naklejki</h2><span class="small muted">${st.length}</span></div>
       <p class="small muted">Stały zestaw dla każdego – wysyłasz je przeciwnikowi w bitwie, w duecie i na czacie ze znajomymi. Stuknij, żeby zobaczyć animację.</p>
       <div class="inv-st">${st.map(s => `<span style="--rc:${RARITY[s.r].color}" data-act="st-preview" data-id="${s.id}" title="${esc(s.name)}">${stE(s)}</span>`).join('')}</div></div>` };
@@ -5754,7 +5735,13 @@ Object.assign(ACTIONS, {
   },
 });
 
-on('start', () => { if (!S.stats.goldT) { S.stats.goldT = Date.now(); S.wallet.push({ id: 'gold-start', n: 300, why: 'gold-start', t: S.stats.goldT + 1 }); save(); setTimeout(() => toast('🪙 Nowa waluta: złoto na bohatera (broń, kuźnia, mikstury). Na start +300 🪙', 5000), 2500); } });
+// v411: jedna waluta. Nowe osoby dostają 300 💎 na start; dotychczasowym raz pokazujemy, co się zmieniło
+on('start', () => {
+  if (S.stats.simp) return; S.stats.simp = 1;
+  if (!S.stats.goldT) { S.stats.goldT = Date.now(); if (!S.wallet.some(w => w.id === 'gold-start')) S.wallet.push({ id: 'gold-start', n: 300, why: 'gold-start', t: Date.now() }); }
+  else { const v = legacyGems(); setTimeout(() => toast(`💎 Teraz jest jedna waluta. Twoje złoto${v ? `, cegły, żetony i wycofane mikstury (+${v} 💎)` : ''} dodaliśmy do kryształów.`, 7000, '#/shop'), 2500); }
+  save();
+});
 
 // ⚖️ treści z cudzymi prawami (żaby w stylu Pepe, puszki z logo, zdjęcie kota i GIF-y z memów) zostały usunięte – zwrot w kryształach
 var COPY_GONE = { soldiercat: 500, angry: 120, px005: 50, px021: 120, px032: 50, px039: 250, px111: 50, px132: 50, px119: 50, px124: 120 };
@@ -5788,7 +5775,6 @@ var ST_OLD_T = 1793554663000;   // wpisy „historyczne” (zarobione przed zmia
 var ST_REFUND = { common: 20, rare: 60, epic: 180, legendary: 600, mythic: 2500, divine: 5000 };
 on('start', () => {
   let ch = 0;
-  for (const i of S.items || []) if (i.kind === 'case' && CASE_OLD[i.key]) { i.key = CASE_OLD[i.key]; ch = 1; }   // nieotwarte stare skrzynki → zapasów
   const has = id => S.wallet.some(w => w.id === id);
   if (!S.stats.stRetired) {
     let set = 0; for (const r in SET_BONUS) if (setComplete(r)) set += SET_BONUS[r];
@@ -5804,42 +5790,6 @@ on('start', () => {
   }
   if (ch) save();
 });
-
-// ⬆️ użycie żetonów ulepszeń
-function upTokUse(k) {
-  if (itemCount('uptok', k) < 1) return;
-  const h = hero(), w = h.eq?.w, g = GEAR[w];
-  if (k === 'lvl') {
-    const L = heroLvAt(h.xp); if (L.max) return toast('Bohater ma już maksymalny poziom');
-    addItem('uptok', k, -1); giveXP((L.need - L.cur + 1) / (S.settings.hardcore ? .5 : 1), UPTOK.lvl.n); save(); return render();
-  }
-  if (!g) return toast('Najpierw załóż broń (Bohater → Ekwipunek)');
-  if (typeof forgeJobs === 'function' && forgeJobs(h).some(j => j.id === w)) return toast('Ta broń jest teraz w kuźni – odbierz ją najpierw');
-  if (k === 'wup') {
-    const f = h.forge[w] || 0; if (f >= FORGE_MAX) return toast(`${g.name} ma już maksymalne ulepszenie +${FORGE_MAX}`);
-    addItem('uptok', k, -1); h.forge[w] = f + 1; h.mod = Date.now(); save();
-    celebrate(`🛠️ ${g.name} +${f + 1}!`, 'Kowal ulepszył broń od razu'); return render();
-  }
-  if (k === 'rar') {
-    let i = RS5.indexOf(g.r), pool = [];
-    while (!pool.length && ++i < RS5.length) pool = Object.keys(GEAR).filter(id => GEAR[id].slot === g.slot && GEAR[id].r === RS5[i]);
-    if (!pool.length) return toast('To już broń najwyższej rzadkości');
-    const fresh = pool.filter(id => !ownsGear(id)), nid = (fresh.length ? fresh : pool)[Math.random() * (fresh.length || pool.length) | 0], n = GEAR[nid];
-    if (!confirm(`${g.name} (${RARITY[g.r].name.toLowerCase()}) zamieni się w ${RARITY[n.r].name.toLowerCase()} broń. Ulepszenia z kuźni zostają. Użyć?`)) return;
-    addItem('uptok', k, -1); addItem('gear', nid, 1, 'rar-' + uid()); addItem('gear', w, -1, 'rarout-' + uid());
-    h.forge[nid] = Math.max(h.forge[nid] || 0, h.forge[w] || 0); h.eq.w = nid; h.mod = Date.now(); save();
-    celebrate(`💫 ${n.name}!`, `${RARITY[n.r].name} · ulepszenie +${h.forge[nid] || 0}`); if (['legendary', 'mythic'].includes(n.r)) confetti(160); return render();
-  }
-}
-ACTIONS['uptok-use'] = el => upTokUse(el.dataset.k);
-function upTokHTML(compact) {
-  const ks = Object.keys(UPTOK).filter(k => itemCount('uptok', k) > 0); if (compact && !ks.length) return '';
-  const w = typeof hero === 'function' ? GEAR[hero().eq?.w] : null;
-  return `<div class="${compact ? 'uptok-box' : 'card'}"><h2 style="margin-top:0">⬆️ Żetony ulepszeń</h2>
-    ${ks.length ? `<div class="uptok-list">${ks.map(k => { const T = UPTOK[k]; return `<div class="row nowrap uptok" style="--rc:${RARITY[T.r].color}">${it8(T.img)}<div class="grow"><b>${T.n} ×${itemCount('uptok', k)}</b><small class="muted">${T.d}</small></div><button class="primary sm" data-act="uptok-use" data-k="${k}">Użyj</button></div>`; }).join('')}</div>
-      <p class="small muted" style="margin:8px 0 0">${w ? `Założona broń: <b>${esc(w.name)}</b> · ${RARITY[w.r].name.toLowerCase()} · +${hero().forge[hero().eq.w] || 0}` : 'Młot i Gwiazda działają na założoną broń.'}</p>`
-      : '<p class="small muted" style="margin:0">Brak – wypadają ze Skrzynki kowala (🪙), Skrzynki mistrza i skrzynek za naukę. <a href="#/shop">Sklep ›</a></p>'}</div>`;
-}
 
 // 🎯 cel dzienny zapisany w portfelu (stałe id = dzień): po synchronizacji każde urządzenie liczy go tak samo, niezależnie od własnego ustawienia celu
 function goalWallet() {
@@ -6146,12 +6096,11 @@ function finishBattle() {
   if (B.role !== 'bot' && Number.isFinite(B.opp?.elo)) { rec.oppElo = B.opp.elo; rec.elo = eloDelta(myElo(), clamp(B.opp.elo, 100, 3000), won, S.battles.filter(b => b.elo != null).length); }
   S.battles.push(rec);
   if (won === 1) {
-    addItem('case', 'basic', 1, 'case-' + B.id);
     S.stats.battleWins = (S.stats.battleWins || 0) + 1;
     const streakNow = (() => { let n = 0; for (let i = S.battles.length - 1; i >= 0 && S.battles[i].won === 1; i--) n++; return n; })();
     S.stats.winStreak = Math.max(S.stats.winStreak || 0, streakNow);
     emit('battleWin', rec);
-    setTimeout(() => celebrate('🏆 Zwycięstwo!', `+${battleReward(rec)} 💎 i darmowa skrzynka`), 300);
+    setTimeout(() => celebrate('🏆 Zwycięstwo!', `+${battleReward(rec)} 💎`), 300);
   } else if (won === 0) toast('🤝 Remis!');
   else {
     toast('💪 Tym razem przegrana – rewanż?', 3000);
@@ -6403,14 +6352,12 @@ ROUTES.battle = () => {
       <div class="answerbar">${R.shown ? '<button class="primary block" data-act="bt-rv-next" style="min-height:56px">Dalej ›</button>' : '<button class="primary block" data-act="bt-rv-show" style="min-height:56px">Pokaż odpowiedź</button>'}</div>` };
   }
   const r = B.result, rec = S.battles.find(x => x.id === B.id);
-  const caseKind = hasItem('case', 'epic') ? 'epic' : 'basic';
   return { focus: true, html: `<div class="studybar">${close}<div class="title">⚔️ Wynik</div></div>${hpBars()}
     <div class="card center result-${r.won}"><div style="font-size:60px">${r.won === 1 ? '🏆' : r.won === 0 ? '🤝' : '💪'}</div>
       <h2 style="margin:4px 0">${r.won === 1 ? 'Zwycięstwo!' : r.won === 0 ? 'Remis' : 'Porażka'}</h2>
       <p><b>${r.my}</b> : <b>${r.opp}</b> <span class="muted">(z ${r.n})</span></p>
       <p class="small muted">Twój czas: ${fmtTime(B.myTotalMs || 0)}${B.oppTotalMs ? ` · przeciwnik: ${fmtTime(B.oppTotalMs)}` : ''}${B.myBlur || B.oppBlur ? ` · wyjścia z aplikacji: Ty ${B.myBlur}, przeciwnik ${B.oppBlur}` : ''}</p>
-      <p><b class="coins">+${rec ? battleReward(rec) : 0} 💎</b>${rec?.elo != null ? ` <b class="${rec.elo >= 0 ? 'c-rev' : 'c-lrn'}">${rec.elo >= 0 ? '+' : ''}${rec.elo} Elo</b> → ${eloHTML(myElo())}` : rec?.bot ? ' <span class="small muted">(bot – bez Elo)</span>' : ''}</p>
-      ${r.won === 1 && hasItem('case', caseKind) ? `<button class="primary block" data-go="#/case/${caseKind}?free=1" style="min-height:56px">🎁 Otwórz darmową skrzynkę!</button><div class="spacer"></div>` : ''}
+      <p>${rec && battleReward(rec) ? `<b class="coins">+${battleReward(rec)} 💎</b>` : ''}${rec?.elo != null ? ` <b class="${rec.elo >= 0 ? 'c-rev' : 'c-lrn'}">${rec.elo >= 0 ? '+' : ''}${rec.elo} Elo</b> → ${eloHTML(myElo())}` : rec?.bot ? ' <span class="small muted">(bot – bez Elo)</span>' : ''}</p>
       ${B.role === 'bot' ? `<div class="row"><button class="primary grow" data-act="bt-rematch">🔁 Rewanż</button><button class="grow" data-act="bt-new-opp">🔎 Nowy przeciwnik</button></div>`
         : B.oppLeft ? `<p class="small muted">${esc(B.opp?.nick || 'Przeciwnik')} opuścił bitwę.</p><button class="primary block" data-act="bt-new-opp">🔎 Znajdź nowego przeciwnika</button>`
         : `<div class="row">${B.rmMine ? `<button class="grow" disabled>⏳ Czekam na zgodę ${esc(B.opp?.nick || '')}…</button>`
@@ -7417,7 +7364,7 @@ ROUTES.host = () => {
     ${betaCardHTML()}
     <div class="card"><h3 style="margin-top:0">🧪 Testowa skrzynka</h3>
       <p class="small muted">Pokaz otwierania – bez kosztu kryształów, nic nie trafia do albumu. Możesz wymusić rzadkość, np. legendarną.</p>
-      <label class="field"><span>Wylosuj</span><select id="host-case-r"><option value="">losowo (normalne szanse)</option>${Object.entries(RARITY).map(([r, x]) => `<option value="${r}">Naklejka: ${x.name}</option>`).join('')}<option value="gems">💎 Kryształy</option><option value="jackpot">💰 Jackpot 1000 💎</option><option value="mega">🔴 Mega 10 000 💎 (0,1%)</option><option value="lgif">🎞️ GIF legendarny</option><option value="respin">🔁 Losuj jeszcze raz</option></select></label>
+      <label class="field"><span>Wylosuj</span><select id="host-case-r"><option value="">losowo (normalne szanse)</option>${Object.entries(CASE_CAT).map(([k, x]) => `<option value="${k}">${x[0]} ${x[1]}</option>`).join('')}</select></label>
       <div class="cases">${Object.entries(CASES).map(([k, c]) => `<button class="case ${k}" data-act="host-test-case" data-k="${k}"><div class="ci">${c.icon}</div><b>${c.name}</b><small>🧪 testowo</small></button>`).join('')}</div></div>
     <button class="ghost" data-act="host-lock">Zablokuj panel na tym urządzeniu</button>` };
 };
@@ -8205,7 +8152,7 @@ function questsCardHTML() {
   return `<div class="card" id="quests"><div class="row nowrap"><h2 class="grow" style="margin:0">📋 Zadania dnia</h2><span class="small muted">${st.list.filter(q => q.claimed).length}/3</span></div>
     <p class="small muted">Nowe zadania codziennie o północy. Za komplet: +${QUEST_BONUS} 💎.</p>
     <details class="small muted"><summary>Jak liczą się punkty nauki i 💎?</summary>
-      <ul class="perks"><li><b>Wpisz</b> albo <b>test ABCD / pisemny</b>: 1 pkt za odpowiedź, 1 💎 za każdą poprawną wpisaną. 🔥 10 wpisanych dobrze z rzędu = +5 💎, 🌳 karta zapamiętana na 3 tygodnie = +3 💎.</li>
+      <ul class="perks"><li><b>Wpisz</b> albo <b>test ABCD / pisemny</b>: 1 pkt za odpowiedź, 1 💎 za każdą poprawną wpisaną.</li>
       <li><b>Przewijanie fiszek</b>: 10 fiszek = tyle co 1 wpisana. Przewinięte w mniej niż 1,5 s nie liczą się wcale.</li>
       <li>Testy: progi za wynik (np. 70% → 20 💎, 80% → 30 💎 na 10 pytań), max ${QUIZ_GEM_CAP} 💎 dziennie. Cel dzienny i jego premia liczą się w punktach nauki.</li></ul></details>
     ${st.list.map(q => `<div class="quest${q.claimed ? ' got' : ''}"><span class="qi">${q.icon}</span>
@@ -9130,93 +9077,6 @@ ROUTES.train = (...a) => {
 };
 ;
 
-/* ===== daily.js ===== */
-'use strict';
-/* Nagroda za codzienne wejście (jak w grach): 7-dniowy cykl, po dniu 7 od nowa. Każdy tydzień ma inny zestaw nagród.
-   Przerwa (dzień bez wejścia) zeruje serię – zaczynasz od dnia 1. Okienko pokazuje się przy pierwszym wejściu danego dnia.
-   Odebrane dni leżą w S.logins (łączone między urządzeniami po id), nagrody mają id dnia – nic się nie dubluje. */
-
-var LOGIN_WEEKS = [
-  { name: 'Tydzień skrzynek', days: [{ t: 'case', k: 'daily' }, { t: 'gems', n: 20 }, { t: 'case', k: 'basic' }, { t: 'gems', n: 40 }, { t: 'case', k: 'basic' }, { t: 'gems', n: 60 }, { t: 'case', k: 'epic' }] },
-  { name: 'Tydzień kryształów', days: [{ t: 'gems', n: 15 }, { t: 'gems', n: 25 }, { t: 'case', k: 'daily' }, { t: 'gems', n: 40 }, { t: 'case', k: 'forge' }, { t: 'gems', n: 70 }, { t: 'gems', n: 200 }] },
-  { name: 'Tydzień kolekcjonera', days: [{ t: 'case', k: 'basic' }, { t: 'gems', n: 20 }, { t: 'case', k: 'basic' }, { t: 'case', k: 'basic' }, { t: 'case', k: 'forge' }, { t: 'gems', n: 50 }, { t: 'case', k: 'epic' }] },
-  { name: 'Tydzień szczęściarza', days: [{ t: 'gems', n: 20 }, { t: 'case', k: 'daily' }, { t: 'gems', n: 30 }, { t: 'case', k: 'daily' }, { t: 'gems', n: 50 }, { t: 'case', k: 'basic' }, { t: 'case', k: 'epic' }] },
-];
-var dailyOn = () => S.settings.loginRewards !== false && appMode() === 'full';
-var weekNo = () => Math.floor((dayStart() - new Date(2024, 0, 1).getTime()) / (7 * DAY));   // 1.01.2024 to poniedziałek
-var loginWeek = () => LOGIN_WEEKS[((weekNo() % LOGIN_WEEKS.length) + LOGIN_WEEKS.length) % LOGIN_WEEKS.length];
-var todayKey = () => dayKey(Date.now());
-var yKey = () => dayKey(addDays(dayStart(), -1));
-var lastLogin = () => (S.logins || []).slice().sort((a, b) => a.day < b.day ? -1 : 1).pop();
-// stan cyklu: który dzień dziś, czy już odebrany, czy seria przepadła
-function loginState() {
-  const last = lastLogin(), today = todayKey();
-  if (last?.day === today) return { claimed: true, n: last.n, last };
-  if (last?.day === yKey()) return { claimed: false, n: last.n % 7 + 1, last };
-  return { claimed: false, n: 1, last, broken: !!last && last.n > 1 };
-}
-function rewardInfo(r) {
-  if (r.t === 'gems') return { icon: '💎', label: `+${r.n}`, name: `${r.n} kryształów` };
-  if (r.t === 'case') return { icon: typeof crateImg === 'function' ? crateImg(r.k, 'inline') : CASES[r.k]?.icon || '🎁', label: { epic: 'Bohatera', basic: 'Zapasów', forge: 'Kowala', skin: 'Skinów', daily: 'Codzienna' }[r.k] || 'Skrzynka', name: CASES[r.k]?.name || 'Skrzynka' };
-  return { icon: '🃏', label: RARITY[r.r].name, name: `Naklejka: ${RARITY[r.r].name.toLowerCase()}`, color: RARITY[r.r].color };
-}
-function claimLogin() {
-  const st = loginState(); if (st.claimed) return null;
-  const day = todayKey(), r = loginWeek().days[st.n - 1], id = 'login-' + day;
-  let got = rewardInfo(r);
-  if (r.t === 'gems') { if (!S.wallet.some(w => w.id === id)) S.wallet.push({ id, n: r.n, why: 'login', t: Date.now() }); }
-  else if (r.t === 'case') addItem('case', r.k, 1, id);
-  else { const s = rollSticker({ [r.r]: 100 }); addItem('sticker', s.id, 1, id); got = { ...got, icon: s.e, name: `${s.name} (${RARITY[s.r].name.toLowerCase()})`, sticker: s.id }; }
-  S.logins = S.logins || []; if (!S.logins.some(x => x.id === 'L' + day)) S.logins.push({ id: 'L' + day, day, n: st.n, t: Date.now() });
-  S.stats.loginBest = Math.max(S.stats.loginBest || 0, st.n); save();
-  return { ...got, n: st.n };
-}
-
-// ---------- okienko
-function dailyModalHTML(got) {
-  const st = loginState(), wk = loginWeek(), cur = st.claimed ? st.n : st.n;
-  const tiles = wk.days.map((r, i) => {
-    const d = i + 1, info = rewardInfo(r), done = d < cur || (d === cur && st.claimed), now = d === cur && !st.claimed;
-    return `<div class="dr-tile${done ? ' done' : ''}${now ? ' now' : ''}${d === 7 ? ' big' : ''}" style="${info.color ? `--rc:${info.color}` : ''}">
-      <small>Dzień ${d}</small><span>${info.icon}</span><b>${info.label}</b>${done ? '<i>✓</i>' : ''}</div>`;
-  }).join('');
-  return `<div class="dr-box card">
-    <div class="dr-head"><div class="dr-gift">🎁</div><h2>Nagroda dnia</h2>
-      <p class="small muted">${wk.name} · ${st.claimed ? `odebrano dzień ${st.n}/7` : `dzień ${st.n} z 7`}</p>
-      ${st.broken && !st.claimed ? '<p class="dr-warn">💔 Seria przerwana – zaczynasz od dnia 1. Wpadaj codziennie, żeby dojść do dnia 7!</p>' : ''}</div>
-    <div class="dr-grid">${tiles}</div>
-    ${got ? `<div class="dr-got"><span>${got.icon}</span><b>${esc(got.name)}</b><small>${got.n < 7 ? `Jutro: dzień ${got.n + 1} – ${esc(rewardInfo(wk.days[got.n]).name)}` : 'Komplet tygodnia! Jutro nowy cykl 🎉'}</small></div>
-      <button class="primary block" data-act="dr-close">Super! 🙌</button>`
-      : st.claimed ? `<p class="center small muted">Już odebrane – wróć jutro po dzień ${st.n % 7 + 1}.</p><button class="block" data-act="dr-close">Zamknij</button>`
-      : `<button class="primary block dr-claim pulse" data-act="dr-claim">Odbierz: ${esc(rewardInfo(wk.days[st.n - 1]).name)}</button><button class="ghost block" data-act="dr-close">Później</button>`}
-    <p class="center small muted" style="margin:8px 0 0">Przerwa w wejściach zeruje serię · wyłączysz to w Ustawieniach</p></div>`;
-}
-function showDaily(got) {
-  let el = document.querySelector('.dr-overlay');
-  if (!el) { el = document.createElement('div'); el.className = 'dr-overlay'; el.addEventListener('click', e => { if (e.target === el) el.remove(); }); document.body.append(el); }
-  el.innerHTML = dailyModalHTML(got);
-}
-function maybeShowDaily() {
-  if (!S || !dailyOn() || loginState().claimed || document.querySelector('.dr-overlay')) return;
-  const r = parseRoute().parts[0]; if (['study', 'quiz', 'battle', 'case', 'walk', 'ptrain', 'game'].includes(r)) return;   // nie przerywaj nauki / gry
-  showDaily();
-}
-on('start', () => setTimeout(maybeShowDaily, 1300));
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(maybeShowDaily, 800); });
-
-Object.assign(ACTIONS, {
-  'dr-open': () => showDaily(),
-  'dr-close': () => { document.querySelector('.dr-overlay')?.remove(); render(); },
-  'dr-claim': () => {
-    const got = claimLogin(); if (!got) return showDaily();
-    showDaily(got);
-    if (typeof CASE_SFX !== 'undefined') { try { fxUnlock?.(); CASE_SFX.reveal(got.n === 7 ? 'legendary' : got.n >= 5 ? 'epic' : 'rare'); } catch { /* */ } }
-    if (got.sticker && typeof playStickerSound === 'function') setTimeout(() => playStickerSound(got.sticker), 900);
-    confetti(got.n === 7 ? 200 : 80);
-  },
-});
-;
-
 /* ===== show.js ===== */
 'use strict';
 /* 🎤 Teleturniej – 4 rundy, pytania z bazy (kategorie wybierane co rundę) albo z własnej talii.
@@ -9574,17 +9434,8 @@ function showPickCat(id) {
   if (R.k === 'bet') return showBetPhase();
   showAsk();
 }
-// nagroda w kryształach za miejsce (gra z min. 1 rywalem), max 60 💎 dziennie
-function showReward() {
-  if (!SHOW || SHOW.rewarded || SHOW.phase !== 'end') return 0;
-  SHOW.rewarded = true;
-  const rank = showRanking(), place = rank.findIndex(p => p.id === SHOW.myId) + 1;
-  if (rank.length < 2 || !place) return 0;
-  const base = [0, 20, 12, 6][place] || 2, t0 = dayStart();
-  const today = S.wallet.filter(w => w.why === 'show' && w.t >= t0).reduce((a, w) => a + w.n, 0), n = Math.max(0, Math.min(base, 60 - today));
-  if (n) { S.wallet.push({ id: uid(), n, why: 'show', t: Date.now() }); save(); }
-  SHOW.myReward = n; return n;
-}
+// teleturniej jest dla zabawy – bez wypłat 💎
+function showReward() { return 0; }
 function showBetPhase() {
   SHOW.phase = 'bet'; SHOW.betEnd = Date.now() + BET_SEC * 1000;
   SHOW.players.forEach(p => { p.bet = p.bot ? pick([100, 250, 250, 500]) : undefined; });
@@ -9827,7 +9678,7 @@ var LAST_HUB = { arena: 'battles', profile: 'me' };
 
 // liczniki: Arena = nowe wiadomości + wyzwania, Profil = zadania do odebrania
 var arenaBadge = () => typeof cloudOn === 'function' && cloudOn() && typeof unreadMsgs === 'function' ? unreadMsgs().length : 0;
-var profileBadge = () => (typeof questState === 'function' ? questState().claimable : 0) + (typeof dailyOn === 'function' && dailyOn() && !loginState().claimed ? 1 : 0);
+var profileBadge = () => (typeof questState === 'function' ? questState().claimable : 0);
 var segBadge = r => { const n = r === 'inbox' ? arenaBadge() : r === 'quests' ? profileBadge() : 0; return n ? `<i class="unread">${n}</i>` : ''; };
 
 function hubNav(hub, cur) {
@@ -9857,7 +9708,6 @@ ROUTES.me = () => {
     ${tile('#/ach', '🏅', `${got}/${ACHIEVEMENTS.length}`, 'osiągnięcia')}
   </div>
   <div class="card list-links">
-    ${typeof dailyOn === 'function' && dailyOn() ? `<a class="lnk" href="#/me" data-act="dr-open"><span>🎁</span><b class="grow">Nagroda dnia</b>${loginState().claimed ? `<small class="muted">dzień ${loginState().n}/7 ✓</small>` : '<i class="unread">1</i>'}<i>›</i></a>` : ''}
     <a class="lnk" href="#/calendar"><span>📅</span><b class="grow">Terminarz</b><small class="muted">${typeof upcoming === 'function' ? upcoming().length || '' : ''}</small><i>›</i></a>
     <a class="lnk" href="#/quests"><span>📋</span><b class="grow">Zadania dnia</b>${segBadge('quests')}<i>›</i></a>
     <a class="lnk" href="#/shop"><span>🎁</span><b class="grow">Skrzynki i album naklejek</b><i>›</i></a>
@@ -10023,7 +9873,7 @@ Object.assign(ACTIONS, {
    Link można też pokazać jako kod QR (kolega skanuje aparatem).
    Nagrody mają stałe id (synchronizacja ich nie dubluje). Polecający: max REF_MAX nagród; zaproszony: tylko nowe konto (do 3 dni). */
 
-var REF_GEMS_NEW = 500, REF_GEMS = 200, REF_CASE = 'basic', REF_CASE_ACC = 'Skrzynkę zapasów', REF_MAX = 10, REF_NEW_DAYS = 3;
+var REF_GEMS_NEW = 500, REF_GEMS = 200, REF_CASE = 'look', REF_CASE_ACC = 'Skrzynkę wyglądu', REF_MAX = 10, REF_NEW_DAYS = 3;
 var refLink = () => SB_PROFILE?.code ? `${location.origin}${location.pathname}?ref=${SB_PROFILE.code}` : '';
 var refRewards = () => S.wallet.filter(w => /^ref-out-/.test(w.id)).length;
 
@@ -10148,7 +9998,7 @@ Object.assign(ACTIONS, {
 
 var LEAGUE_PRIZE = [300, 150, 75];
 // 🎁 nagrody skrzynkowe za podium (stałe id – bez dublowania między urządzeniami)
-var LEAGUE_CASES = [['epic', 'skin'], ['epic'], ['forge']];
+var LEAGUE_CASES = [['look', 'weapon'], ['look'], ['weapon']];
 var leagueCaseTxt = i => LEAGUE_CASES[i].map(k => typeof CASES !== 'undefined' && CASES[k] ? CASES[k].name : k).join(' + ');
 var weekStart = (t = Date.now()) => { const d = new Date(dayStart(t)), dow = (d.getDay() + 6) % 7; return addDays(d.getTime(), -dow); };   // poniedziałek
 var weekKeyOf = t => dayKey(weekStart(t));
@@ -10953,60 +10803,60 @@ var PR_TITLES = ['Nowicjusz', 'Adept', 'Mistrz', 'Arcymistrz', 'Legenda', 'Mityc
 // ---------- 🎭 postacie: umiejętność bierna + supercios + umiejętności (3 gałęzie × 4 węzły)
 // efekty węzłów (sumują się): dmg %, crit %, hp, def %, dodge %, regen (❤️ za dobrą odp.), second (drugie życie), type/abcd (mnożnik trybu),
 // steady („Ledwo” nie przerywa serii), alch (mikstury), loot (+przedmiot), ultFast (szybszy ult), ultPow %, time % (czas do namysłu),
-// verify % (bonus za sprawdzian), vamp % (leczenie z obrażeń), first (pierwszy cios ×), exec % (boss < 25%), combo % (seria), xp %, gems % (🪙 z walk), cryst % (💎 z nauki), ice (łatwiej rozbić lód), thorns % (odbicie)
+// verify % (bonus za sprawdzian), vamp % (leczenie z obrażeń), first (pierwszy cios ×), exec % (boss < 25%), combo % (seria), xp %, gems % (💎 z walk), cryst % (💎 z nauki), ice (łatwiej rozbić lód), thorns % (odbicie)
 var SKN = (id, name, desc, eff, v) => ({ id, name, desc, eff, v });
 var LINES = {
   cat: { passive: ['🐾 Koci refleks', '10% szans na unik ataku', { dodge: 10 }], ult: ['😼 Dziewięć żyć', 'cios ×3 i leczy 30% ❤️'],
     tree: [['🗡️ Pazury', [SKN('c1', 'Ostre pazury', '+12% obrażeń', 'dmg', 12), SKN('c2', 'Skok na cel', 'pierwszy cios ×2', 'first', 2), SKN('c3', 'Krwawe drapnięcie', '+12% krytyka', 'crit', 12), SKN('c4', 'Dobicie', 'boss < 25% ❤️ → +50%', 'exec', 50)]],
       ['💤 Drzemka', [SKN('c5', 'Mruczenie', '+25 ❤️', 'hp', 25), SKN('c6', 'Kocia regeneracja', 'dobra odpowiedź leczy 3 ❤️', 'regen', 3), SKN('c7', 'Spadanie na 4 łapy', '−12% obrażeń', 'def', 12), SKN('c8', 'Dziewiąte życie', 'raz na walkę przeżyjesz z 1 ❤️', 'second', 1)]],
-      ['✨ Ciekawość', [SKN('c9', 'Nadstawione uszy', '+15% 🪙 z walk', 'gems', 15), SKN('c10', 'Kot uczony', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('c11', 'Szybki ult', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('c12', 'Kocia magia', 'supercios +40%', 'ultPow', 40)]]] },
+      ['✨ Ciekawość', [SKN('c9', 'Nadstawione uszy', '+15% 💎 z walk', 'gems', 15), SKN('c10', 'Kot uczony', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('c11', 'Szybki ult', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('c12', 'Kocia magia', 'supercios +40%', 'ultPow', 40)]]] },
   frog: { passive: ['👅 Długi język', 'wpisywanie: cios ×1,2 więcej', { type: .2 }], ult: ['🐸 Język-lasso', 'cios ×3,5, zrywa tarczę i leczy 15 ❤️'],
     tree: [['🌊 Staw', [SKN('f1', 'Śliska skóra', '+8% uniku', 'dodge', 8), SKN('f2', 'Kumkanie', '+20 ❤️', 'hp', 20), SKN('f3', 'Wilgoć', 'dobra odpowiedź leczy 2 ❤️', 'regen', 2), SKN('f4', 'Rechot odwetu', 'odbija 20% obrażeń', 'thorns', 20)]],
-      ['⌨️ Słowa', [SKN('f5', 'Pisarz z bagien', 'wpisywanie: cios +25%', 'type', .25), SKN('f6', 'Złota mucha', '+15% 🪙 z walk', 'gems', 15), SKN('f7', 'Słownik', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('f8', 'Mistrz pióra', 'wpisywanie: cios +35%', 'type', .35)]],
+      ['⌨️ Słowa', [SKN('f5', 'Pisarz z bagien', 'wpisywanie: cios +25%', 'type', .25), SKN('f6', 'Złota mucha', '+15% 💎 z walk', 'gems', 15), SKN('f7', 'Słownik', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('f8', 'Mistrz pióra', 'wpisywanie: cios +35%', 'type', .35)]],
       ['🪷 Skok', [SKN('f9', 'Daleki skok', '+15% obrażeń', 'dmg', 15), SKN('f10', 'Seria skoków', 'seria rośnie +50% szybciej', 'combo', 50), SKN('f11', 'Wielki skok', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('f12', 'Żabi król', 'supercios +50%', 'ultPow', 50)]]] },
   dog: { passive: ['🦴 Wytrzymałość', '+25 ❤️ na start', { hp: 25 }], ult: ['🐶 Wierny kumpel', 'cios ×2,5 i blokuje 3 kolejne ataki'],
     tree: [['🛡️ Stróż', [SKN('d1', 'Gruba skóra', '+30 ❤️', 'hp', 30), SKN('d2', 'Szczek ostrzegawczy', '−15% obrażeń', 'def', 15), SKN('d3', 'Lizanie ran', 'dobra odpowiedź leczy 3 ❤️', 'regen', 3), SKN('d4', 'Nie poddam się', 'drugie życie raz na walkę', 'second', 1)]],
       ['🎾 Aport', [SKN('d5', 'Szybki aport', '+12% obrażeń', 'dmg', 12), SKN('d6', 'Węch', '+8% krytyka', 'crit', 8), SKN('d7', 'Spokój', '„Ledwo” nie przerywa serii', 'steady', 1), SKN('d8', 'Pogoń', 'seria rośnie +60% szybciej', 'combo', 60)]],
-      ['🏅 Medal', [SKN('d9', 'Dobry piesek', '+15% 🪙 z walk', 'gems', 15), SKN('d10', 'Kopanie skarbów', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('d11', 'Merdanie', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('d12', 'Najlepszy przyjaciel', 'supercios +40%', 'ultPow', 40)]]] },
+      ['🏅 Medal', [SKN('d9', 'Dobry piesek', '+15% 💎 z walk', 'gems', 15), SKN('d10', 'Kopanie skarbów', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('d11', 'Merdanie', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('d12', 'Najlepszy przyjaciel', 'supercios +40%', 'ultPow', 40)]]] },
   owl: { passive: ['🌙 Nocny marek', '+35% czasu do namysłu', { time: 35 }], ult: ['🦉 Nocna mądrość', 'cios ×2,5, boss traci 2 tury, lód i robaki znikają'],
     tree: [['📚 Wiedza', [SKN('o1', 'Oczytanie', '+12% obrażeń', 'dmg', 12), SKN('o2', 'Pewność', 'sprawdzian: bonus +80%', 'verify', 80), SKN('o3', 'Kujon', '+20% 💎 z nauki i zadań', 'cryst', 20), SKN('o4', 'Profesor', 'boss < 25% ❤️ → +60%', 'exec', 60)]],
-      ['🪶 Lot', [SKN('o5', 'Ciche skrzydła', '+10% uniku', 'dodge', 10), SKN('o6', 'Bystre oko', '+12% krytyka', 'crit', 12), SKN('o7', 'Wysoki lot', '+25% czasu do namysłu', 'time', 25), SKN('o8', 'Błyszczące pióra', '+15% 🪙 z walk', 'gems', 15)]],
+      ['🪶 Lot', [SKN('o5', 'Ciche skrzydła', '+10% uniku', 'dodge', 10), SKN('o6', 'Bystre oko', '+12% krytyka', 'crit', 12), SKN('o7', 'Wysoki lot', '+25% czasu do namysłu', 'time', 25), SKN('o8', 'Błyszczące pióra', '+15% 💎 z walk', 'gems', 15)]],
       ['🔮 Mądrość', [SKN('o9', 'Test ABCD', 'ABCD: cios ×0,7 zamiast ×0,5', 'abcd', .2), SKN('o10', 'Spokój nocy', '„Ledwo” nie przerywa serii', 'steady', 1), SKN('o11', 'Olśnienie', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('o12', 'Sowa mędrczyni', 'supercios +50%', 'ultPow', 50)]]] },
   hamster: { passive: ['🌰 Chomikowanie', '+20% doświadczenia', { xp: 20 }], ult: ['🎡 Kołowrotek', '4 szybkie ciosy (razem ×3,6) i seria +3'],
-    tree: [['🌻 Zapasy', [SKN('h1', 'Pełne policzki', '+20 ❤️', 'hp', 20), SKN('h2', 'Ziarenko', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('h3', 'Spiżarnia', '+1 przedmiot w skrzyni', 'loot', 1), SKN('h4', 'Skarbiec', '+20% 🪙 z walk', 'gems', 20)]],
+    tree: [['🌻 Zapasy', [SKN('h1', 'Pełne policzki', '+20 ❤️', 'hp', 20), SKN('h2', 'Ziarenko', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('h3', 'Spiżarnia', '+1 przedmiot w skrzyni', 'loot', 1), SKN('h4', 'Skarbiec', '+20% 💎 z walk', 'gems', 20)]],
       ['🏃 Bieg', [SKN('h5', 'Truchcik', 'seria rośnie +50% szybciej', 'combo', 50), SKN('h6', 'Rozpęd', '+12% obrażeń', 'dmg', 12), SKN('h7', 'Zwinne łapki', '+8% uniku', 'dodge', 8), SKN('h8', 'Turbo', 'pierwszy cios ×2,5', 'first', 2.5)]],
       ['🧪 Alchemia', [SKN('h9', 'Kieszonkowiec', 'mikstury mocniejsze, +1 użycie', 'alch', 1), SKN('h10', 'Przekąska', 'dobra odpowiedź leczy 2 ❤️', 'regen', 2), SKN('h11', 'Chomiczy zapał', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('h12', 'Wielki kołowrotek', 'supercios +50%', 'ultPow', 50)]]] },
   fox: { passive: ['🦊 Przebiegłość', '+8% krytyka', { crit: 8 }], ult: ['🔥 Lisi spryt', 'pewny krytyk ×4, usuwa przeszkadzajki i truciznę'],
     tree: [['🗡️ Zasadzka', [SKN('x1', 'Z ukrycia', 'pierwszy cios ×2,5', 'first', 2.5), SKN('x2', 'Ostry ząb', '+12% krytyka', 'crit', 12), SKN('x3', 'Szybkie łapy', '+12% obrażeń', 'dmg', 12), SKN('x4', 'Polowanie', 'boss < 25% ❤️ → +60%', 'exec', 60)]],
       ['🌲 Las', [SKN('x5', 'Ruda kita', '+10% uniku', 'dodge', 10), SKN('x6', 'Nora', '−12% obrażeń', 'def', 12), SKN('x7', 'Wampirzy kęs', '10% obrażeń wraca jako ❤️', 'vamp', 10), SKN('x8', 'Kontra', 'odbija 25% obrażeń', 'thorns', 25)]],
-      ['🎲 Fortel', [SKN('x9', 'Chytry plan', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('x10', 'Lisi łup', '+15% 🪙 z walk', 'gems', 15), SKN('x11', 'Lisi ogień', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('x12', 'Dziewięć ogonów', 'supercios +60%', 'ultPow', 60)]]] },
+      ['🎲 Fortel', [SKN('x9', 'Chytry plan', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('x10', 'Lisi łup', '+15% 💎 z walk', 'gems', 15), SKN('x11', 'Lisi ogień', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('x12', 'Dziewięć ogonów', 'supercios +60%', 'ultPow', 60)]]] },
   beast: { passive: ['🐲 Dzikość', '+10% obrażeń', { dmg: 10 }], ult: ['💥 Ryk bestii', 'cios ×4,5 (kosztuje 10 ❤️)'],
     tree: [['💢 Furia', [SKN('b1', 'Kły', '+15% obrażeń', 'dmg', 15), SKN('b2', 'Szał', 'seria rośnie +60% szybciej', 'combo', 60), SKN('b3', 'Rozszarpanie', '+12% krytyka', 'crit', 12), SKN('b4', 'Rzeź', 'boss < 25% ❤️ → +70%', 'exec', 70)]],
       ['🪨 Łuska', [SKN('b5', 'Twarda łuska', '+30 ❤️', 'hp', 30), SKN('b6', 'Kolce', 'odbija 25% obrażeń', 'thorns', 25), SKN('b7', 'Krew bestii', '12% obrażeń wraca jako ❤️', 'vamp', 12), SKN('b8', 'Odrodzenie', 'drugie życie raz na walkę', 'second', 1)]],
-      ['🌋 Pradawna moc', [SKN('b9', 'Łup bestii', '+15% 🪙 z walk', 'gems', 15), SKN('b10', 'Łowca', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('b11', 'Gniew', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('b12', 'Kataklizm', 'supercios +50%', 'ultPow', 50)]]] },
+      ['🌋 Pradawna moc', [SKN('b9', 'Łup bestii', '+15% 💎 z walk', 'gems', 15), SKN('b10', 'Łowca', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('b11', 'Gniew', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('b12', 'Kataklizm', 'supercios +50%', 'ultPow', 50)]]] },
   rabbit: { passive: ['⚡ Sprint', '+12% uniku i +10% czasu do namysłu', { dodge: 12, time: 10 }], ult: ['🌠 Księżycowy skok', 'cios ×3 i unika 2 kolejnych ataków'],
     tree: [['🪶 Zwinność', [SKN('k1', 'Lekkie łapki', '+8% uniku', 'dodge', 8), SKN('k2', 'Hyc!', 'pierwszy cios ×2', 'first', 2), SKN('k3', 'Kicanie', 'seria rośnie +50% szybciej', 'combo', 50), SKN('k4', 'Unik w ostatniej chwili', '+10% uniku', 'dodge', 10)]],
-      ['⏳ Czujność', [SKN('k5', 'Długie uszy', '+30% czasu do namysłu', 'time', 30), SKN('k6', 'Marchewka', 'dobra odpowiedź leczy 3 ❤️', 'regen', 3), SKN('k7', 'Nora', '+20 ❤️', 'hp', 20), SKN('k8', 'Marchewkowy skarb', '+15% 🪙 z walk', 'gems', 15)]],
+      ['⏳ Czujność', [SKN('k5', 'Długie uszy', '+30% czasu do namysłu', 'time', 30), SKN('k6', 'Marchewka', 'dobra odpowiedź leczy 3 ❤️', 'regen', 3), SKN('k7', 'Nora', '+20 ❤️', 'hp', 20), SKN('k8', 'Marchewkowy skarb', '+15% 💎 z walk', 'gems', 15)]],
       ['✨ Księżyc', [SKN('k9', 'Blask księżyca', '+12% obrażeń', 'dmg', 12), SKN('k10', 'Szczęśliwa łapka', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('k11', 'Pełnia', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('k12', 'Księżycowa moc', 'supercios +40%', 'ultPow', 40)]]] },
   phoenix: { passive: ['🔥 Żar', '+8% krytyka i raz na walkę odradza się z 1 ❤️', { crit: 8, second: 1 }], ult: ['🌈 Odrodzenie z popiołów', 'cios ×3,5 i leczy 40% ❤️'],
     tree: [['🔥 Płomień', [SKN('n1', 'Gorące pióra', '+12% obrażeń', 'dmg', 12), SKN('n2', 'Iskra', '+10% krytyka', 'crit', 10), SKN('n3', 'Pożoga', 'seria rośnie +50% szybciej', 'combo', 50), SKN('n4', 'Ognisty finał', 'boss < 25% ❤️ → +60%', 'exec', 60)]],
       ['🛡️ Pióra', [SKN('n5', 'Puch', '+25 ❤️', 'hp', 25), SKN('n6', 'Ciepło gniazda', 'dobra odpowiedź leczy 3 ❤️', 'regen', 3), SKN('n7', 'Twarde skrzydła', '−12% obrażeń', 'def', 12), SKN('n8', 'Parzące pióra', 'odbija 20% obrażeń', 'thorns', 20)]],
-      ['🌈 Odrodzenie', [SKN('n9', 'Złoty popiół', '+15% 🪙 z walk', 'gems', 15), SKN('n10', 'Złote pióra', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('n11', 'Wieczny ogień', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('n12', 'Słoneczny ptak', 'supercios +50%', 'ultPow', 50)]]] },
+      ['🌈 Odrodzenie', [SKN('n9', 'Złoty popiół', '+15% 💎 z walk', 'gems', 15), SKN('n10', 'Złote pióra', '+15% 💎 z nauki i zadań', 'cryst', 15), SKN('n11', 'Wieczny ogień', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('n12', 'Słoneczny ptak', 'supercios +50%', 'ultPow', 50)]]] },
   dragon: { passive: ['🐉 Smocza łuska', '+12% obrażeń i −8% obrażeń', { dmg: 12, def: 8 }], ult: ['💥 Zianie ogniem', 'cios ×5 i zrywa tarczę bossa'],
     tree: [['🔥 Ogień', [SKN('g1', 'Żar w paszczy', '+15% obrażeń', 'dmg', 15), SKN('g2', 'Smocze oko', '+12% krytyka', 'crit', 12), SKN('g3', 'Atak z powietrza', 'pierwszy cios ×2,5', 'first', 2.5), SKN('g4', 'Spopielenie', 'boss < 25% ❤️ → +60%', 'exec', 60)]],
       ['🛡️ Łuska', [SKN('g5', 'Gruba łuska', '+35 ❤️', 'hp', 35), SKN('g6', 'Pancerz', '−15% obrażeń', 'def', 15), SKN('g7', 'Kolce na ogonie', 'odbija 25% obrażeń', 'thorns', 25), SKN('g8', 'Smocza krew', '12% obrażeń wraca jako ❤️', 'vamp', 12)]],
-      ['🔮 Otchłań', [SKN('g9', 'Skarbiec', '+15% 🪙 z walk', 'gems', 15), SKN('g10', 'Smoczy skarb', '+20% 💎 z nauki i zadań', 'cryst', 20), SKN('g11', 'Gniew otchłani', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('g12', 'Pradawny ogień', 'supercios +50%', 'ultPow', 50)]]] },
+      ['🔮 Otchłań', [SKN('g9', 'Skarbiec', '+15% 💎 z walk', 'gems', 15), SKN('g10', 'Smoczy skarb', '+20% 💎 z nauki i zadań', 'cryst', 20), SKN('g11', 'Gniew otchłani', 'supercios ładuje się szybciej', 'ultFast', 1), SKN('g12', 'Pradawny ogień', 'supercios +50%', 'ultPow', 50)]]] },
 };
 // pozostałe postacie z heroes.js (gdyby doszły nowe) dostają umiejętności kota
 var CHAR_LINES = { ...Object.fromEntries(Object.entries(typeof CHARS !== 'undefined' ? CHARS : {}).map(([k, c]) => [k, { name: c.name, icon: c.icon, forms: c.forms, desc: c.desc, draw: true }])),
   beast: { name: 'Stworek', icon: '🐣', forms: ['Mały stworek', 'Młody stworek', 'Dorosły stworek', 'Stwór z innego wymiaru'], desc: 'Przybysz z innego wymiaru. Nikt nie wie, czego się nauczy.' } };
-// 🎟️ zdobywanie postaci: Kot Wojak za darmo; reszta – kupno za 🪙, poziom konta albo skrzynka bohaterów.
+// 🎟️ zdobywanie postaci: Kot Wojak za darmo; reszta – kupno za 💎, poziom konta albo Skrzynka wyglądu.
 // Droższa (rzadsza) postać = mocniejsze umiejętności (mnożnik umiejętności biernej, drzewka i superciosu).
 var HERO_TIER = { basic: ['Podstawowa', '#64748b', 1], rare: ['Rzadka', '#8b5cf6', 1.15], epic: ['Epicka', '#ec4899', 1.3], legendary: ['Legendarna', '#f59e0b', 1.5], mythic: ['Mityczna', '#dc2626', 1.7] };
 var HERO_GET = { cat: { t: 'basic' }, hamster: { t: 'rare', price: 1200 }, frog: { t: 'rare', price: 2000 }, dog: { t: 'epic', price: 3500 }, owl: { t: 'epic', acc: 12 },
   fox: { t: 'legendary', price: 7000 }, beast: { t: 'mythic', acc: 20 },
   rabbit: { t: 'rare', price: 1600 }, phoenix: { t: 'legendary', price: 9000 }, dragon: { t: 'mythic', price: 20000 } };
-var HERO_CASE = { price: 800, odds: { rare: 60, epic: 28, legendary: 9, mythic: 3 }, dupPts: 3 };
+var HERO_ODDS = { rare: 60, epic: 28, legendary: 9, mythic: 3 };   // postacie w Skrzynce wyglądu
 var ACC_LV = { t: 0, v: 1 };
 var accLevel = () => { if (Date.now() - ACC_LV.t > 2000) ACC_LV = { t: Date.now(), v: typeof levelOf === 'function' ? levelOf(xpTotal()) : 1 }; return ACC_LV.v; };
 var heroTierMul = (l = hero().line) => HERO_TIER[HERO_GET[l]?.t || 'basic'][2];
@@ -11026,7 +10876,7 @@ var EFF_ALT = { second: ['hp', 20], steady: ['combo', 30], alch: ['gems', 10], u
 var EFF_DESC = { dmg: v => `+${v}% obrażeń`, crit: v => `+${v}% krytyka`, hp: v => `+${v} ❤️`, def: v => `−${v}% obrażeń`, dodge: v => `+${v}% uniku`, regen: v => `dobra odpowiedź leczy ${v} ❤️`,
   type: v => `wpisywanie: cios +${Math.round(v * 100)}%`, abcd: v => `ABCD: cios +${Math.round(v * 100)}%`, loot: v => `+${v} przedmiot w skrzyni`, ultPow: v => `supercios +${v}%`, time: v => `+${v}% czasu do namysłu`,
   verify: v => `sprawdzian: bonus +${v}%`, vamp: v => `${v}% obrażeń wraca jako ❤️`, first: v => `pierwszy cios ×${v}`, exec: v => `boss < 25% ❤️ → +${v}%`, combo: v => `seria rośnie +${v}% szybciej`,
-  xp: v => `+${v}% doświadczenia`, gems: v => `+${v}% 🪙 z walk`, cryst: v => `+${v}% 💎 z nauki i zadań`, thorns: v => `odbija ${v}% obrażeń` };
+  xp: v => `+${v}% doświadczenia`, gems: v => `+${v}% 💎 z walk`, cryst: v => `+${v}% 💎 z nauki i zadań`, thorns: v => `odbija ${v}% obrażeń` };
 var roundV = (eff, v) => ['type', 'abcd'].includes(eff) ? Math.round(v * 100) / 100 : eff === 'first' ? Math.round(v * 4) / 4 : Math.max(1, Math.round(v));
 var PAGES_CACHE = {};
 function treePages(l = heroLine()) {
@@ -11063,7 +10913,7 @@ var skSpent = (l = heroLine()) => Object.keys(lineSk(hero(), l)).length + Object
 var skPoints = (l = heroLine()) => linePts(l) - skSpent(l);
 
 // ---------- ⏱️ boostery: 30 min; w weekend „Podwójne XP” za darmo, co 3 dni darmowy booster do odebrania
-var BOOSTS = { xp2: { name: 'Podwójne XP', desc: 'doświadczenie bohatera ×2', img: 'b_star', price: 150 }, gems2: { name: 'Podwójne kryształy', desc: '🪙 z bossów i łupów ×2', img: 'b_gstar', price: 200 }, loot2: { name: 'Szczęście łupieżcy', desc: '+1 przedmiot w każdej skrzyni', img: 'b_swords', price: 200 } };
+var BOOSTS = { xp2: { name: 'Podwójne XP', desc: 'doświadczenie bohatera ×2', img: 'b_star', price: 150 }, gems2: { name: 'Podwójne kryształy', desc: '💎 z bossów i łupów ×2', img: 'b_gstar', price: 200 }, loot2: { name: 'Szczęście łupieżcy', desc: '+1 przedmiot w każdej skrzyni', img: 'b_swords', price: 200 } };
 var BOOST_MS = 30 * 60000;
 var isWeekend = () => [0, 6].includes(new Date().getDay());
 var boostOn = k => (k === 'xp2' && isWeekend()) || (hero().boost?.[k] || 0) > Date.now();
@@ -11163,7 +11013,7 @@ on('start', () => {
   const h = hero(); let n = 0;
   for (const [id, g] of GEAR_GONE) { const k = itemCount('gear', id); if (k > 0) { addItem('gear', id, -k, 'geargone-' + id); n += Math.round((GEAR_PRICE[g.r] || 200) / 2); }
     for (const sl of ['w', 'h', 'a', 'c']) if (h.eq?.[sl] === id) delete h.eq[sl]; if (h.forge?.[id]) delete h.forge[id]; }
-  if (n) { h.mod = Date.now(); S.wallet.push({ id: 'geargone-' + uid(), n, why: 'gear-refund', t: Date.now() }); save(); setTimeout(() => toast(`⚔️ Część przedmiotów wycofana – zwrot +${n} 🪙`, 4500), 1800); }
+  if (n) { h.mod = Date.now(); S.wallet.push({ id: 'geargone-' + uid(), n, why: 'gear-refund', t: Date.now() }); save(); setTimeout(() => toast(`⚔️ Część przedmiotów wycofana – zwrot +${n} 💎`, 4500), 1800); }
 });
 var gearImg = (id, cls = '') => { const g = GEAR[id]; return g ? `<img class="gear-img ${cls}" src="${fsrc(g.img)}" alt="${esc(g.name)}" draggable="false">` : ''; };
 var ownsGear = id => hasItem('gear', id);
@@ -11176,14 +11026,12 @@ var gearStats = g => [g.atk && `⚔️ +${g.atk}%`, g.hp && `❤️ +${g.hp}`, g
 // ---------- 🧪 mikstury i power-upy (max 3 użycia na walkę)
 var POTIONS = {
   heal: { name: 'Mikstura życia', img: 'p_heal', c: '#ef4444', desc: '+40 ❤️', price: 40 }, power: { name: 'Mikstura siły', img: 'p_power', c: '#f59e0b', desc: '3 ciosy ×2', price: 60 },
-  guard: { name: 'Eliksir tarczy', img: 'p_guard', c: '#3b82f6', desc: 'blokuje następny atak', price: 50 }, bomb: { name: 'Mocny cios', img: 'g_bomb', desc: 'od razu cios ×3', price: 80 },
-  hint: { name: 'Podpowiedź', img: 'g_cball', desc: 'ABCD: 50/50 · wpisz/fiszki: pierwsze litery', price: 40 }, time: { name: 'Stoper', img: 'g_stopwatch', desc: '5 pytań bez limitu czasu, bez lodu i robaków', price: 50 },
-  phoenix: { name: 'Feniks', img: 'fire', desc: 'gdy padniesz – wstajesz z 50% ❤️', price: 150 },
+  hint: { name: 'Podpowiedź', img: 'g_cball', desc: 'ABCD: 50/50 · wpisz/fiszki: pierwsze litery', price: 40 },
 };
 var POT_MAX = 3;
 var potionSVG = k => { const p = POTIONS[k]; if (p.img) return `<img class="gear-img potion" src="${fsrc(p.img)}" alt="">`; const c = p.c;
   return `<svg class="potion" viewBox="0 0 64 64"><path d="M24 6h16v6h-3v10c10 4 16 12 16 22 0 10-9 16-21 16S11 54 11 44c0-10 6-18 16-22V12h-3z" fill="#e0f2fe" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M14 44c0-3 1-6 3-8h30c2 2 3 5 3 8 0 8-8 13-18 13S14 52 14 44z" fill="${c}"/><circle cx="25" cy="44" r="3" fill="#fff" opacity=".6"/><circle cx="36" cy="49" r="2" fill="#fff" opacity=".5"/><rect x="22" y="3" width="20" height="6" rx="2" fill="#a16207"/></svg>`; };
-var potionN = k => itemCount('potion', k);
+var potionN = k => POTIONS[k] ? itemCount('potion', k) : 0;   // wycofane mikstury zamieniły się w 💎 (legacyGems)
 
 // ---------- 📊 statystyki bohatera
 function heroStats() {
@@ -11229,15 +11077,15 @@ on('review', (c, g, wasNew) => {
   const hard = typeof SESSION !== 'undefined' && SESSION?.mode === 'type' ? (SESSION.verdict === 'ok' ? 2.5 : 2) : 1;   // ✍️ trudniejsza metoda = więcej XP
   const lx = typeof lastLogXP === 'function' ? lastLogXP() : (wasNew ? 3 : 1) * hard;   // ⚖️ te same zasady co XP konta (bez nabijania)
   if (lx > 0) giveXP(lx * xpMul());
-  const L = lives(); if (L.n < LIVES_MAX) { L.rev = (L.rev || 0) + 1; if (L.rev >= LIFE_REV) { L.rev = 0; L.n++; toast('❤️ Odzyskane serce za naukę!'); } }
+  const L = lives(); if (L.n < LIVES_MAX) { L.rev = (L.rev || 0) + 1; if (L.rev >= LIFE_REV) { L.rev = 0; L.n++; celebrate('❤️ Odzyskane serce', 'Za naukę'); } }
   if (!wasNew) return;
   const d = deckById(c.deckId); if (!d) return;
   const left = S.cards.filter(x => x.deckId === d.id && x.srs.state === 'new' && x.sus !== 'skip').length;
   const key = 'deckdone-' + d.id;
   if (!left && !S.wallet.some(w => w.id === key) && S.cards.filter(x => x.deckId === d.id).length >= 10) {
     S.wallet.push({ id: key, n: 50, why: 'deck-done', t: Date.now() }); giveXP(200 * xpMul());
-    setTimeout(() => celebrate(`📚 Cała talia „${d.name}” nauczona!`, '+200 XP bohatera · +50 🪙 · finałowy boss czeka'), 600);
-  } else if (typeof chapterJustLearned === 'function') { const ch = chapterJustLearned(c); if (ch != null) { giveXP(40 * xpMul()); toast(`🔓 Rozdział ${ch + 1} nauczony – boss odblokowany! +40 XP`, 3500); } }
+    setTimeout(() => celebrate(`📚 Cała talia „${d.name}” nauczona!`, '+200 XP bohatera · +50 💎 · finałowy boss czeka'), 600);
+  } else if (typeof chapterJustLearned === 'function') { const ch = chapterJustLearned(c); if (ch != null) { giveXP(40 * xpMul()); celebrate(`🔓 Rozdział ${ch + 1} nauczony`, 'Boss odblokowany · +40 XP'); } }
   save();
 });
 
@@ -11261,12 +11109,11 @@ var HERO_SUB = 'forge', HERO_EVO = -1, HERO_TAB = 'char', HERO_PAGE = 0, HERO_UP
 ROUTES.hero = () => {
   if (HERO_EVO < 0) HERO_EVO = heroForm();
   const h = hero(), L = heroLvAt(h.xp), st = heroStats(), sp = skPoints(), pr = h.pr || 0, line = CHAR_LINES[heroLine(h)], ld = lineDef();
-  const tabs = [['char', '🎭', 'Postać'], ['tree', '✨', `Umiejętności${sp ? ` (${sp})` : ''}`], ['eq', '🎒', 'Ekwipunek'], ['shop', '🔨', `Kowal${typeof forgeReadyN === 'function' && forgeReadyN() ? ` (${forgeReadyN()} ✓)` : ''}`]];
+  const tabs = [['char', '🎭', 'Postać'], ['tree', '✨', `Umiejętności${sp ? ` (${sp})` : ''}`], ['eq', '🎒', 'Ekwipunek'], ['shop', '🔨', 'Kowal']];
   const pane = {
-    char: `<div class="card"><h2 style="margin-top:0">🎭 Wybierz postać</h2><p class="small muted" style="margin-top:0">Kot Wojak jest za darmo. Pozostałe kupisz, wylosujesz w skrzyni bohaterów albo odblokujesz poziomem konta – rzadsze mają mocniejsze umiejętności. Każda postać ma własne umiejętności i <b>własne punkty</b>.</p>
-      <div class="card hero-case row nowrap"><span class="hc-ic">${crateImg('hero')}</span><div class="grow"><b>Skrzynka bohaterów</b><div class="small muted">${Object.entries(HERO_CASE.odds).map(([t, p]) => `<span style="color:${HERO_TIER[t][1]}">${HERO_TIER[t][0]} ${p}%</span>`).join(' · ')}<br>Duplikat = +${HERO_CASE.dupPts} pkt umiejętności tej postaci</div></div><button class="primary" data-act="hero-case">${HERO_CASE.price} 🪙</button></div>
+    char: `<div class="card"><h2 style="margin-top:0">🎭 Wybierz postać</h2><p class="small muted" style="margin-top:0">Kot Wojak jest za darmo. Pozostałe kupisz, odblokujesz poziomem konta albo wylosujesz w <a href="#/case/look">Skrzynce wyglądu</a> – rzadsze mają mocniejsze umiejętności. Każda postać ma własne umiejętności i <b>własne punkty</b>.</p>
       <div class="char-grid">${Object.entries(CHAR_LINES).map(([k, l]) => { const d = lineDef(k), G = HERO_GET[k] || { t: 'basic' }, own = ownsHero(k), T = HERO_TIER[G.t];
-        const lock = own ? '' : `<span class="char-lock">${G.price ? `<i class="char-buy" data-act="hero-buy" data-k="${k}">Kup · ${G.price.toLocaleString('pl')} 🪙</i>` : ''}${G.acc ? `<i class="char-acc">🔒 poziom konta ${G.acc} (masz ${accLevel()})</i>` : ''}<i class="char-acc">albo 🎰 skrzynka</i></span>`;
+        const lock = own ? '' : `<span class="char-lock">${G.price ? `<i class="char-buy" data-act="hero-buy" data-k="${k}">Kup · ${G.price.toLocaleString('pl')} 💎</i>` : ''}${G.acc ? `<i class="char-acc">🔒 poziom konta ${G.acc} (masz ${accLevel()})</i>` : ''}</span>`;
         return `<button class="char${heroLine(h) === k ? ' on' : ''}${own ? '' : ' locked'}" style="--tc:${T[1]}" data-act="${own ? 'hero-line' : 'hero-locked'}" data-k="${k}"><i class="char-tier">${T[0]} · umiejętności ×${String(T[2]).replace('.', ',')}</i><span class="char-cr">${k === 'beast' && !isPixelLine('beast') ? creatureSVG(h.look, 'rare') : heroArt(k, Math.min(3, pr), h.g === 'm' ? 'm' : 'w')}</span><b>${l.name}</b>${(() => { const n = skPoints(k); return n > 0 ? `<i class="char-pts">🌳 ${n} pkt</i>` : ''; })()}
         <small><b>${d.passive[0]}</b> – ${d.passive[1]}</small><small><b>${d.ult[0]}</b> – ${d.ult[1]}</small>${lock}</button>`; }).join('')}</div>
       ${h.line === 'beast' && !isPixelLine('beast') ? '<button class="sm ghost" data-act="hero-look">🎲 Wylosuj innego stworka</button>' : ''}</div>`,
@@ -11280,22 +11127,22 @@ ROUTES.hero = () => {
           return `<button class="sk got t${t}" data-act="hero-tier" data-id="${n.id}" ${can ? '' : 'disabled'}><b>${TIER_IC[t]} ${n.name}</b><small>${t ? TIERS[t] + ' · ' : ''}efekt ×${(1 + .5 * t).toFixed(1).replace('.', ',')}</small><i>${t >= 3 ? '🌈 max' : `→ ${TIER_IC[t + 1]} ${TIERS[t + 1]}`}</i></button>`; }).join('')}</div>`).join('')}</div>`
       : `<div class="skill-tree${open ? '' : ' locked'}">${pages[pg].map(([bn, nodes]) => `<div class="sk-branch"><div class="sk-head">${bn}</div>${nodes.map((n, i) => { const got = hasNode(n.id), prev = i === 0 || hasNode(nodes[i - 1].id), lvOk = pg > 0 || L.lv >= SK_REQ_LV[i], can = open && !got && prev && lvOk && sp > 0, t = tier[n.id] || 0;
         return `<button class="sk${got ? ' got t' + t : can ? ' can' : ''}" data-act="hero-sk" data-id="${n.id}" ${can ? '' : 'disabled'}><b>${t ? TIER_IC[t] + ' ' : ''}${n.name}</b><small>${n.desc}</small>${got ? '<i>✓</i>' : !lvOk ? `<i>🔒 poz. ${SK_REQ_LV[i]}</i>` : !prev || !open ? '<i>🔒</i>' : ''}</button>`; }).join('<span class="sk-line"></span>')}</div>`).join('')}</div>`}
-      ${Object.keys(lineSk()).length ? '<button class="sm ghost" data-act="hero-sk-reset" style="margin-top:10px">↺ Zresetuj umiejętności tej postaci (200 🪙, punkty wracają)</button>' : ''}</div>`; })(),
+      ${Object.keys(lineSk()).length ? '<button class="sm ghost" data-act="hero-sk-reset" style="margin-top:10px">↺ Zresetuj umiejętności tej postaci (200 💎, punkty wracają)</button>' : ''}</div>`; })(),
     eq: petCardHTML() + `<div class="card"><h2 style="margin-top:0">🎒 Założone</h2>
       <div class="eq-slots">${['w', 'h', 'a', 'c'].map(s => { const id = h.eq[s], g = GEAR[id]; return `<div class="eq-slot" style="--rc:${g ? RARITY[g.r].color : '#94a3b8'}"><small>${SLOT_NAME[s]}</small>${g ? `${gearImg(id)}<b>${esc(g.name)}</b>${lvBadge(g, h.forge[id] || 0)}` : '<span class="eq-empty">—</span>'}</div>`; }).join('')}</div>
       ${['w', 'h', 'a', 'c'].map(s => { const own = Object.keys(GEAR).filter(id => GEAR[id].slot === s && ownsGear(id)); if (!own.length) return '';
         return `<h3>${SLOT_NAME[s]}</h3><div class="gear-grid">${own.map(id => { const g = GEAR[id], on = h.eq[g.slot] === id, f = h.forge[id] || 0;
-          return `<button class="gear r-${g.r}${on ? ' on' : ''}" style="--rc:${RARITY[g.r].color}" data-act="hero-eq" data-id="${id}">${gearImg(id)}<b>${esc(g.name)}</b>${lvBadge(g, f)}<small>${RARITY[g.r].name} · ${gearStatsF(g, f)}</small><i>${on ? '✓ założone' : 'załóż'}</i></button>`; }).join('')}</div>`; }).join('') || '<p class="small muted">Pokonuj bossów – przedmioty wypadają ze skrzyń. Duplikat ulepsza przedmiot o +1.</p>'}</div>`,
+          return `<button class="gear r-${g.r}${on ? ' on' : ''}" style="--rc:${RARITY[g.r].color}" data-act="hero-eq" data-id="${id}">${gearImg(id)}<b>${esc(g.name)}</b>${lvBadge(g, f)}<small>${RARITY[g.r].name} · ${gearStatsF(g, f)}</small><i>${on ? '✓ założone' : 'załóż'}</i></button>`; }).join('')}</div>`; }).join('') || '<p class="small muted">Pokonuj bossów – przedmioty wypadają ze skrzyń. Duplikat zamienia się w 💎.</p>'}</div>`,
     shop: `<div class="seg shop-sub"><button class="${HERO_SUB === 'forge' ? 'on' : ''}" data-act="hero-sub" data-k="forge"><b>🔨 Kuźnia</b><small>ulepszanie przedmiotów</small></button><button class="${HERO_SUB === 'shop' ? 'on' : ''}" data-act="hero-sub" data-k="shop"><b>🛒 Sklep kowala</b><small>mikstury, broń, boostery</small></button></div>
-      ${HERO_SUB === 'forge' ? `<div class="card">${typeof forgeHTML === 'function' ? forgeHTML() : ''}</div>` : `${typeof weaponCaseHTML === 'function' ? weaponCaseHTML() : ''}<div class="card"><h2 style="margin-top:0">🛒 Sklep kowala</h2>
-      <h3>🧪 Mikstury i power-upy</h3><div class="shop-grid">${Object.entries(POTIONS).map(([k, p]) => `<button class="shop-it" data-act="hero-buy-pot" data-k="${k}">${potionSVG(k)}<b>${p.name}</b><small>${p.desc} · masz ${potionN(k)}</small><i>${p.price} 🪙</i></button>`).join('')}</div>
+      ${HERO_SUB === 'forge' ? `<div class="card">${typeof forgeHTML === 'function' ? forgeHTML() : ''}</div>` : `<div class="card row nowrap"><img class="crate-img" style="width:54px" src="assets/crates/bc_fire.webp" alt=""><div class="grow"><b>Skrzynia z bronią</b><div class="small muted">Losowa broń albo zbroja</div></div><button class="primary" data-go="#/case/weapon">${itemCount('case', 'weapon') > 0 ? '🎁 Otwórz' : CASES.weapon.price + ' 💎'}</button></div><div class="card"><h2 style="margin-top:0">🛒 Sklep kowala</h2>
+      <h3>🧪 Mikstury</h3><div class="shop-grid">${Object.entries(POTIONS).map(([k, p]) => `<button class="shop-it" data-act="hero-buy-pot" data-k="${k}">${potionSVG(k)}<b>${p.name}</b><small>${p.desc} · masz ${potionN(k)}</small><i>${p.price} 💎</i></button>`).join('')}</div>
       <h3>⚔️ Przedmioty</h3><p class="small muted" style="margin-top:0">Legendarne i mityczne są drogie – częściej trafisz je w skrzyniach z trudnych bossów.</p>
-      <div class="shop-grid">${Object.entries(GEAR).filter(([id]) => !ownsGear(id)).sort((x, y) => GEAR_PRICE[x[1].r] - GEAR_PRICE[y[1].r]).map(([id, g]) => `<button class="shop-it r-${g.r}" data-act="hero-buy-gear" data-id="${id}" style="--rc:${RARITY[g.r].color}">${gearImg(id)}<b>${esc(g.name)}</b><small>${RARITY[g.r].name} · ${gearStats(g)}</small><i>${GEAR_PRICE[g.r]} 🪙</i></button>`).join('')}</div></div>
+      <div class="shop-grid">${Object.entries(GEAR).filter(([id]) => !ownsGear(id)).sort((x, y) => GEAR_PRICE[x[1].r] - GEAR_PRICE[y[1].r]).map(([id, g]) => `<button class="shop-it r-${g.r}" data-act="hero-buy-gear" data-id="${id}" style="--rc:${RARITY[g.r].color}">${gearImg(id)}<b>${esc(g.name)}</b><small>${RARITY[g.r].name} · ${gearStats(g)}</small><i>${GEAR_PRICE[g.r]} 💎</i></button>`).join('')}</div></div>
       <div class="card"><h2 style="margin-top:0">⏱️ Boostery</h2>${boostChips() ? `<div class="boost-row">${boostChips()}</div>` : ''}
       <p class="small muted" style="margin-top:0">Włączasz na 30 minut. W weekend podwójne XP jest za darmo, a co ${FREE_BOOST_DAYS} dni czeka darmowy booster.</p>
       ${freeBoostReady() ? '<button class="primary block" data-act="boost-free">🎁 Odbierz darmowy booster</button>' : ''}
       <div class="shop-grid">${Object.entries(BOOSTS).map(([k, x]) => `<div class="shop-it boost-it${boostOn(k) ? ' on' : ''}"><img class="gear-img" src="${fsrc(x.img)}" alt=""><b>${x.name}</b><small>${x.desc}</small>
-        <div class="boost-btns">${itemCount('boost', k) ? `<button class="sm primary" data-act="boost-on" data-k="${k}">Włącz (${itemCount('boost', k)})</button>` : ''}<button class="sm" data-act="boost-buy" data-k="${k}">${x.price} 🪙</button></div></div>`).join('')}</div></div>`}`,
+        <div class="boost-btns">${itemCount('boost', k) ? `<button class="sm primary" data-act="boost-on" data-k="${k}">Włącz (${itemCount('boost', k)})</button>` : ''}<button class="sm" data-act="boost-buy" data-k="${k}">${x.price} 💎</button></div></div>`).join('')}</div></div>`}`,
   };
   return { tab: 'arena', html: `${evolveHTML()}
   <div class="row nowrap"><button class="iconbtn" data-go="#/boss">‹</button><h1 class="grow row nowrap" style="margin:0;gap:8px">${heroIcon()} Bohater</h1>${coinsHTML()}</div>
@@ -11323,45 +11170,33 @@ Object.assign(ACTIONS, {
   'hero-sub': el => { HERO_SUB = el.dataset.k; render(); },
   'hero-eq': el => { const g = GEAR[el.dataset.id], h = hero(); if (!g) return; h.eq[g.slot] = h.eq[g.slot] === el.dataset.id ? undefined : el.dataset.id; h.mod = Date.now(); save(); render(); },
   'hero-sk': el => { const h = hero(); if (skPoints() < 1) return; lineSk(h)[el.dataset.id] = 1; if (pageDone(HERO_PAGE) && HERO_PAGE < 2) { HERO_PAGE++; setTimeout(() => celebrate(`📖 Strona ${PAGE_N[HERO_PAGE]} umiejętności odblokowana!`, 'Nowe, mocniejsze gałęzie'), 200); } else if (treeDone() && !HERO_UP) setTimeout(() => celebrate('✨ Wszystkie umiejętności odblokowane!', 'Teraz ulepszaj węzły: złote → platynowe → holograficzne'), 200); h.mod = Date.now(); S.stats.skills = Object.keys(lineSk(h)).length; if (lineDef().tree.some(([, ns]) => ns.every(n => lineSk(h)[n.id]))) S.stats.skillBranch = 1; save(); toast('🌳 Nowa umiejętność!'); render(); },
-  'hero-sk-reset': () => { if (!confirm('Zresetować umiejętności tej postaci za 200 🪙? Wszystkie strony i ulepszenia wrócą jako punkty.')) return; if (!spend(200, 'sk-reset')) return; const h = hero(); h.sk[heroLine()] = {}; lineTier(h); h.skt[heroLine()] = {}; HERO_PAGE = 0; HERO_UP = false; h.mod = Date.now(); save(); render(); },
+  'hero-sk-reset': () => { if (!confirm('Zresetować umiejętności tej postaci za 200 💎? Wszystkie strony i ulepszenia wrócą jako punkty.')) return; if (!spend(200, 'sk-reset')) return; const h = hero(); h.sk[heroLine()] = {}; lineTier(h); h.skt[heroLine()] = {}; HERO_PAGE = 0; HERO_UP = false; h.mod = Date.now(); save(); render(); },
   'hero-page': el => { HERO_PAGE = +el.dataset.p; HERO_UP = false; render(); },
   'hero-up': () => { if (treeDone()) { HERO_UP = true; render(); } },
   'hero-tier': el => { const h = hero(), t = lineTier(h), id = el.dataset.id; if (skPoints() < 1 || (t[id] || 0) >= 3 || !lineSk(h)[id]) return; t[id] = (t[id] || 0) + 1; h.mod = Date.now();
     if (Object.values(t).filter(x => x >= 3).length >= 36) S.stats.treeHolo = 1; save(); toast(`${TIER_IC[t[id]]} ${TIERS[t[id]]} węzeł!`); render(); },
   'hero-look': () => { const h = hero(); h.look = 1 + (Math.random() * 1e6 | 0); h.mod = Date.now(); save(); render(); },
-  'hero-locked': el => { const G = HERO_GET[el.dataset.k]; toast(G.price ? `🔒 Ta postać kosztuje ${G.price.toLocaleString('pl')} 🪙 – albo wylosuj ją w skrzyni bohaterów` : `🔒 Odblokujesz ją na ${G.acc}. poziomie konta (masz ${accLevel()}) – albo w skrzyni bohaterów`, 3500); },
-  'hero-buy': el => { const k = el.dataset.k, G = HERO_GET[k]; if (!G?.price || ownsHero(k)) return; if (!confirm(`Kupić postać „${CHAR_LINES[k].name}” (${HERO_TIER[G.t][0]}) za ${G.price.toLocaleString('pl')} 🪙?`)) return; if (!spend(G.price, 'hero')) return; addItem('hero', k, 1); heroReveal(k, false); },
-  'hero-case': () => heroCaseOpen(),
+  'hero-locked': el => { const G = HERO_GET[el.dataset.k]; toast(G.price ? `🔒 Ta postać kosztuje ${G.price.toLocaleString('pl')} 💎 – albo wylosuj ją w Skrzynce wyglądu` : `🔒 Odblokujesz ją na ${G.acc}. poziomie konta (masz ${accLevel()}) – albo w Skrzynce wyglądu`, 3500); },
+  'hero-buy': el => { const k = el.dataset.k, G = HERO_GET[k]; if (!G?.price || ownsHero(k)) return; if (!confirm(`Kupić postać „${CHAR_LINES[k].name}” (${HERO_TIER[G.t][0]}) za ${G.price.toLocaleString('pl')} 💎?`)) return; if (!spend(G.price, 'hero')) return; addItem('hero', k, 1); heroReveal(k); },
   'hero-line': el => { const h = hero(); if (!ownsHero(el.dataset.k)) return; HERO_PAGE = 0; HERO_UP = false; h.line = el.dataset.k; h.mod = Date.now(); save(); render(); },
   'hero-g': el => { const h = hero(); h.g = el.dataset.g; h.mod = Date.now(); save(); render(); },
   'hero-prestige': () => heroPrestige(),
   'boost-on': el => activateBoost(el.dataset.k),
   'boost-free': () => claimFreeBoost(),
   'boost-buy': el => { const k = el.dataset.k; if (!spend(BOOSTS[k].price, 'boost')) return; addItem('boost', k, 1); toast(`⏱️ ${BOOSTS[k].name} w ekwipunku – włącz, kiedy chcesz`); render(); },
-  'hero-forge': () => { const h = hero(), w = h.eq.w, f = h.forge[w] || 0; if (!w || f >= FORGE_MAX) return; if (!spend((f + 1) * 150, 'forge')) return; h.forge[w] = f + 1; h.mod = Date.now(); save(); toast(`🔨 ${GEAR[w].name} +${f + 1}`); render(); },
   'hero-buy-pot': el => { const p = POTIONS[el.dataset.k]; if (!spend(p.price, 'potion')) return; addItem('potion', el.dataset.k, 1); toast(`🧪 ${p.name} w ekwipunku`); render(); },
-  'hero-buy-gear': el => { const id = el.dataset.id, g = GEAR[id]; if (!g || ownsGear(id)) return; if (!confirm(`Kupić „${g.name}” (${RARITY[g.r].name}) za ${GEAR_PRICE[g.r]} 🪙?`)) return; if (!spend(GEAR_PRICE[g.r], 'gear')) return; addItem('gear', id, 1); toast(`🎒 ${g.name}`); render(); },
+  'hero-buy-gear': el => { const id = el.dataset.id, g = GEAR[id]; if (!g || ownsGear(id)) return; if (!confirm(`Kupić „${g.name}” (${RARITY[g.r].name}) za ${GEAR_PRICE[g.r]} 💎?`)) return; if (!spend(GEAR_PRICE[g.r], 'gear')) return; addItem('gear', id, 1); toast(`🎒 ${g.name}`); render(); },
 });
 
-// 🎰 skrzynka bohaterów: losuje rzadkość, potem postać tej rzadkości (najpierw te, których nie masz); duplikat = punkty umiejętności
-function heroCaseOpen() {
-  const lines = Object.keys(HERO_GET).filter(k => HERO_GET[k].t !== 'basic');
-  if (!confirm(`Otworzyć skrzynkę bohaterów za ${HERO_CASE.price} 🪙?`)) return; if (!spend(HERO_CASE.price, 'hero-case')) return;
-  let r = Math.random() * 100, t = 'rare'; for (const [k, p] of Object.entries(HERO_CASE.odds).reverse()) { if (r < p) { t = k; break; } r -= p; }
-  const pool = lines.filter(k => HERO_GET[k].t === t), fresh = pool.filter(k => !ownsHero(k)), k = (fresh.length ? fresh : pool)[Math.random() * (fresh.length || pool.length) | 0];
-  const dup = ownsHero(k);
-  if (dup) { const h = hero(); linePts(k); h.spl[k] += HERO_CASE.dupPts; h.mod = Date.now(); } else addItem('hero', k, 1);
-  S.stats.heroCases = (S.stats.heroCases || 0) + 1; save(); heroReveal(k, dup);
-}
-function heroReveal(k, dup) {
+function heroReveal(k) {
   const T = HERO_TIER[HERO_GET[k].t], h = hero();
   document.querySelector('.dmenu-ov')?.remove();
   const ov = document.createElement('div'); ov.className = 'dmenu-ov hero-reveal';
   ov.innerHTML = `<div class="dmenu" style="--tc:${T[1]}"><i class="char-tier">${T[0]}</i><div class="hr-art">${heroArt(k, 0, h.g === 'm' ? 'm' : 'w')}</div><b class="dmenu-t">${esc(CHAR_LINES[k].name)}</b>
-    <small>${dup ? `Duplikat → +${HERO_CASE.dupPts} punkty umiejętności dla tej postaci` : `Nowa postać! Umiejętności ×${String(T[2]).replace('.', ',')}`}</small>
-    ${dup ? '' : `<button class="primary" data-act="hero-line" data-k="${k}">Graj tą postacią</button>`}<button class="ghost" data-act="dmenu-close">OK</button></div>`;
+    <small>Nowa postać! Umiejętności ×${String(T[2]).replace('.', ',')}</small>
+    <button class="primary" data-act="hero-line" data-k="${k}">Graj tą postacią</button><button class="ghost" data-act="dmenu-close">OK</button></div>`;
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-act]')) setTimeout(() => ov.remove()); });
-  document.body.append(ov); if (!dup) confetti(['legendary', 'mythic'].includes(HERO_GET[k].t) ? 260 : 140); render();
+  document.body.append(ov); confetti(['legendary', 'mythic'].includes(HERO_GET[k].t) ? 260 : 140); render();
 }
 // dotychczasowa (darmowa wtedy) postać zostaje Twoja
 on('start', () => { const h = S.hero; if (h?.line && h.line !== 'cat' && HERO_GET[h.line] && !hasItem('hero', h.line)) { addItem('hero', h.line, 1, 'hero-keep-' + h.line); } });
@@ -11499,7 +11334,7 @@ function bossReset(b) {
 async function bossPrestige(kind, id, i) {
   const b = bossFor(kind, id, i); if (!b || b.stars < 4) return;
   if (!(await askBox({ icon: '⭐', title: `Prestiż: ${b.name}`, intro: `Boss wraca jako P${(b.bp || 0) + 1} – trudniejszy, ale bardziej opłacalny.`, ok: 'Biorę prestiż', cancel: 'Jeszcze nie',
-    steps: [['🏆', 'Medale i puchary zaczynasz <b>od nowa</b>'], ['⚔️', 'Boss jest o <b>35% silniejszy</b>'], ['🎰', 'Ma <b>turbo-przeszkadzajki</b>'], ['🪙', 'Nagrody <b>+25%</b> za każdy prestiż']] }))) return;
+    steps: [['🏆', 'Medale i puchary zaczynasz <b>od nowa</b>'], ['⚔️', 'Boss jest o <b>35% silniejszy</b>'], ['🎰', 'Ma <b>turbo-przeszkadzajki</b>'], ['💎', 'Nagrody <b>+25%</b> za każdy prestiż']] }))) return;
   if (kind === 'cat') { S.stats[HCP() + 'cbp_' + id] = (S.stats[HCP() + 'cbp_' + id] || 0) + 1; S.stats[HCP() + 'cb_' + id] = 0; }
   else { const d = deckById(id), r = deckRec(d); r.noAuto = 1; if (kind === 'ch') { r.chP = r.chP || {}; r.chP[i] = (r.chP[i] || 0) + 1; r.ch[i] = 0; } else { r.finP = (r.finP || 0) + 1; r.fin = 0; } if (r.m) delete r.m[kind === 'ch' ? 'ch' + i : 'fin']; touch(d); }
   S.stats.bossPrestige = (S.stats.bossPrestige || 0) + 1; save(); toast('⭐ Boss wszedł na wyższy poziom prestiżu!'); render();
@@ -11866,7 +11701,6 @@ function hurtMe(n, label) {
   B.me -= dmg; B.lostHp += dmg; B.fxMe = { k: 'hit', n: dmg, t: Date.now() }; B.log.unshift(`💥 ${label}: −${dmg} ❤️`);
   if (B.hs.thorns && bossAlive(B)) { const r = dealBoss(dmg * B.hs.thorns); if (r) B.log.unshift(`🌵 Odbicie: −${r} dla bossa`); }
   if (B.me <= 0 && B.second) { B.me = 1; B.second = false; B.log.unshift('✨ Drugie życie! Zostaje Ci 1 ❤️'); }
-  if (B.me <= 0 && potionN('phoenix') > 0) { addItem('potion', 'phoenix', -1); B.me = Math.round(B.meMax / 2); B.log.unshift('🔥 Feniks! Wstajesz z połową ❤️'); }
   if (B.me <= 0 && B.coop && typeof coopDown === 'function') coopDown();
 }
 var healMe = n => { const B = BOSS; if (n > 0 && !B.down) B.me = Math.min(B.meMax, B.me + Math.round(n)); };
@@ -12033,12 +11867,10 @@ function grabEvChest() {
   const B = BOSS; if (B?.ev?.k !== 'chest') return; B.ev = null;
   // 🎁 bardzo rzadko w skrzynce jest prawdziwa skrzynka ze sklepu – szansa rośnie z trudnością i prestiżem bossa (max 20%)
   const pCase = Math.min(.2, .02 + .02 * (B.b.diff || 0) + .04 * (B.b.bp || 0) + (S.settings.hardcore ? .02 : 0));
-  if (typeof addItem === 'function' && typeof CASES !== 'undefined' && Math.random() < pCase) {
-    const r = Math.random(), pool = r < .25 + .05 * (B.b.bp || 0) && CASES.epic ? 'epic' : ['basic', 'forge', 'basic', 'forge', 'skin'].filter(k => CASES[k])[Math.random() * 5 | 0] || 'basic';
-    addItem('case', pool, 1); B.log.unshift(`🎁 MEGA ZNALEZISKO: ${CASES[pool].name}!`); S.stats.evCases = (S.stats.evCases || 0) + 1;
-    if (typeof confetti === 'function') confetti(120); toast(`🎁 Rzadki łup: ${CASES[pool].name} – czeka w Kolekcji`, 3500);
-  } else if (Math.random() < .6) { const ks = Object.keys(POTIONS).filter(k => k !== 'phoenix'), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); B.log.unshift(`📦 Złapane! ${POTIONS[k].name}`); }
-  else { const n = 15 + 5 * B.b.diff; S.wallet.push({ id: 'evchest-' + uid(), n, why: 'boss-event', t: Date.now() }); B.log.unshift(`📦 Złapane! +${n} 💎`); }
+  if (Math.random() < pCase) {
+    const k = Math.random() < .6 ? 'weapon' : 'look'; addItem('case', k, 1); B.log.unshift(`🎁 MEGA ZNALEZISKO: ${CASES[k].name}!`); S.stats.evCases = (S.stats.evCases || 0) + 1;
+    confetti(120); toast(`🎁 Rzadki łup: ${CASES[k].name}`, 3500);
+  } else { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); B.log.unshift(`📦 Złapane! ${POTIONS[k].name}`); }
   S.stats.evChests = (S.stats.evChests || 0) + 1; bossSfx('chest'); save(); render();
 }
 // 🧊 rozbijanie lodu: pęknięcia rosną z każdym stuknięciem, odpryski lecą spod palca, a na koniec tafla rozpada się na kawałki
@@ -12059,8 +11891,7 @@ var LUCKY_GOOD = [
   ['⚡', 'Pełny supercios!', B => { B.ult = Math.min(ultCap(B), B.ult + B.hs.ultNeed); }],
   ['💥', 'Piorun w bossa: −12% jego ❤️', B => dealBoss(Math.round(B.max * .12), 'lucky')],
   ['💪', 'Siła! 3 następne ciosy ×2', B => { B.power = (B.power || 0) + 3; }],
-  ['🧪', 'Darmowa mikstura!', B => { const ks = Object.keys(POTIONS).filter(k => k !== 'phoenix'), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); return POTIONS[k].name; }],
-  ['🪙', 'Worek złota!', B => { const n = 30 + 10 * (B.b.diff || 0); S.wallet.push({ id: 'lucky-' + uid(), n, why: 'boss-event', t: Date.now() }); return `+${n} 🪙`; }],
+  ['🧪', 'Darmowa mikstura!', B => { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; addItem('potion', k, 1); return POTIONS[k].name; }],
 ];
 var LUCKY_BAD = [
   ['💀', 'Pułapka! −15% ❤️', B => hurtMe(Math.round(B.meMax * .15), 'Pułapka')],
@@ -12078,7 +11909,7 @@ function grabLucky() {
   setTimeout(() => { if (BOSS === B && B.luckyFx && Date.now() - B.luckyFx.t >= 2400) { B.luckyFx = null; if (B.phase === 'fight') render(); } }, 2500);
   save(); if (B.me <= 0 && !B.coop) return bossEnd(false, 'dead'); render();
 }
-function gauntReward() { const B = BOSS, n = 20 + 5 * B.b.diff; S.wallet.push({ id: 'gaunt-' + uid(), n, why: 'boss-event', t: Date.now() }); B.ult = Math.min(ultCap(B), B.ult + 2); B.log.unshift(`🎯 Wyzwanie zaliczone! +${n} 💎 i ⚡ +2 do superciosu`); }
+function gauntReward() { const B = BOSS; B.ult = Math.min(ultCap(B), B.ult + 2); B.log.unshift(`🎯 Wyzwanie zaliczone! ⚡ +2 do superciosu`); }
 // 🐾 pomocnik: stworek z inkubatora, raz na walkę – siła zależy od jego rzadkości
 var PET_FX = { common: ['leczy 20 ❤️', B => healMe(20)], rare: ['blokuje następny atak', B => { B.guard++; }], epic: ['cios ×3', B => dealBoss(Math.min(B.max * .25, 30 * B.hs.atk), 'pomocnik')],
   legendary: ['leczy 30% ❤️ i blokuje atak', B => { healMe(B.meMax * .3); B.guard++; }], mythic: ['cios ×4 i leczy 20% ❤️', B => { dealBoss(Math.min(B.max * .3, 40 * B.hs.atk), 'pomocnik'); healMe(B.meMax * .2); }] };
@@ -12116,20 +11947,16 @@ function useUlt() {
 function usePotion(k) {
   const B = BOSS; if (!B || B.phase !== 'fight' || potionN(k) < 1 || B.down) return;
   if (B.silence > 0) return toast('🔇 Cisza – mikstury zablokowane');
-  if (k === 'phoenix') return toast('🔥 Feniks działa sam – gdy padniesz');
   if (B.potUsed >= POT_MAX + (B.hs.alch ? 1 : 0)) return toast('Limit mikstur w tej walce');
   addItem('potion', k, -1); B.potUsed++; S.stats.potions = (S.stats.potions || 0) + 1;
   const m = B.hs.alch ? 1.5 : 1, c = bossCard(), v = c && cardView(c);
   if (k === 'heal') { healMe(40 * m); B.log.unshift(`🧪 +${Math.round(40 * m)} ❤️`); }
   if (k === 'power') { B.power = Math.round(3 * m); B.log.unshift('🧪 Siła! Kolejne ciosy ×2'); }
-  if (k === 'guard') { B.guard++; B.log.unshift('🧪 Tarcza gotowa'); }
-  if (k === 'bomb') { const n = dealBoss(Math.min(B.max * .3, 30 * B.hs.atk * m), 'bomba'); B.fx = { k: 'boss', n, crit: true, t: Date.now() }; B.log.unshift(`💣 Mocny cios! −${n}`); }
   if (k === 'hint' && B.cur && v) {
     if (B.cur.opts) { const wrong = B.cur.opts.filter(o => norm(o) !== norm(v.ans)); B.cur.hidden = shuffle(wrong).slice(0, 2); }
     else B.cur.hint = v.ans.split(/\s+/).map(w => w[0] + '·'.repeat(Math.max(0, Math.min(8, w.length - 1)))).join(' ');
     B.log.unshift('🔮 Podpowiedź');
   }
-  if (k === 'time') { B.timeFree = 5; B.qAt = Date.now(); B.ice = null; B.bugs = []; B.log.unshift('⏱️ 5 pytań bez limitu czasu i przeszkadzajek'); }
   B.fxMe = { k: 'potion', t: Date.now() }; bossSay('potion'); save();
   if (!bossAlive(B)) return bossEnd(true);
   render();
@@ -12138,8 +11965,7 @@ function usePotion(k) {
 // ---------- 🎁 skrzynia: losowanie z widocznymi szansami, duplikaty ulepszają przedmiot
 var TIER_ODDS = [{ common: 60, rare: 30, epic: 9, legendary: 1, mythic: 0 }, { common: 45, rare: 35, epic: 15, legendary: 4.5, mythic: .5 }, { common: 30, rare: 38, epic: 22, legendary: 8, mythic: 2 },
   { common: 18, rare: 35, epic: 30, legendary: 13, mythic: 4 }, { common: 10, rare: 30, epic: 35, legendary: 18, mythic: 7 }];
-var LOOT_CAT = [['gear', 30, '⚔️ Przedmiot'], ['potion', 34, '🧪 Mikstura / power-up'], ['gems', 22, '💎 Kryształy'], ['boost', 10, '⏱️ Booster'], ['egg', 4, '👑 Złote jajo']];
-var DUP_GEMS = { common: 30, rare: 80, epic: 200, legendary: 500, mythic: 1500 };
+var LOOT_CAT = [['gear', 30, '⚔️ Przedmiot'], ['potion', 34, '🧪 Mikstura'], ['gems', 22, '💎 Kryształy'], ['boost', 10, '⏱️ Booster'], ['egg', 4, '👑 Złote jajo']];
 var RAR_ORDER = ['mythic', 'legendary', 'epic', 'rare', 'common'];
 function rollTier(odds) { let r = Math.random() * 100; for (const k of RAR_ORDER) { if (r < odds[k]) return k; r -= odds[k]; } return 'common'; }
 function rollLoot(tier) {
@@ -12147,15 +11973,14 @@ function rollLoot(tier) {
   if (cat === 'gear') { const RS = ['common', 'rare', 'epic', 'legendary', 'mythic']; let r = rollTier(TIER_ODDS[t]), pool = Object.keys(GEAR).filter(id => GEAR[id].r === r);
     for (let k = RS.indexOf(r); !pool.length && k < RS.length; k++) { r = RS[k]; pool = Object.keys(GEAR).filter(id => GEAR[id].r === r); }   // brak przedmiotów tej rzadkości → najbliższa wyższa
     return { k: 'gear', id: pool[Math.random() * pool.length | 0], r }; }
-  if (cat === 'potion') { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; return { k: 'potion', id: k, n: 1 + (t >= 3 ? 1 : 0), r: k === 'phoenix' ? 'epic' : 'rare' }; }
+  if (cat === 'potion') { const ks = Object.keys(POTIONS), k = ks[Math.random() * ks.length | 0]; return { k: 'potion', id: k, n: 1 + (t >= 3 ? 1 : 0), r: 'rare' }; }
   if (cat === 'gems') return { k: 'gems', n: Math.round((12 + 8 * t) * (.7 + Math.random() * .6)) * gemMul(), r: t >= 3 ? 'epic' : 'rare' };
   if (cat === 'boost') { const ks = Object.keys(BOOSTS); return { k: 'boost', id: ks[Math.random() * ks.length | 0], r: 'epic' }; }
   return { k: 'egg', r: 'legendary' };
 }
 function grantLoot(it, key) {
   if (it.k === 'gear') {
-    // duplikat = 🧱 materiał do kuźni (skraca ulepszanie o 1 h); rzadsze dają więcej
-    if (ownsGear(it.id)) { it.dup = true; it.mat = 1; it.matK = MATS?.[it.r] ? it.r : 'common'; addItem('forgemat', it.matK, 1, key); }
+    if (ownsGear(it.id)) { it.dup = true; it.n = GEAR_DUP[it.r] || 30; S.wallet.push({ id: key, n: it.n, why: 'loot-dup', t: Date.now() }); }
     else addItem('gear', it.id, 1, key);
   }
   if (it.k === 'potion') addItem('potion', it.id, it.n, key);
@@ -12165,14 +11990,14 @@ function grantLoot(it, key) {
 }
 // 🎰 losowanie łupów ze skrzyni bossa: poziomy pasek dla każdego przedmiotu po kolei, zwalnia i staje na wylosowanym
 var LROLL_MS = 2300, LROLL_GAP = .9;
-var lootIcon = it => it.k === 'gear' ? gearImg(it.id) : it.k === 'potion' ? potionSVG(it.id) : it.k === 'boost' ? `<img class="gear-img" src="${fsrc(BOOSTS[it.id].img)}" alt="">` : it.k === 'egg' ? '<span class="loot-big">👑</span>' : `<img class="gear-img gem8" src="assets/${typeof EMO8 !== 'undefined' && EMO8['🪙'] ? EMO8['🪙'] : 'e8/coin'}.webp" alt="🪙">`;
-var lootHTML = it => `${lootIcon(it)}${it.k === 'gear' ? `<b>${esc(GEAR[it.id].name)}</b><small>${it.dup ? (it.mat ? `DUPLIKAT → ${typeof MATS !== 'undefined' && MATS[it.matK] ? `${MATS[it.matK].n} (${MATS[it.matK].d})` : 'cegła'} do kuźni` : it.up ? `DUPLIKAT → ulepszenie +${it.up}` : `DUPLIKAT → +${it.n} 💎`) : RARITY[it.r].name}</small>`
+var lootIcon = it => it.k === 'gear' ? gearImg(it.id) : it.k === 'potion' ? potionSVG(it.id) : it.k === 'boost' ? `<img class="gear-img" src="${fsrc(BOOSTS[it.id].img)}" alt="">` : it.k === 'egg' ? '<span class="loot-big">👑</span>' : `<img class="gear-img gem8" src="${GEM8}" alt="💎">`;
+var lootHTML = it => `${lootIcon(it)}${it.k === 'gear' ? `<b>${esc(GEAR[it.id].name)}</b><small>${it.dup ? `DUPLIKAT → +${it.n} 💎` : RARITY[it.r].name}</small>`
   : it.k === 'potion' ? `<b>${POTIONS[it.id].name}${it.n > 1 ? ' ×' + it.n : ''}</b><small>${POTIONS[it.id].desc}</small>` : it.k === 'boost' ? `<b>${BOOSTS[it.id].name}</b><small>30 min</small>`
-  : it.k === 'egg' ? '<b>Złote jajo</b><small>do inkubatora</small>' : `<b>+${it.n} 🪙</b><small>złoto</small>`}`;
+  : it.k === 'egg' ? '<b>Złote jajo</b><small>do inkubatora</small>' : `<b>+${it.n} 💎</b><small>kryształy</small>`}`;
 var oddsHTML = tier => { const o = TIER_ODDS[Math.max(0, Math.min(4, tier))];
   return `<details class="odds"><summary>📊 Szanse w tej skrzyni</summary><div class="odds-grid">${LOOT_CAT.map(([, w, n]) => `<span>${n}</span><b>${w}%</b>`).join('')}</div>
     <div class="small muted" style="margin:6px 0 4px">Rzadkość przedmiotu:</div><div class="odds-grid">${['common', 'rare', 'epic', 'legendary', 'mythic'].map(r => `<span style="color:${RARITY[r].color}">${RARITY[r].name}</span><b>${o[r]}%</b>`).join('')}</div>
-    <p class="small muted" style="margin:6px 0 0">Możesz trafić duplikat – wtedy przedmiot dostaje +1 ulepszenia (do +${FORGE_MAX}), potem zamienia się w 💎.</p></details>`; };
+    <p class="small muted" style="margin:6px 0 0">Możesz trafić duplikat – wtedy zamienia się w 💎.</p></details>`; };
 var chestSVG = () => `<svg viewBox="0 0 120 100"><defs><linearGradient id="chw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#78350f"/></linearGradient></defs>
   <g class="chest-lid"><path d="M14 40C14 18 34 10 60 10S106 18 106 40Z" fill="url(#chw)" stroke="#451a03" stroke-width="3"/><path d="M14 40H106" stroke="#fbbf24" stroke-width="5"/><path d="M54 12V40M66 12V40" stroke="#fbbf24" stroke-width="4"/></g>
   <rect x="14" y="40" width="92" height="50" rx="6" fill="url(#chw)" stroke="#451a03" stroke-width="3"/><path d="M54 40V90M66 40V90" stroke="#fbbf24" stroke-width="4"/><rect x="52" y="48" width="16" height="16" rx="3" fill="#fde047" stroke="#92400e" stroke-width="2.5"/></svg>`;
@@ -12454,7 +12279,7 @@ function fightView() {
     <div class="bf-bottom">
       <button class="ult-btn${ultReady ? ' ready' : ''}" data-act="boss-ult" ${ultReady && !B.silence ? '' : 'disabled'} title="${esc(L.ult[1])}"><span class="ult-fill" style="--f:${(ultCharges(B) >= ULT_MAX + (B.ultBonusMax || 0) ? 1 : (B.ult % hs.ultNeed) / hs.ultNeed).toFixed(2)}"></span><b>⚡ ${esc(L.ult[0])}${ultCharges(B) > 1 ? ` <i class="ult-n">×${ultCharges(B)}</i>` : ''}</b><small>${ultReady ? `GOTOWY · ${ultCharges(B)}/${ULT_MAX + (B.ultBonusMax || 0)}` : `${B.ult % hs.ultNeed}/${hs.ultNeed}`}</small></button>
       ${myPet() && !B.petUsed ? `<button class="pet-btn" data-act="boss-pet" title="Pomocnik: ${esc((PET_FX[myPet().cr.r] || PET_FX.common)[0])}">${petImg(myPet().cr)}<small>🐾</small></button>` : ''}
-      <div class="pot-bar">${pots.map(k => `<button data-act="boss-pot" data-k="${k}" ${B.silence || k === 'phoenix' ? 'disabled' : ''} title="${POTIONS[k].name}: ${POTIONS[k].desc}">${potionSVG(k)}<i>${potionN(k)}</i></button>`).join('')}</div>
+      <div class="pot-bar">${pots.map(k => `<button data-act="boss-pot" data-k="${k}" ${B.silence ? 'disabled' : ''} title="${POTIONS[k].name}: ${POTIONS[k].desc}">${potionSVG(k)}<i>${potionN(k)}</i></button>`).join('')}</div>
     </div>
   </div>` };
 }
@@ -12480,7 +12305,7 @@ function endView() {
       return `<div class="lroll" style="--d:${(i * LROLL_GAP - el).toFixed(2)}s;--rc:${RARITY[it.r || 'rare'].color}"><div class="lroll-win"><div class="lroll-strip" style="--at:${at}">${tiles.map(t => `<span class="lr-t" style="--tc:${RARITY[t.r || 'rare'].color}">${lootIcon(t)}</span>`).join('')}</div><i class="lroll-mark"></i></div>
         <div class="lroll-res">${lootHTML(it)}<em class="lr-rar">${RARITY[it.r || 'rare'].name}</em></div></div>`; }).join('')}</div>`
       : `<button class="chest-btn" data-act="boss-chest"><div class="chest closed crate">${bossChestImg(B.chest.tier)}</div><b>🎁 Skrzynia ×${B.chest.n} – stuknij, by otworzyć!</b></button>`) + oddsHTML(B.chest.tier) : '';
-  const msg = won ? `${B.medal ? `🏅 ${MODES[B.mode].name}: <b>${MASTER_T[B.medal]}</b>! · ` : ''}+${B.gems} 🪙 · +${B.xp} XP${B.rep ? ' · metoda opanowana (diament) – mniejsza nagroda' : ''}${B.caught ? ` · 🕵️ przyłapany ${B.caught}×${B.caught >= 2 ? ' (mniejsza skrzynia)' : ''}` : ''}`
+  const msg = won ? `${B.medal ? `🏅 ${MODES[B.mode].name}: <b>${MASTER_T[B.medal]}</b>! · ` : ''}+${B.gems} 💎 · +${B.xp} XP${B.rep ? ' · metoda opanowana (diament) – mniejsza nagroda' : ''}${B.caught ? ` · 🕵️ przyłapany ${B.caught}×${B.caught >= 2 ? ' (mniejsza skrzynia)' : ''}` : ''}`
     : B.why === 'cards' ? `Skończyły się fiszki – boss przetrwał. Serce zostaje. +${B.xp} XP` : `${B.hcReset ? '💀 Świat hardcore utracony – bohater i bossowie hardcore od zera. Główny profil nietknięty. ' : ''}${B.fled ? '🏃 Uciekłeś z walki – liczy się jak porażka. ' : ''}${B.lifeLost ? '🖤 Tracisz serce. ' : ''}+${B.xp} XP. Ulepsz bohatera, kup mikstury i spróbuj znowu.`;
   return { tab: 'arena', focus: true, html: `
   <div class="card center boss-end ${won ? 'won' : 'lost'}">
@@ -13014,7 +12839,7 @@ Object.assign(ACTIONS, {
 /* ===== tower.js ===== */
 'use strict';
 /* 🗼 Wieża (hardcore) – piętro za piętrem, coraz trudniejsi bossowie, ❤️ przechodzi dalej
-   (po piętrze wraca część). Po każdym piętrze 1 z 3 błogosławieństw. Podwójne XP i 🪙 dostajesz od razu za każde piętro.
+   (po piętrze wraca część). Po każdym piętrze 1 z 3 błogosławieństw. Podwójne XP i 💎 dostajesz od razu za każde piętro.
    Śmierć albo ucieczka = GAME OVER: wspinaczka, piętro i błogosławieństwa przepadają – zostaje tylko rekord.
    Serca nie giną. Walczysz wszystkimi nauczonymi fiszkami. Co 5. piętro – strażnik (mocniejszy boss). */
 
@@ -13030,7 +12855,7 @@ var BLESS = {
   vamp: ['🧛', 'Krew wampira', '10% zadanych obrażeń wraca jako ❤️'], thorns: ['🌵', 'Kolczasta zbroja', 'odbijasz 25% obrażeń'],
   combo: ['🔥', 'Rozpęd', 'seria rośnie 2× szybciej'], guard: ['🔰', 'Tarcza na start', 'każde piętro zaczynasz z 2 blokami'],
   ult: ['⚡', 'Burza', 'supercios ładuje się o 2 odpowiedzi szybciej', 1], phoenix: ['🕊️', 'Feniks wieży', 'raz w wieży wstajesz z 40% ❤️', 1],
-  gamble: ['🎲', 'Rzut kością', '50/50: pełne ❤️ albo −30% ❤️', 1], pact: ['💀', 'Pakt krwi', '+30% obrażeń, ale −30% ❤️', 1], gold: ['💰', 'Chciwość', 'od teraz +50% XP i 🪙 za piętro'],
+  gamble: ['🎲', 'Rzut kością', '50/50: pełne ❤️ albo −30% ❤️', 1], pact: ['💀', 'Pakt krwi', '+30% obrażeń, ale −30% ❤️', 1], gold: ['💰', 'Chciwość', 'od teraz +50% XP i 💎 za piętro'],
   first: ['🗡️', 'Zasadzka', 'pierwszy cios na każdym piętrze ×2 (każdy poziom +0,5)'], regen: ['🌿', 'Odnowa', 'dobra odpowiedź leczy 2 ❤️'],
   exec: ['🪓', 'Egzekutor', 'boss < 25% ❤️ → +40% obrażeń'], abcd: ['🎯', 'Snajper', 'ABCD: cios +20%'], type: ['✍️', 'Pióro', 'wpisywanie: cios +25%'],
   steady: ['🧘', 'Zimna krew', '„Ledwo” nie przerywa serii', 0, 1], cleanse: ['🧹', 'Oczyszczenie', 'boss traci 1 moc wieży', 1],
@@ -13091,7 +12916,7 @@ async function towerStart() {
     warn: '💀 Śmierć albo ucieczka = koniec wspinaczki. Zaczynasz od parteru.' } : {
     icon: '🗼', title: 'Wieża', intro: 'Wspinaczka na Twoich fiszkach – tryb dla odważnych.', ok: 'Wchodzę', cancel: 'Jeszcze nie',
     steps: [['⚔️', 'Każde piętro to <b>boss</b> – coraz silniejszy'], ['🎰', 'Co 4 piętra boss dostaje <b>nową przeszkadzajkę</b> – moce się sumują i od 5. piętra są cięższe'],
-      ['❤️', 'Po piętrze wraca tylko <b>35% życia</b>, a Ty wybierasz błogosławieństwo'], ['🪙', 'Za każde piętro <b>podwójne XP i złoto</b>'], ['🏆', best ? `Twój rekord: <b>piętro ${best}</b>` : 'Ustanów pierwszy rekord!']],
+      ['❤️', 'Po piętrze wraca tylko <b>35% życia</b>, a Ty wybierasz błogosławieństwo'], ['💎', 'Za każde piętro <b>podwójne XP i 💎</b>'], ['🏆', best ? `Twój rekord: <b>piętro ${best}</b>` : 'Ustanów pierwszy rekord!']],
     warn: '💀 Śmierć albo ucieczka = koniec wspinaczki. Zaczynasz od parteru.' });
   if (!ok) return;
   const h = hero(); h[twKey()] = { floor: 1, used: [], mode: TW_GK ? 'abcd' : BOSS_PICK.mode, hp: heroStats().hp, bank: { xp: 0, gems: 0 }, buff: {}, decks: TW_GK ? [] : [...TW_DECKS], seed: Math.random() * 1000 | 0, t: Date.now() }; h.mod = Date.now(); save();
@@ -13101,7 +12926,7 @@ function towerEnd(B, won) {
   TW_GK = !!B.b.gk;
   const h = hero(), T = h[twKey()]; if (!T) return;
   if (won) {
-    const f = T.floor, xp = Math.round((B.ok * 3 + 30 + 15 * f) * (TW_GK ? 1 : 2) * xpMul()), gems = Math.round(Math.min(TW_GK ? 40 : 90, TW_GK ? 5 + 1.5 * f : 10 + 3.5 * f) * gemMul() * (1 + skVal('gems') / 100));   // ⚖️ wolniej rosnące, z limitem na piętro   // wieża wiedzy (quiz): mniej 🪙
+    const f = T.floor, xp = Math.round((B.ok * 3 + 30 + 15 * f) * (TW_GK ? 1 : 2) * xpMul()), gems = Math.round(Math.min(TW_GK ? 40 : 90, TW_GK ? 5 + 1.5 * f : 10 + 3.5 * f) * gemMul() * (1 + skVal('gems') / 100));   // ⚖️ wolniej rosnące, z limitem na piętro   // wieża wiedzy (quiz): mniej 💎
     const m = 1 + (T.buff.gold || 0), gx = Math.round(xp * m), gg = Math.round(gems * m);
     giveXP(gx, 'wieża'); S.wallet.push({ id: 'tower-' + uid(), n: gg, why: 'tower', t: Date.now() });
     T.bank.xp += gx; T.bank.gems += gg; B.towerGain = { xp: gx, gems: gg };
@@ -13139,18 +12964,18 @@ var towerBuffsHTML = T => { const u = T.buff, L = [u.dmg && `⚔️ +${Math.roun
   u.thorns && `🌵 ${Math.round(u.thorns * 100)}%`, u.combo && '🔥 rozpęd', u.guard && '🔰 2 bloki', u.ult && `⚡ −${u.ult}`, u.phoenix && (T.phoenixUsed ? '🕊️ zużyty' : '🕊️ feniks'), u.time && `⏳ +${Math.round(u.time * 100)}%`, u.hp && `🛡️ +${u.hp}`, u.gold && `💰 +${Math.round(u.gold * 100)}%`].filter(Boolean);
   return L.length ? `<div class="boss-tags" style="justify-content:center;margin:6px 0">${L.map(x => `<span>${x}</span>`).join('')}</div>` : ''; };
 var towerCardHTML = () => { TW_GK = false; const T = tower();
-  return `<div class="card row nowrap tower-cta" data-go="#/tower"><span class="tower-ic">🗼</span><div class="grow"><b>Wieża – hardcore</b><div class="small muted">${T ? `W trakcie: piętro ${T.floor} · zdobyte +${T.bank.xp} XP, +${T.bank.gems} 🪙` : `Ile pięter przetrwasz? Rekord: ${towerBest() || '—'} · podwójne XP, śmierć = game over`}</div></div><span>›</span></div>`; };
+  return `<div class="card row nowrap tower-cta" data-go="#/tower"><span class="tower-ic">🗼</span><div class="grow"><b>Wieża – hardcore</b><div class="small muted">${T ? `W trakcie: piętro ${T.floor} · zdobyte +${T.bank.xp} XP, +${T.bank.gems} 💎` : `Ile pięter przetrwasz? Rekord: ${towerBest() || '—'} · podwójne XP, śmierć = game over`}</div></div><span>›</span></div>`; };
 function towerAfterView() {
   TW_GK = !!BOSS.b.gk;
   const B = BOSS, T = tower(), modes = () => TW_GK ? '' : towerModes();
   if (B.towerLost) { const L = B.towerLost;
     return { tab: 'arena', focus: true, html: `<div class="card center boss-end lost"><div class="boss-stage gloat">${bossArt(B.b)}</div>${B.say?.txt ? `<div class="boss-say end">${esc(B.say.txt)}</div>` : ''}
-      <h2 class="game-over">GAME OVER</h2><p>Padłeś na piętrze <b>${L.floor}</b>. Wspinaczka i błogosławieństwa przepadają.</p><p class="small muted">Zdobyte w tej wspinaczce: +${L.xp} XP, +${L.gems} 🪙 · rekord: piętro ${towerBest()}${L.floor - 1 >= towerBest() && L.floor > 1 ? ' 🏆 nowy rekord!' : ''}</p>
+      <h2 class="game-over">GAME OVER</h2><p>Padłeś na piętrze <b>${L.floor}</b>. Wspinaczka i błogosławieństwa przepadają.</p><p class="small muted">Zdobyte w tej wspinaczce: +${L.xp} XP, +${L.gems} 💎 · rekord: piętro ${towerBest()}${L.floor - 1 >= towerBest() && L.floor > 1 ? ' 🏆 nowy rekord!' : ''}</p>
       ${modes()}<div class="row" style="margin-top:10px"><button class="primary grow" data-act="tower-start">${TW_GK ? '🧠' : '🗼'} Od nowa</button><button class="grow" data-act="boss-map">🗺️ Mapa</button></div></div>` };
   }
   const g = B.towerGain || { xp: 0, gems: 0 };
   return { tab: 'arena', focus: true, html: `<div class="card center boss-end won"><div class="boss-stage dead">${bossArt(B.b)}<div class="boss-boom"></div></div>
-    <h2>${TW_GK ? '🧠' : '🗼'} Piętro ${T.floor - 1} zdobyte!</h2><p class="small">+${g.xp} XP, +${g.gems} 🪙 · w tej wspinaczce razem <b>+${T.bank.xp} XP, +${T.bank.gems} 🪙</b></p>
+    <h2>${TW_GK ? '🧠' : '🗼'} Piętro ${T.floor - 1} zdobyte!</h2><p class="small">+${g.xp} XP, +${g.gems} 💎 · w tej wspinaczce razem <b>+${T.bank.xp} XP, +${T.bank.gems} 💎</b></p>
     <div class="tower-hp">${HP_BAR(T.hp, heroStats().hp + (T.buff.hp || 0), 'me')}</div><p class="small muted" style="margin:4px 0">❤️ +${B.towerHeal || 0} za ukończone piętro</p>${towerBuffsHTML(T)}
     ${T.pick ? `<h3>Wybierz błogosławieństwo</h3><div class="bless">${T.pick.map(k => `<button class="${BLESS[k][3] ? 'epic' : ''}" data-act="tower-bless" data-k="${k}">${BLESS[k][3] ? '<em>RZADKIE</em>' : ''}<span>${blessIc(k)}</span><b>${BLESS[k][1]}${blessLv(T, k) ? ` <i class="lv-badge">Lv ${blessLv(T, k) + 1}</i>` : ''}</b><small>${BLESS[k][2]}</small></button>`).join('')}</div>`
       : `${TW_GK ? '' : towerWeaponHTML(T)}<button class="primary block boss-go" data-act="tower-next" style="margin-top:10px">⚔️ Piętro ${T.floor}${T.floor % TOWER_GUARD === 0 ? ' – strażnik!' : ''}</button>`}</div>` };
@@ -13158,9 +12983,9 @@ function towerAfterView() {
 ROUTES.tower = () => { TW_GK = false; const T = tower();
   return { tab: 'arena', html: `<div class="row nowrap"><button class="iconbtn" data-go="#/boss">‹</button><h1 class="grow" style="margin:0">🗼 Wieża – hardcore</h1>${coinsHTML()}</div>
   <div class="card center"><div style="font-size:64px">🗼</div><p style="margin:4px 0"><b>Ile pięter przetrwasz?</b> Każde piętro to trudniejszy boss, a ❤️ nie odnawia się między walkami.</p>
-    <ul class="small" style="text-align:left"><li><b>×2 XP</b> i 🪙 dostajesz od razu za każde piętro.</li><li>Po piętrze wraca 35% ❤️ i wybierasz 1 z 3 błogosławieństw.</li><li>Co ${TOWER_GUARD}. piętro – strażnik, mocniejszy boss.</li><li><b>Śmierć albo ucieczka = GAME OVER</b> – od nowa od parteru. Serca zostają.</li></ul>
+    <ul class="small" style="text-align:left"><li><b>×2 XP</b> i 💎 dostajesz od razu za każde piętro.</li><li>Po piętrze wraca 35% ❤️ i wybierasz 1 z 3 błogosławieństw.</li><li>Co ${TOWER_GUARD}. piętro – strażnik, mocniejszy boss.</li><li><b>Śmierć albo ucieczka = GAME OVER</b> – od nowa od parteru. Serca zostają.</li></ul>
     <p class="small muted">Rekord: piętro ${towerBest() || '—'} </p></div>
-  ${T ? `<div class="card"><b>W trakcie: piętro ${T.floor}</b><div class="small muted">Zdobyte w tej wspinaczce: +${T.bank.xp} XP, +${T.bank.gems} 🪙</div>${HP_BAR(T.hp, heroStats().hp + (T.buff.hp || 0), 'me')}${towerBuffsHTML(T)}${T.abil?.length ? `<div class="small muted" style="margin-top:10px">Moce bossów w tej wspinaczce (+1 przed każdym piętrem):</div>${curseIconsHTML(T.abil)}` : ''}
+  ${T ? `<div class="card"><b>W trakcie: piętro ${T.floor}</b><div class="small muted">Zdobyte w tej wspinaczce: +${T.bank.xp} XP, +${T.bank.gems} 💎</div>${HP_BAR(T.hp, heroStats().hp + (T.buff.hp || 0), 'me')}${towerBuffsHTML(T)}${T.abil?.length ? `<div class="small muted" style="margin-top:10px">Moce bossów w tej wspinaczce (+1 przed każdym piętrem):</div>${curseIconsHTML(T.abil)}` : ''}
     ${towerWeaponHTML(T)}<button class="primary block" data-act="tower-next" style="margin-top:10px">⚔️ Walcz dalej</button></div>`
     : `<div class="card"><h3 style="margin-top:0">📚 Z jakich talii?</h3><div class="tw-decks">${S.decks.filter(d => deckLearned(d) > 0).map(d => `<label class="tw-deck"><input type="checkbox" data-twdeck="${d.id}" ${TW_DECKS.includes(d.id) ? 'checked' : ''}><span>${esc(d.name)}<small>${deckLearned(d)} nauczonych</small></span></label>`).join('')}</div><p class="small muted" style="margin:6px 0 0">${TW_DECKS.length ? `Wybrane: ${TW_DECKS.length} · ${S.cards.filter(c => TW_DECKS.includes(c.deckId) && fightable(c) && c.srs.state !== 'new').length} fiszek` : 'Nic nie zaznaczone = wszystkie talie (bez zdanych)'} · potrzeba ${TOWER_REQ}</p></div>
       <div class="card"><h3 style="margin-top:0">⚔️ Wybierz broń na całą wspinaczkę</h3>${towerModes()}<p class="small muted" style="margin:8px 0 0">Trybu nie zmienisz aż do końca – jak broń w rogaliku.</p></div><button class="primary block boss-go" data-act="tower-start" ${learnedAll() >= TOWER_REQ ? '' : 'disabled'}>🗼 Wejdź do wieży</button>`}` }; };
@@ -15763,18 +15588,18 @@ updateTabBadges = function () {
 /* 🗓️ Sezony: co 4 tygodnie nowy sezon z własną ścieżką 25 poziomów nagród.
    Punkty sezonu liczą się z historii nauki (S.log – synchronizuje się, więc działa na każdym urządzeniu):
    fiszka wpisana dobrze = 2 pkt, inna wpisana / wybrana w teście = 1 pkt, przewinięta (min. 1,5 s) = 1 pkt, przeklikana = 0.
-   40 pkt = 1 poziom → 1000 pkt na komplet (~36 fiszek dziennie). Na 25. poziomie czeka Skarbiec legend.
+   40 pkt = 1 poziom → 1000 pkt na komplet (~36 fiszek dziennie). Na 25. poziomie czeka 3000 💎.
    Nagrody odbiera się ręcznie (stałe id → bez dublowania między urządzeniami). */
 var SEASON_EPOCH = new Date('2026-11-02T00:00').getTime(), SEASON_LEN = 28, SEASON_STEP = 40, SEASON_TIERS = 25;
 var SEASON_THEMES = [['🍂', 'Opadające liście', '#d97706'], ['❄️', 'Szron', '#0ea5e9'], ['🌸', 'Kwitnienie', '#ec4899'], ['🌊', 'Ocean', '#0891b2'],
   ['⚡', 'Burza', '#7c3aed'], ['🌋', 'Wulkan', '#dc2626'], ['🌌', 'Gwiazdy', '#4338ca'], ['🏔️', 'Szczyt', '#0f766e']];
-// nagroda poziomu: g = złoto 🪙, d = kryształy 💎, c = skrzynka; co 5. poziom większa
+// nagroda poziomu: d = kryształy 💎, c = skrzynka; co 5. poziom większa
 function seasonReward(t) {
-  const big = { 5: { c: 'forge' }, 10: { c: 'epic' }, 15: { c: 'weapon' }, 20: { c: 'skin' }, 25: { c: 'royal' } }[t];
+  const big = { 5: { c: 'weapon' }, 10: { c: 'look' }, 15: { c: 'weapon' }, 20: { c: 'look' }, 25: { d: 3000 } }[t];
   if (big) return big;
-  return [{ g: 80 }, { d: 60 }, { c: 'daily' }, { g: 120 }][(t - 1) % 4];
+  return [{ d: 80 }, { d: 60 }, { c: 'daily' }, { d: 120 }][(t - 1) % 4];
 }
-var seasonRewardTxt = r => r.g ? `${r.g} 🪙` : r.d ? `${r.d} 💎` : (typeof CASES !== 'undefined' && CASES[r.c] ? `${CASES[r.c].icon} ${CASES[r.c].name}` : r.c);
+var seasonRewardTxt = r => r.d ? `${r.d} 💎` : (typeof CASES !== 'undefined' && CASES[r.c] ? `${CASES[r.c].icon} ${CASES[r.c].name}` : r.c);
 var seasonIdx = (t = Date.now()) => Math.max(0, Math.floor((dayStart(t) - SEASON_EPOCH) / (SEASON_LEN * DAY)));
 function seasonInfo() {
   const i = seasonIdx(), start = SEASON_EPOCH + i * SEASON_LEN * DAY, end = start + SEASON_LEN * DAY, th = SEASON_THEMES[i % SEASON_THEMES.length];
@@ -15787,12 +15612,10 @@ function seasonInfo() {
 function seasonClaim(t) {
   const s = seasonInfo(); if (t > s.tier || s.claimed.has(t)) return null;
   const r = seasonReward(t), id = `season-${s.i}-${t}`;
-  if (r.g) S.wallet.push({ id, n: r.g, why: 'sgold', t: Date.now() });
-  else if (r.d) S.wallet.push({ id, n: r.d, why: 'season', t: Date.now() });
+  if (r.d) S.wallet.push({ id, n: r.d, why: 'season', t: Date.now() });
   else if (typeof CASES !== 'undefined' && CASES[r.c]) addItem('case', r.c, 1, id);
   return r;
 }
-if (typeof GOLD_WHY !== 'undefined') GOLD_WHY.add('sgold');
 function seasonCardHTML(compact) {
   const s = seasonInfo(), full = s.tier >= SEASON_TIERS, nextR = full ? null : seasonReward(s.tier + 1);
   const bar = full ? 100 : Math.round(100 * s.into / SEASON_STEP);
@@ -15811,7 +15634,7 @@ ROUTES.season = () => {
   return { tab: 'profile', html: `<div class="row nowrap"><button class="iconbtn" data-go="#/quests">‹</button><h1 class="grow">Sezon ${s.n}</h1></div>
     <div class="se-hero" style="--sc:${s.color}"><span class="se-big">${s.icon}</span><div><b>${esc(s.name)}</b><small>${new Date(s.start).toLocaleDateString('pl', { day: 'numeric', month: 'short' })} – ${new Date(s.end - DAY).toLocaleDateString('pl', { day: 'numeric', month: 'short' })} · zostało ${s.daysLeft} ${plural(s.daysLeft, 'dzień', 'dni', 'dni')}</small></div>
       <div class="se-pts"><b>${s.pts}</b><small>pkt sezonu</small></div></div>
-    <p class="small muted">Punkty zdobywasz nauką: fiszka wpisana dobrze = 2 pkt, inna odpowiedź albo przewinięta fiszka = 1 pkt (przeklikane się nie liczą). Co ${SEASON_STEP} pkt nowy poziom. Na ${SEASON_TIERS}. poziomie: 👑 Skarbiec legend. Po 4 tygodniach ścieżka startuje od nowa z nowym motywem – nieodebrane nagrody przepadają.</p>
+    <p class="small muted">Punkty zdobywasz nauką: fiszka wpisana dobrze = 2 pkt, inna odpowiedź albo przewinięta fiszka = 1 pkt (przeklikane się nie liczą). Co ${SEASON_STEP} pkt nowy poziom. Na ${SEASON_TIERS}. poziomie: 3000 💎. Po 4 tygodniach ścieżka startuje od nowa z nowym motywem – nieodebrane nagrody przepadają.</p>
     ${s.open.length > 1 ? `<button class="primary block" data-act="season-claim" data-t="all">🎁 Odbierz wszystko (${s.open.length})</button><div class="spacer"></div>` : ''}
     <div class="card se-track">${rows}</div>` };
 };
@@ -15820,7 +15643,7 @@ Object.assign(ACTIONS, {
     const s = seasonInfo(), ts = el.dataset.t === 'all' ? s.open : [+el.dataset.t], got = ts.map(seasonClaim).filter(Boolean);
     if (!got.length) return; save();
     if (typeof celebrate === 'function') celebrate(`🗓️ Nagrody sezonu`, got.map(seasonRewardTxt).join(' · '));
-    if (got.some(r => r.c === 'royal') && typeof confetti === 'function') confetti(160);
+    if (got.some(r => r.d >= 1000) && typeof confetti === 'function') confetti(160);
     render();
   },
 });
@@ -15902,7 +15725,7 @@ function tutCardHTML() {
   const st = tutSteps(), done = st.filter(x => x.ok).length, all = done === st.length, cur = st.find(x => !x.ok);
   return `<div class="card tut-card"><div class="row nowrap"><b class="grow">🚀 Pierwsze kroki · ${done}/${st.length}</b><button class="ghost sm" data-act="tut-hide" aria-label="Ukryj">✕</button></div>
     <div class="tut-steps">${st.map(x => `<div class="tut-s${x.ok ? ' ok' : x === cur ? ' cur' : ''}"><i>${x.ok ? '✓' : ''}</i><div class="grow"><b>${x.t}</b><small>${x.s}</small></div>${x === cur ? `<button class="sm primary" data-go="${x.go}">${x.b}</button>` : ''}</div>`).join('')}</div>
-    ${all ? `<button class="primary block" data-act="tut-claim">🎁 Odbierz ${TUT_REWARD} 💎 + skrzynkę zapasów</button>` : `<small class="muted">Na koniec: ${TUT_REWARD} 💎 i skrzynka zapasów.</small>`}</div>`;
+    ${all ? `<button class="primary block" data-act="tut-claim">🎁 Odbierz ${TUT_REWARD} 💎 + skrzynkę wyglądu</button>` : `<small class="muted">Na koniec: ${TUT_REWARD} 💎 i skrzynka wyglądu.</small>`}</div>`;
 }
 // 🔔 po 3 dniach serii: zaproponuj przypomnienia (tylko z kontem, gdy przypomnienia wyłączone)
 var remindShow = () => typeof pushOk === 'function' && pushOk() && typeof cloudOn === 'function' && cloudOn() && typeof PUSH_ST !== 'undefined' && !PUSH_ST.on && !S.stats.remindAsked && streak() >= 3;
@@ -15914,8 +15737,8 @@ Object.assign(ACTIONS, {
   'tut-claim': () => {
     if (S.stats.tutDone || !tutSteps().every(x => x.ok)) return; S.stats.tutDone = 1;
     if (!S.wallet.some(w => w.id === 'tut-reward')) S.wallet.push({ id: 'tut-reward', n: TUT_REWARD, why: 'tut', t: Date.now() });
-    if (typeof CASES !== 'undefined' && CASES.basic) addItem('case', 'basic', 1, 'tut-case');
-    save(); if (typeof celebrate === 'function') celebrate('🚀 Pierwsze kroki zaliczone!', `+${TUT_REWARD} 💎 · 📦 skrzynka zapasów w ekwipunku`); render();
+    addItem('case', 'look', 1, 'tut-case');
+    save(); if (typeof celebrate === 'function') celebrate('🚀 Pierwsze kroki zaliczone!', `+${TUT_REWARD} 💎 · 🎨 skrzynka wyglądu czeka w Sklepie`); render();
   },
   'remind-yes': () => { S.stats.remindAsked = 1; save(); pushEnable(); },
   'remind-no': () => { S.stats.remindAsked = 1; save(); render(); },
@@ -16623,7 +16446,7 @@ cloudSync = async function (...a) { const r = await clsSync0.apply(this, a); set
 'use strict';
 /* 👑 Prestiż: rzeczy, które WIDAĆ przy Tobie wszędzie (ranking, czat, klasa, pojedynek) – nie leżą w albumie.
    Rodzaje: ramki awatara, tytuły, efekty nicku, efekty pojedynku (wejście i wygrana),
-   dymki czatu i reakcje premium. Zdobywasz je ze Skrzynki prestiżu (rzadkości: zwykły → mityczny) albo tylko za wyczyn
+   dymki czatu i reakcje premium. Zdobywasz je ze Skrzynki wyglądu (rzadkości: zwykły → mityczny) albo tylko za wyczyn
    (tytuły i ramki osiągnięć – nie do wylosowania). Legendarny / mityczny drop = ogłoszenie dla wszystkich, a kto pierwszy
    w aplikacji go zdobędzie – dostaje na zawsze tytuł ✦ Odkrywca. Animacje wyłączysz w Wyglądzie („Animacje prestiżu”).
    Założone rzeczy idą w profilu (stats.cos) – inni widzą tylko identyfikatory z katalogu (sCos), nic więcej. */
@@ -16724,7 +16547,6 @@ on('start', () => {
 });
 var COS_BY = Object.fromEntries(COS.map(c => [c.id, c]));
 var cosById = id => COS_BY[id] || null;
-var COS_CASE_PRICE = 400;
 var cosOwned = id => { const c = cosById(id); if (!c) return false; return c.feat ? cosFeatDone(c) || hasItem('cos', id) : hasItem('cos', id); };
 var cosFeatDone = c => { if (!c.feat) return false; if (c.feat.special) return (S.profile.disc || []).length > 0; const [a, b] = c.feat.p(); return a >= b; };
 // 🔒 cudze profile: tylko identyfikatory z katalogu, każdy w swoim slocie
@@ -16764,48 +16586,13 @@ heroSVG = function (cls = '', pr, h) {
   return html.replace('<div class="hero-fig ', `<div${cosFigAttr(c)} class="hero-fig${cosFigCls(c)} `);
 };
 
-// ---------- 💠 Skrzynka prestiżu
+// ---------- losowanie prestiżu (Skrzynka wyglądu)
 function cosRoll() {
   const pool = COS.filter(c => !c.feat), tot = Object.values(COS_R).reduce((a, r) => a + r.w, 0);
   let x = Math.random() * tot, rar = 'common';
   for (const [k, r] of Object.entries(COS_R)) { if ((x -= r.w) < 0) { rar = k; break; } }
   const list = pool.filter(c => c.r === rar); return list[Math.random() * list.length | 0];
 }
-var COS_OPEN = null;
-function cosOpenCase() {
-  if (COS_OPEN) return;
-  if (!spend(COS_CASE_PRICE, 'cos-case')) return;
-  const win = cosRoll(), strip = Array.from({ length: 34 }, (_, i) => i === 29 ? win : cosRoll());
-  const dup = hasItem('cos', win.id);
-  if (dup) S.wallet.push({ id: 'cosdup-' + uid(), n: COS_R[win.r].dup, why: 'cos-dup', t: Date.now() }); else addItem('cos', win.id, 1);
-  S.stats.cosCases = (S.stats.cosCases || 0) + 1; save();
-  COS_OPEN = { win, dup };
-  const ov = document.createElement('div'); ov.className = 'cos-ov';
-  ov.innerHTML = `<div class="cos-spin"><div class="cos-strip">${strip.map(c => `<div class="cos-tile r-${c.r}" style="--rc:${COS_R[c.r].c}">${cosIconHTML(c)}<small>${esc(c.n)}</small></div>`).join('')}</div><i class="cos-mark"></i></div>`;
-  document.body.append(ov);
-  const el = ov.querySelector('.cos-strip'), w = ov.querySelector('.cos-tile')?.offsetWidth || 110;
-  const stop = 29 * (w + 10) - (ov.querySelector('.cos-spin').offsetWidth / 2 - w / 2) + (Math.random() * w * .5 - w * .25);
-  const dur = cosAnimOn() ? 4200 : 300;
-  requestAnimationFrame(() => { el.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; el.style.transform = `translateX(${-stop}px)`; });
-  if (typeof bossSfx === 'function' && cosAnimOn()) { let t = 0; const tick = () => { if (t > dur - 600) return; try { bossSfx('tick'); } catch { /* */ } t += 140 + t / 18; setTimeout(tick, 140 + t / 18); }; tick(); }
-  setTimeout(() => cosReveal(ov), dur + 250);
-}
-function cosReveal(ov) {
-  const { win, dup } = COS_OPEN, R = COS_R[win.r], big = win.r === 'legendary' || win.r === 'mythic';
-  ov.classList.add('rev', 'r-' + win.r); ov.style.setProperty('--rc', R.c);
-  ov.innerHTML = `<div class="cos-rev card r-${win.r}">${big ? '<i class="cos-rays"></i>' : ''}
-    <small class="cos-rar" style="color:${R.c}">${R.n.toUpperCase()} · ${COS_T1[win.t]}</small>
-    <div class="cos-big">${cosPreviewHTML(win, 96)}</div><h2>${esc(win.n)}</h2>
-    ${dup ? `<p class="small muted">Masz już ten przedmiot – zamieniony na <b>+${R.dup} 💎</b></p>` : `<p class="small muted">${big ? (S.settings.showGlobal ? '🔥 Wow! To prawdziwa rzadkość – wszyscy zobaczą ogłoszenie.' : '🔥 Wow! To prawdziwa rzadkość!') : 'Nowy przedmiot w Prestiżu.'}</p>`}
-    <div class="row nowrap">${dup ? '' : `<button class="primary grow" data-act="cos-equip" data-id="${win.id}" data-close="1">Załóż</button>`}<button class="grow" data-act="cos-close">${dup ? 'OK' : 'Później'}</button></div>
-    ${big && !dup && !S.settings.showGlobal ? `<button class="block cos-ann" data-act="cos-announce" data-id="${win.id}">📣 Ogłoś wszystkim (i sprawdź, czy jesteś pierwszy ✦)</button><p class="small muted" style="margin:4px 0 0">Wszyscy zalogowani zobaczą Twój nick i ten przedmiot.</p>` : ''}
-    <button class="ghost block" data-act="cos-again">Jeszcze raz (${COS_CASE_PRICE} 💎)</button></div>`;
-  if (typeof bossSfx === 'function') try { bossSfx(big ? 'win' : 'chest'); } catch { /* */ }
-  if (big && typeof confetti === 'function') confetti(win.r === 'mythic' ? 260 : 160);
-  if (big && !dup && S.settings.showGlobal) cosAnnounce(win);
-  COS_OPEN = null; render();
-}
-
 // ---------- 📣 ogłoszenia i ✦ Odkrywca (Supabase: cos_drops, cos_firsts)
 var COS_FEED = [], cosFeedAt = 0;
 async function cosAnnounce(item) {
@@ -16904,7 +16691,7 @@ function cosSlotHTML(c) {
     <div class="cos-prev">${cosPreviewHTML(c, 54)}</div>
     <b>${esc(c.n)}</b><small class="cos-rar" style="color:${R.c}">${R.n}${c.feat ? ' · 🏅 za wyczyn' : ''}</small>
     ${c.feat && !own ? `<small class="muted">${esc(c.feat.d)}${prog ? ` (${Math.min(prog[0], prog[1])}/${prog[1]})` : ''}</small>${prog ? progress(prog[0] / prog[1], true) : ''}` : ''}
-    ${own ? `<div class="row nowrap cos-btns">${c.t === 'react' ? '<small class="muted grow">wysyłasz na czacie 😀</small>' : `<button class="sm grow${on ? '' : ' primary'}" data-act="cos-equip" data-id="${c.id}">${on ? 'Zdejmij' : 'Załóż'}</button>`}<button class="sm${sc ? ' primary' : ''}" data-act="cos-show" data-id="${c.id}" title="Gablota na profilu">${sc ? '★' : '☆'}</button></div>` : c.feat ? '' : '<small class="muted">🔒 ze Skrzynki prestiżu</small>'}
+    ${own ? `<div class="row nowrap cos-btns">${c.t === 'react' ? '<small class="muted grow">wysyłasz na czacie 😀</small>' : `<button class="sm grow${on ? '' : ' primary'}" data-act="cos-equip" data-id="${c.id}">${on ? 'Zdejmij' : 'Załóż'}</button>`}<button class="sm${sc ? ' primary' : ''}" data-act="cos-show" data-id="${c.id}" title="Gablota na profilu">${sc ? '★' : '☆'}</button></div>` : c.feat ? '' : '<small class="muted">🔒 ze Skrzynki wyglądu</small>'}
   </div>`;
 }
 ROUTES.cos = () => {
@@ -16914,10 +16701,7 @@ ROUTES.cos = () => {
   <div class="card cos-me center"><div class="cos-me-av">${avatarHTML(S.profile, 72)}</div><div class="cos-me-nick">${nickHTML(S.profile.nick || 'Ty', S.profile.cos)}</div>
     <div class="row nowrap" style="justify-content:center;gap:16px;margin-top:10px">${heroSVG('sm')}<div class="msg me${c?.bubble ? ' bb-' + c.bubble : ''} cos-bprev"><div class="msg-t">Tak widzą mnie inni ✨</div></div></div>
     <p class="small muted" style="margin:10px 0 0">Masz ${ownN}/${COS.length} przedmiotów · ramkę, nick i tytuł widać w rankingu, czacie, klasie i pojedynkach</p></div>
-  <div class="card cos-case-card"><div class="row nowrap"><div class="cos-case-ic">${crateImg('prest', 'cos-crate')}</div><div class="grow"><b>Skrzynka prestiżu</b><div class="small muted">Ramki, tytuły, nicki, efekty, dymki, reakcje.
-    ${Object.entries(COS_R).map(([k, r]) => `<span style="color:${r.c};font-weight:700">${r.n} ${((r.w / Object.values(COS_R).reduce((a, x) => a + x.w, 0)) * 100).toFixed(r.w < 2 ? 1 : 0)}%</span>`).join(' · ')}</div></div></div>
-    <button class="primary block cos-buy" data-act="cos-open">Otwórz – ${COS_CASE_PRICE} 💎</button>
-    <p class="small muted" style="margin:8px 0 0">Duplikat = kryształy (do ${COS_R.mythic.dup} 💎). Legendarny i mityczny drop możesz ogłosić wszystkim (automatycznie, jeśli jesteś w publicznym rankingu), a kto pierwszy w aplikacji go zdobędzie – dostaje tytuł ✦ Odkrywca.</p></div>
+  <div class="card row nowrap"><div class="cos-case-ic">${crateImg('look', 'cos-crate')}</div><div class="grow"><b>Skrzynka wyglądu</b><div class="small muted">Stąd losujesz prestiż, skiny i postacie.</div></div><button class="primary" data-go="#/case/look${itemCount('case', 'look') > 0 ? '?free=1' : ''}">${itemCount('case', 'look') > 0 ? '🎁 Otwórz' : CASES.look.price + ' 💎'}</button></div>
   ${COS_FEED.length ? `<div class="card"><h3 style="margin-top:0">🔥 Ostatnie rzadkie dropy</h3>${cosFeedHTML(6)}</div>` : ''}
   <div class="seg cos-tabs">${Object.entries(COS_T).map(([k, [i, n]]) => `<button class="${COS_TAB === k ? 'on' : ''}" data-act="cos-tab" data-k="${k}"><i>${i}</i><span>${n.split(' ')[0]}</span></button>`).join('')}</div>
   <div class="cos-grid">${COS.filter(x => x.t === COS_TAB).sort((a, b) => (cosOwned(b.id) - cosOwned(a.id)) || Object.keys(COS_R).indexOf(a.r) - Object.keys(COS_R).indexOf(b.r)).map(cosSlotHTML).join('')}</div>
@@ -16936,11 +16720,8 @@ setTimeout(() => { const inv0 = ROUTES.inv; ROUTES.inv = (...a) => { const v = i
   return { ...v, html: v.html.slice(0, k) + colSeg('inv') + v.html.slice(k) }; }; }, 0);
 
 Object.assign(ACTIONS, {
-  'cos-open': () => cosOpenCase(),
   'pp-cos': () => { if (typeof ppClose === 'function') ppClose(); go('#/cos'); },
-  'cos-again': () => { document.querySelector('.cos-ov')?.remove(); cosOpenCase(); },
   'cos-announce': el => { const c = cosById(el.dataset.id); if (!c || !hasItem('cos', c.id)) return; el.disabled = true; el.textContent = '📣 Ogłoszono!'; cosAnnounce(c); },
-  'cos-close': () => document.querySelector('.cos-ov')?.remove(),
   'cos-tab': el => { COS_TAB = el.dataset.k; render(); },
   'cos-equip': el => {
     const c = cosById(el.dataset.id); if (!c || !cosOwned(c.id)) return;
@@ -16962,11 +16743,6 @@ Object.assign(ACTIONS, {
 });
 
 // ---------- podpięcie do reszty aplikacji
-// sklep: karta Skrzynki prestiżu nad skrzynkami z naklejkami
-var cosShop0 = ROUTES.shop;
-ROUTES.shop = (...a) => { const v = cosShop0(...a); if (!v?.html) return v;
-  const card = `<div class="card cos-case-card row nowrap" data-go="#/cos" style="cursor:pointer"><div class="cos-case-ic">${crateImg('prest', 'cos-crate')}</div><div class="grow"><b>Skrzynka prestiżu</b><div class="small muted">Rzeczy, które widać przy Tobie wszędzie: ramki, tytuły, efekty nicku, aury… Od zwykłych po mityczne.</div></div><span>›</span></div>`;
-  return { ...v, html: v.html.replace('<div class="card case-groups">', card + '<div class="card case-groups">') }; };
 // czat: dymki (moje i znajomego) + reakcje premium w wyborze emotek
 var cosChat0 = ROUTES.chat;
 ROUTES.chat = (...a) => {
@@ -16977,7 +16753,7 @@ ROUTES.chat = (...a) => {
   if (theirs) h = h.replaceAll('<div class="msg them ', `<div class="msg them bb-${theirs} `);
   if (f) h = h.replace(`${esc(f.nick || 'Znajomy')}</h1>`, `${nickHTML(f.nick || 'Znajomy', f.stats?.cos)}</h1>`);
   const rx = COS.filter(c => c.t === 'react' && cosOwned(c.id));
-  if (h.includes('class="emo-row"')) h = h.replace('<b class="small">🃏 Naklejki</b>', `<b class="small">✨ Reakcje premium</b>${rx.length ? `<div class="rx-row">${rx.map(c => `<button data-act="cos-rx" data-id="${c.id}" class="r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)}">${cosPic(c)}</button>`).join('')}</div>` : '<p class="small muted" style="margin:4px 0">Animowane reakcje zdobywasz w Skrzynce prestiżu (<a href="#/cos">👑 Prestiż</a>).</p>'}<b class="small">🃏 Naklejki</b>`);
+  if (h.includes('class="emo-row"')) h = h.replace('<b class="small">🃏 Naklejki</b>', `<b class="small">✨ Reakcje premium</b>${rx.length ? `<div class="rx-row">${rx.map(c => `<button data-act="cos-rx" data-id="${c.id}" class="r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)}">${cosPic(c)}</button>`).join('')}</div>` : '<p class="small muted" style="margin:4px 0">Animowane reakcje zdobywasz w Skrzynce wyglądu (<a href="#/cos">👑 Prestiż</a>).</p>'}<b class="small">🃏 Naklejki</b>`);
   return { ...v, html: h };
 };
 // start: najnowsze rzadkie dropy
@@ -16993,11 +16769,11 @@ document.addEventListener('change', e => { if (e.target.dataset?.cosanim) { S.se
 'use strict';
 /* 🎨 Skiny postaci (assets/skins/{postać}-{ewolucja}-{rzadkość}.webp): dla każdej z 7 postaci 4 wersje – rzadki, epicki,
    legendarny, mityczny – a każda ma własny wygląd we wszystkich 4 ewolucjach. Zdobywanie:
-   – 🎨 Skrzynka skinów (500 💎): 60% szans na postać, którą grasz; duplikat = kryształy,
+   – 🎨 Skrzynka wyglądu: 60% szans na postać, którą grasz; duplikat = kryształy,
    – darmowa skrzynka za każdą nową ewolucję postaci (i za start – 1 na powitanie).
    Założony skin widać na bohaterze wszędzie (Bohater, walki, pojedynek – także u przeciwnika). */
 var SKIN_R = ['common', 'rare', 'epic', 'legendary', 'mythic'];
-var SKIN_ODDS = { common: 40, rare: 30, epic: 18, legendary: 9, mythic: 3 }, SKIN_DUP = { common: 40, rare: 80, epic: 200, legendary: 600, mythic: 2000 }, SKIN_PRICE = 1500;
+var SKIN_ODDS = { common: 40, rare: 30, epic: 18, legendary: 9, mythic: 3 }, SKIN_DUP = { common: 40, rare: 80, epic: 200, legendary: 600, mythic: 2000 };
 var SKIN_NAME = { common: 'Zwykły', rare: 'Rzadki', epic: 'Epicki', legendary: 'Legendarny', mythic: 'Mityczny' };
 var SKIN_COL = { common: '#94a3b8', rare: '#3b82f6', epic: '#a855f7', legendary: '#f59e0b', mythic: '#ef4444' };
 var SKIN_LINES = ['cat', 'dog', 'fox', 'rabbit', 'phoenix', 'dragon', 'frog'];   // postacie, które mają narysowane skiny (jeden obrazek na rzadkość)
@@ -17019,43 +16795,11 @@ heroSVG = function (cls = '', pr, h) {
   const line = heroLine(), r = mySkin(line); return r ? skinFig(html, line, heroForm(hero(), pr ?? (hero().pr || 0)), r) : html;
 };
 
-// ---------- 🎨 skrzynka skinów
+// ---------- 🎨 losowanie skina (Skrzynka wyglądu)
 function skinRoll() {
   let x = Math.random() * 100, r = 'common'; for (const k of SKIN_R) { if ((x -= SKIN_ODDS[k]) < 0) { r = k; break; } }
   const lines = SKIN_LINES.filter(l => CHAR_LINES[l]), line = Math.random() < .6 && hasSkins(heroLine()) ? heroLine() : lines[Math.random() * lines.length | 0];
   return { line, r };
-}
-function skinOpen(free) {
-  if (free) { if (itemCount('skincase', 'free') < 1) return; addItem('skincase', 'free', -1); }
-  else if (!spend(SKIN_PRICE, 'skin-case')) return;
-  const w = skinRoll(), dup = skinOwned(w.line, w.r);
-  if (dup) S.wallet.push({ id: 'skindup-' + uid(), n: SKIN_DUP[w.r], why: 'skin-dup', t: Date.now() }); else addItem('skin', skinKey(w.line, w.r), 1);
-  save();
-  // 🎰 animacja: pasek skinów przewija się i zatrzymuje na wygranym
-  const strip = Array.from({ length: 34 }, (_, i) => i === 29 ? w : skinRoll()), f = heroForm();
-  const sp = document.createElement('div'); sp.className = 'cos-ov';
-  sp.innerHTML = `<div class="skin-spin-wrap"><div class="skin-spin-t">🎨 Skrzynka skinów</div><div class="cos-spin"><div class="cos-strip">${strip.map(x => `<div class="cos-tile skin-tile r-${x.r}" style="--rc:${SKIN_COL[x.r]}"><img class="skinpx" src="${skinSrc(x.line, f, x.r)}" alt=""><small>${SKIN_NAME[x.r]}</small></div>`).join('')}</div><i class="cos-mark"></i></div></div>`;
-  document.body.append(sp);
-  const el = sp.querySelector('.cos-strip'), tw = sp.querySelector('.cos-tile')?.offsetWidth || 110;
-  const stop = 29 * (tw + 10) - (sp.querySelector('.cos-spin').offsetWidth / 2 - tw / 2) + (Math.random() * tw * .5 - tw * .25);
-  const anim = typeof cosAnimOn !== 'function' || cosAnimOn(), dur = anim ? 4200 : 300;
-  requestAnimationFrame(() => { el.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; el.style.transform = `translateX(${-stop}px)`; });
-  if (anim && typeof bossSfx === 'function') { let t = 0; const tick = () => { if (t > dur - 600) return; try { bossSfx('tick'); } catch { /* */ } t += 140 + t / 18; setTimeout(tick, 140 + t / 18); }; tick(); }
-  setTimeout(() => { sp.remove(); skinReveal(w, dup); }, dur + 300);
-}
-function skinReveal(w, dup) {
-  const big = w.r === 'legendary' || w.r === 'mythic', name = CHAR_LINES[w.line]?.name || w.line;
-  const ov = document.createElement('div'); ov.className = 'cos-ov rev r-' + w.r; ov.style.setProperty('--rc', SKIN_COL[w.r]);
-  ov.innerHTML = `<div class="cos-rev card r-${w.r}">${big ? '<i class="cos-rays"></i>' : ''}
-    <small class="cos-rar" style="color:${SKIN_COL[w.r]}">${SKIN_NAME[w.r].toUpperCase()} SKIN · ${esc(name)}</small>
-    ${(() => { const L = (['cat', 'dog'].includes(w.line) ? (w.r === 'common' ? [0, w.line === 'cat' ? 1 : 2, 3] : [0, 1, 2, 3]) : [0, 3]).map(f => skinSrc(w.line, f, w.r)); return `<div class="cos-big skin-big" style="grid-template-columns:repeat(${L.length},1fr)">${L.map(src => `<img class="skinpx" src="${src}" alt="">`).join('')}</div>`; })()}
-    <p class="small muted">Nowy wygląd postaci we wszystkich ewolucjach.${dup ? ` Masz już ten skin – <b>+${SKIN_DUP[w.r]} 💎</b>.` : ''}</p>
-    <div class="row nowrap">${dup ? '' : `<button class="primary grow" data-act="skin-eq" data-l="${w.line}" data-r="${w.r}" data-close="1">${w.line === heroLine() ? 'Załóż' : 'OK'}</button>`}<button class="grow" data-act="skin-close">${dup ? 'OK' : 'Później'}</button></div></div>`;
-  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
-  document.body.append(ov);
-  if (typeof bossSfx === 'function') try { bossSfx(big ? 'win' : 'chest'); } catch { /* */ }
-  if (big && typeof confetti === 'function') confetti(w.r === 'mythic' ? 240 : 140);
-  render();
 }
 // 🧹 stare skiny Sowy, Chomika i Stworka wycofane – zwrot 500 💎 za każdy (stałe id, żeby zwrot nie zdublował się na 2 urządzeniach)
 on('start', () => { let n = 0;
@@ -17067,7 +16811,7 @@ function skinGrants() {
   const st = S.stats.skinForms = S.stats.skinForms || {}; let n = 0;
   if (!S.stats.skinWelcome) { S.stats.skinWelcome = 1; n++; }
   const line = heroLine(), f = heroForm(); if ((st[line] ?? f) < f) n += f - st[line]; st[line] = Math.max(st[line] ?? 0, f);
-  if (n) { addItem('skincase', 'free', n, 'skinfree-' + uid()); save(); setTimeout(() => toast(`🎨 +${n} darmowa skrzynka skinów – stuknij, żeby otworzyć`, 4500), 1200); }
+  if (n) { addItem('case', 'look', n, 'skinfree-' + uid()); save(); if (S.log.length > 3) setTimeout(() => celebrate('🎨 Darmowa skrzynka wyglądu', 'Czeka w Sklepie'), 1200); }
 }
 on('start', () => setTimeout(skinGrants, 1500));
 on('review', () => { if (Math.random() < .2) skinGrants(); });
@@ -17076,23 +16820,20 @@ on('review', () => { if (Math.random() < .2) skinGrants(); });
 // bazowy sprite zajmuje tylko część kwadratu – powiększamy go tak, żeby był tej samej wielkości co skiny
 var skinBaseScale = (line, f) => { const b = typeof SPRITE_BOX !== 'undefined' && SPRITE_BOX[line]?.[f]; if (!b) return ''; const k = Math.min(94 / (b[2] - b[0]), 94 / (b[3] - b[1]), 3); return `--bs:${k.toFixed(2)}`; };
 function skinCardHTML() {
-  const line = heroLine(), f = heroForm(), cur = mySkin(line), free = itemCount('skincase', 'free');
-  if (!hasSkins(line)) return `<div class="card skin-card"><h2 style="margin:0">🎨 Skiny – ${esc(CHAR_LINES[line]?.name || '')}</h2><p class="small muted" style="margin:8px 0 0">Ta postać jest nowa – jej skiny dopiero powstają. Skrzynka skinów działa dla pozostałych postaci.</p></div>`;
+  const line = heroLine(), f = heroForm(), cur = mySkin(line), free = itemCount('case', 'look');
+  if (!hasSkins(line)) return `<div class="card skin-card"><h2 style="margin:0">🎨 Skiny – ${esc(CHAR_LINES[line]?.name || '')}</h2><p class="small muted" style="margin:8px 0 0">Ta postać jest nowa – jej skiny dopiero powstają. Skrzynka wyglądu działa dla pozostałych postaci.</p></div>`;
   return `<div class="card skin-card"><div class="row nowrap"><h2 class="grow" style="margin:0">🎨 Skiny – ${esc(CHAR_LINES[line]?.name || '')}</h2></div>
     <p class="small muted" style="margin:6px 0 12px">Każdy skin zmienia wygląd postaci we wszystkich ewolucjach. Widać go w walkach i pojedynkach.</p>
     <div class="skin-grid"><button class="skin-t${cur ? '' : ' on'}" data-act="skin-eq" data-l="${line}" data-r=""><span class="skin-pic base" style="${skinBaseScale(line, f)}">${heroArt(line, f, hero().g === 'm' ? 'm' : 'w')}</span><b>Podstawowy</b></button>
     ${SKIN_R.map(r => { const own = skinOwned(line, r); return `<button class="skin-t r-${r}${cur === r ? ' on' : ''}${own ? '' : ' locked'}" style="--rc:${SKIN_COL[r]}" data-act="${own ? 'skin-eq' : 'skin-lock'}" data-l="${line}" data-r="${r}"><span class="skin-pic"><img class="skinpx" src="${skinSrc(line, f, r)}" alt=""></span><b style="color:${SKIN_COL[r]}">${SKIN_NAME[r]}</b>${own ? '' : '<small>🔒</small>'}</button>`; }).join('')}</div>
-    <div class="skin-case"><div class="grow"><b>🎨 Skrzynka skinów</b><div class="small muted">${SKIN_R.map(r => `<span style="color:${SKIN_COL[r]}">${SKIN_NAME[r]} ${SKIN_ODDS[r]}%</span>`).join(' · ')}<br>60% na postać, którą grasz · duplikat = 💎 · darmowa za każdą ewolucję</div></div></div>
-    <div class="skin-btns">${free ? `<button class="primary" data-act="skin-open" data-free="1">🎁 Otwórz darmową (${free})</button>` : ''}<button class="${free ? '' : 'primary'}" data-act="skin-open">Otwórz za ${SKIN_PRICE} 💎</button></div></div>`;
+    <div class="skin-btns"><button class="primary" data-go="#/case/look${free ? '?free=1' : ''}">${free ? `🎁 Otwórz skrzynkę wyglądu (${free})` : `Skrzynka wyglądu · ${CASES.look.price} 💎`}</button></div></div>`;
 }
 var skRoute0 = ROUTES.hero;
 ROUTES.hero = (...a) => { const v = skRoute0(...a); if (!v?.html || (typeof HERO_TAB !== 'undefined' && HERO_TAB !== 'char')) return v;
   return { ...v, html: v.html.replace('<div class="card"><h2 style="margin-top:0">🎭 Wybierz postać</h2>', skinCardHTML() + '<div class="card"><h2 style="margin-top:0">🎭 Wybierz postać</h2>') }; };
 
 Object.assign(ACTIONS, {
-  'skin-open': el => skinOpen(!!el.dataset.free),
-  'skin-close': () => document.querySelector('.cos-ov')?.remove(),
-  'skin-lock': () => toast('🔒 Ten skin wylosujesz w Skrzynce skinów', 2500),
+  'skin-lock': () => toast('🔒 Ten skin wylosujesz w Skrzynce wyglądu', 2500),
   'skin-eq': el => {
     const line = el.dataset.l, r = sSkin(el.dataset.r), h = hero();
     if (el.dataset.close) document.querySelector('.cos-ov')?.remove();
@@ -17105,137 +16846,39 @@ Object.assign(ACTIONS, {
 
 /* ===== forge.js ===== */
 'use strict';
-/* 🔨 Kuźnia (jak w strategiach): ulepszanie przedmiotu trwa. Każdy przedmiot (broń, hełm, pancerz, talizman) do +10.
-   – Każdy poziom kosztuje 🪙 i czas (+1: 5 min … +10: 24 h). Na start 1 stanowisko, drugie do odblokowania.
-   – Nauka przyspiesza kowala: dobra odpowiedź −1 min, wyklute jajko −30 min, materiał z duplikatu −1 h.
-   – Progi +5 i +10 wymagają dodatkowo zadania (jajka / bossowie / powtórki).
-   – Gotowe ulepszenie odbierasz w Kuźni; znaczek przy zakładce „Kowal” i powiadomienie, gdy coś czeka. */
-var FORGE_T = [0, 5, 15, 30, 60, 120, 240, 480, 720, 1080, 1440].map(m => m * 60000);
+/* 🔨 Kuźnia: płacisz 💎 i od razu masz ulepszenie (+1 … +10). Bez czekania, cegieł i zadań.
+   Każdy przedmiot (broń, hełm, pancerz, talizman) ulepszasz osobno; im rzadszy, tym drożej. */
 var FORGE_BASE = { common: 40, rare: 70, epic: 110, legendary: 160, mythic: 220 };
-var FORGE_SLOT2 = 1500, FORGE_CUT = { rev: 60000, egg: 30 * 60000, mat: 60 * 60000 };
-var FORGE_TASKS = {
-  egg: { n: [3, 5], txt: n => `Wykluj ${n} ${plural(n, 'jajko', 'jajka', 'jajek')}`, now: () => (typeof eggs === 'function' ? eggs() : []).filter(x => x.ok).length },
-  boss: { n: [2, 5], txt: n => `Pokonaj ${n} ${plural(n, 'bossa', 'bossów', 'bossów')}`, now: () => S.stats.bossWins || 0 },
-  rev: { n: [100, 300], txt: n => `Zrób ${n} dobrych odpowiedzi`, now: () => S.stats.forgeRev || 0 },
-};
 var forgeCost = (id, to) => Math.round((FORGE_BASE[GEAR[id]?.r] || 60) * to);
-var forgeJobs = (h = hero()) => (h.forgeJob = Array.isArray(h.forgeJob) ? h.forgeJob.filter(j => GEAR[j?.id]) : []);
-var forgeSlots = (h = hero()) => h.forgeSlots === 2 ? 2 : 1;
-var forgeEnd = j => j.start + FORGE_T[j.to] - (j.cut || 0);
-var forgeTaskLeft = j => { if (!j.task || j.task.done) return 0; const T = FORGE_TASKS[j.task.k]; return T ? Math.max(0, j.task.n - (T.now() - j.task.base)) : 0; };
-var forgeDone = j => Date.now() >= forgeEnd(j) && !forgeTaskLeft(j);
-var forgeReadyN = () => forgeJobs().filter(forgeDone).length;
-// 🧱 materiały (cegły): z duplikatów w skrzyniach – kolor = rzadkość przedmiotu; specjalne z długich jajek i rzadkich stworków
-var MATS = {
-  common: { img: 'gray', n: 'Kamienna cegła', cut: 30, d: '−30 min' }, rare: { img: 'blue', n: 'Szafirowa cegła', cut: 60, d: '−1 h' },
-  epic: { img: 'purple', n: 'Ametystowa cegła', cut: 120, d: '−2 h' }, legendary: { img: 'gold', n: 'Złota cegła', cut: 240, d: '−4 h' },
-  mythic: { img: 'red', n: 'Ognista cegła', cut: 480, d: '−8 h' }, ice: { img: 'ice', n: 'Lodowa cegła', half: 1, d: '−50% pozostałego czasu' },
-  green: { img: 'green', n: 'Szmaragdowa cegła', task: 1, d: 'zalicza zadanie z +5/+10' }, void: { img: 'void', n: 'Cegła otchłani', now: 1, d: 'kończy ulepszenie od razu' },
-};
-var matImg = (k, cls = 'mat-ic') => `<img class="${cls}" src="assets/mat8/${MATS[k].img}.webp" alt="">`;
-var matCount = (k = null) => k ? itemCount('forgemat', k) + (k === 'rare' ? itemCount('forgemat', 'mat') : 0) : Object.keys(MATS).reduce((a, x) => a + matCount(x), 0);
-function matUse(j, k) {
-  const M = MATS[k], h = hero(); if (!M || matCount(k) < 1) return false;
-  const left = forgeEnd(j) - Date.now();
-  if (M.task) { if (!j.task || j.task.done) return toast('To ulepszenie nie ma zadania'), false; j.task.done = 1; }
-  else if (left <= 0) return toast('Czas już minął – odbierz ulepszenie'), false;
-  else j.cut = Math.min(FORGE_T[j.to], (j.cut || 0) + (M.now ? left : M.half ? left / 2 : M.cut * 60000));
-  addItem('forgemat', k === 'rare' && itemCount('forgemat', 'mat') > 0 ? 'mat' : k, -1); h.mod = Date.now(); save(); toast(`${M.n}: ${M.d}`); return true;
-}
-var fDur = ms => { const m = Math.round(ms / 60000); return (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`).replace(/ /g, '\u00a0'); };
-var fClock = ms => { if (ms <= 0) return 'gotowe'; const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h} h ${m} min` : m ? `${m} min ${String(x).padStart(2, '0')} s` : `${x} s`; };
-
-function forgeStart(id) {
-  const h = hero(), g = GEAR[id], f = h.forge[id] || 0, to = f + 1, J = forgeJobs(h);
-  if (!g || !ownsGear(id) || to > FORGE_MAX) return;
-  if (J.some(j => j.id === id)) return toast('Ten przedmiot już jest w kuźni');
-  if (J.length >= forgeSlots(h)) return toast(forgeSlots(h) < 2 ? `Kuźnia zajęta – odblokuj 2. stanowisko (${FORGE_SLOT2} 🪙)` : 'Oba stanowiska są zajęte');
-  if (!spend(forgeCost(id, to), 'forge')) return;
-  const j = { id, to, start: Date.now(), cut: 0 };
-  if (to === 5 || to === 10) { const ks = Object.keys(FORGE_TASKS), k = ks[Math.random() * ks.length | 0], T = FORGE_TASKS[k]; j.task = { k, n: T.n[to === 5 ? 0 : 1], base: T.now() }; }
-  J.push(j); h.mod = Date.now(); save();
-  toast(`🔨 Kowal zaczął: ${g.name} → +${to} (${fDur(FORGE_T[to])})${j.task ? ' · zadanie: ' + FORGE_TASKS[j.task.k].txt(j.task.n) : ''}`, 3500); render();
-}
-// ⏩ skrócenie czasu najstarszego niegotowego ulepszenia
-function forgeCut(ms, why) {
-  const h = hero(), j = forgeJobs(h).filter(x => Date.now() < forgeEnd(x)).sort((a, b) => a.start - b.start)[0]; if (!j) return false;
-  j.cut = Math.min(FORGE_T[j.to], (j.cut || 0) + ms); h.mod = Date.now(); save(); return true;
-}
-function forgeCollect(id) {
-  const h = hero(), J = forgeJobs(h), j = J.find(x => x.id === id); if (!j || !forgeDone(j)) return;
-  h.forge[id] = Math.max(h.forge[id] || 0, j.to); h.forgeJob = J.filter(x => x !== j); h.mod = Date.now(); save();
-  if (typeof celebrate === 'function') celebrate(`🔨 ${GEAR[id].name} +${j.to}!`, FORGE_BONUS[GEAR[id].slot](1) + ' za każdy poziom'); render();
-}
 var FORGE_BONUS = { w: n => `⚔️ +${6 * n}% ataku`, h: n => `❤️ +${5 * n} HP`, a: n => `🛡️ +${n}% obrony i +${3 * n} ❤️`, c: n => `🎯 +${n}% krytyka` };
-
-// ---------- widok w zakładce „Kowal”
+// v411: rozpoczęte wcześniej ulepszenia kończą się od razu, a za 2. stanowisko wraca 1500 💎 (stałe id – bez dubli przy synchronizacji)
+function forgeSettle() {
+  const h = S.hero; if (!h || !(h.forgeJob?.length || h.forgeSlots === 2)) return;
+  h.forge = h.forge || {}; const done = (Array.isArray(h.forgeJob) ? h.forgeJob : []).filter(j => GEAR[j?.id] && j.to >= 1 && j.to <= FORGE_MAX);
+  for (const j of done) h.forge[j.id] = Math.max(h.forge[j.id] || 0, j.to);
+  if (h.forgeSlots === 2 && !S.wallet.some(w => w.id === 'forge-slot-refund')) S.wallet.push({ id: 'forge-slot-refund', n: 1500, why: 'refund', t: Date.now() });
+  h.forgeJob = []; h.forgeSlots = 1; h.mod = Date.now(); save();
+}
+on('start', forgeSettle);
+function forgeUp(id) {
+  const h = hero(), g = GEAR[id], to = (h.forge[id] || 0) + 1; if (!g || !ownsGear(id) || to > FORGE_MAX) return;
+  if (!spend(forgeCost(id, to), 'forge')) return;
+  h.forge[id] = to; h.mod = Date.now(); save(); FORGE_FX = id; render(); FORGE_FX = '';
+  try { bossSfx('chest'); } catch { /* bez dźwięku */ } if (to === FORGE_MAX) confetti(120);
+}
+var FORGE_FX = '';
 function forgeHTML() {
-  const h = hero(), J = forgeJobs(h), slots = forgeSlots(h), now = Date.now(), mats = matCount(), myMats = Object.keys(MATS).filter(k => matCount(k) > 0);
-  const own = Object.keys(GEAR).filter(id => ownsGear(id)).sort((a, b) => (h.eq[GEAR[b].slot] === b) - (h.eq[GEAR[a].slot] === a) || (h.forge[b] || 0) - (h.forge[a] || 0));
-  const jobHTML = j => { const g = GEAR[j.id], end = forgeEnd(j), dur = FORGE_T[j.to], left = Math.max(0, end - now), tl = forgeTaskLeft(j), T = j.task && FORGE_TASKS[j.task.k], ready = !left && !tl;
-    return `<div class="fj${ready ? ' ready' : ''}" style="--rc:${RARITY[g.r].color}"><div class="fj-bench${left ? ' working' : ''}"><img class="fb-table" src="assets/forge8/tabletop.webp" alt=""><span class="fb-item">${gearImg(j.id)}</span><img class="fb-anvil" src="assets/forge8/anvil.webp" alt=""></div>
-      <div class="fj-top"><div class="grow"><b>${esc(g.name)} → Lv ${j.to}</b>
-      <small class="fj-left" data-fend="${end}">${left ? 'zostało ' + fClock(left) : 'czas minął ✓'}</small></div></div>
-      <div class="pbar"><i style="width:${(100 * Math.min(1, 1 - left / dur)).toFixed(1)}%"></i></div>
-      ${T ? `<div class="fj-task${tl ? '' : ' ok'}">${tl ? '📋' : '✅'} ${T.txt(j.task.n)}${tl ? ` – zostało ${tl}` : ''}</div>` : ''}
-      <div class="fj-btns">${ready ? `<button class="primary" data-act="forge-take" data-id="${j.id}">🎁 Odbierz Lv ${j.to}</button>`
-        : myMats.filter(k => MATS[k].task ? tl : left).map(k => `<button class="mat-btn" data-act="forge-mat" data-id="${j.id}" data-k="${k}">${matImg(k)}<span><b>${MATS[k].d}</b><small>${MATS[k].n} · masz ${matCount(k)}</small></span></button>`).join('')}</div></div>`; };
-  const slotsHTML = [0, 1].map(i => i < slots ? (J[i] ? jobHTML(J[i]) : '<div class="fj empty"><div class="fj-bench"><img class="fb-table" src="assets/forge8/tabletop.webp" alt=""></div><b>Wolne stanowisko</b><small>Wybierz przedmiot niżej i stuknij „Ulepsz”.</small></div>')
-    : `<div class="fj empty locked"><b>🔒 2. stanowisko</b><small>Dwa ulepszenia naraz.</small><button class="sm" data-act="forge-slot">Odblokuj · ${FORGE_SLOT2} 🪙</button></div>`).join('');
-  const rows = own.map(id => { const g = GEAR[id], f = h.forge[id] || 0, to = f + 1, busy = J.some(j => j.id === id), on = h.eq[g.slot] === id;
-    return `<div class="fi" style="--rc:${RARITY[g.r].color}"><div class="fi-top">${gearImg(id)}<div class="grow"><b>${esc(g.name)}${f ? ` · Lv ${f}` : ''}${on ? ' <small class="fi-on">założone</small>' : ''}</b>
-      <small>${f >= FORGE_MAX ? '🏆 maksymalny poziom' : `+${to}: ${FORGE_BONUS[g.slot](to)} łącznie · ⏳ ${fDur(FORGE_T[to])}${to === 5 || to === 10 ? ' · 📋 + zadanie' : ''}`}</small></div></div>
-      ${f >= FORGE_MAX ? '' : busy ? '<span class="fi-busy">w kuźni</span>' : `<button class="primary" data-act="forge-go" data-id="${id}">Ulepsz do Lv ${to} · ${forgeCost(id, to)} 🪙</button>`}</div>`; }).join('');
-  return `<div class="forge2"><div class="row nowrap"><b class="grow">🔨 Kuźnia</b><span class="fmat">${matImg('rare')} ${mats}</span></div>
-    <p class="small muted" style="margin:6px 0 12px">Ulepszenie trwa – kowal pracuje, a Ty się uczysz. <b>Każda dobra odpowiedź −1 min</b>, wyklute jajko −30 min. Poziomy +5 i +10 wymagają też zadania. Maksimum +${FORGE_MAX}.</p>
-    <details class="mat-info"><summary>${matImg('legendary')} Co dają cegły (materiały)?</summary><div class="mat-list">${Object.entries(MATS).map(([k, M]) => `<div>${matImg(k)}<span><b>${M.n}: ${M.d}</b><small>${k === 'ice' ? 'z jajka 90 min' : k === 'void' ? 'z jajka 2 h' : k === 'green' ? 'gdy wykluje się legendarny lub mityczny stworek' : `z duplikatu przedmiotu (${RARITY[k].name.toLowerCase()}) ze skrzyni`} · masz ${matCount(k)}</small></span></div>`).join('')}</div></details>
-    <div class="fj-slots">${slotsHTML}</div>
-    ${own.length ? `<h3 style="margin:18px 0 10px">Twoje przedmioty</h3><div class="fi-list">${rows}</div>` : '<p class="small muted">Nie masz jeszcze przedmiotów – kup u kowala niżej albo zdobądź w skrzyniach z bossów.</p>'}</div>`;
+  forgeSettle(); const h = hero(), bal = coins(), on = id => h.eq[GEAR[id].slot] === id;
+  const own = Object.keys(GEAR).filter(id => ownsGear(id)).sort((a, b) => on(b) - on(a) || (h.forge[b] || 0) - (h.forge[a] || 0));
+  const rows = own.map(id => { const x = GEAR[id], f = h.forge[id] || 0, to = f + 1, c = forgeCost(id, to);
+    return `<div class="fi${FORGE_FX === id ? ' fi-up' : ''}" style="--rc:${RARITY[x.r].color}"><div class="fi-top">${gearImg(id)}<div class="grow"><b>${esc(x.name)}${f ? ` +${f}` : ''}${on(id) ? ' <small class="fi-on">założone</small>' : ''}</b>
+      <small>${f ? 'Teraz: ' + FORGE_BONUS[x.slot](f) : 'Bez ulepszeń'}${f < FORGE_MAX ? `<br>Po ulepszeniu: ${FORGE_BONUS[x.slot](to)}` : ''}</small></div></div>
+      ${f >= FORGE_MAX ? '<span class="fi-busy">🏆 maksimum</span>' : `<button class="${bal >= c ? 'primary' : ''}" data-act="forge-go" data-id="${id}">Ulepsz do +${to} · ${c} 💎</button>`}</div>`; }).join('');
+  return `<div class="forge2"><b>🔨 Kuźnia</b><p class="small muted" style="margin:6px 0 12px">Płacisz 💎 i od razu masz ulepszenie. Maksimum +${FORGE_MAX}.</p>
+    ${own.length ? `<div class="fi-list">${rows}</div>` : '<p class="small muted">Nie masz jeszcze przedmiotów – zdobądź je w walkach z bossami albo w Skrzyni z bronią.</p>'}</div>`;
 }
-
-Object.assign(ACTIONS, {
-  'forge-go': el => forgeStart(el.dataset.id),
-  'forge-take': el => forgeCollect(el.dataset.id),
-  'forge-mat': el => { const j = forgeJobs().find(x => x.id === el.dataset.id); if (j && matUse(j, el.dataset.k)) render(); },
-  'forge-slot': () => { const h = hero(); if (forgeSlots(h) >= 2) return; if (!confirm(`Odblokować 2. stanowisko w kuźni za ${FORGE_SLOT2} 🪙?`)) return; if (!spend(FORGE_SLOT2, 'forge-slot')) return; h.forgeSlots = 2; h.mod = Date.now(); save(); toast('🔨 Drugie stanowisko gotowe!'); render(); },
-  'hero-forge': () => { HERO_TAB = 'shop'; render(); },
-});
-// ⏩ nauka przyspiesza kowala
-on('review', (c, g) => { if (g < 3) return; S.stats.forgeRev = (S.stats.forgeRev || 0) + 1; forgeCut(FORGE_CUT.rev); });
-var forgeEgg0 = eggFinish;
-eggFinish = function (E, ok, why) { const r = forgeEgg0(E, ok, why);
-  if (ok) { const rec = eggs().find(x => x.id === E.id), got = [];
-    if (E.min >= 120) got.push('void'); else if (E.min >= 90) got.push('ice');
-    if (rec?.cr && ['legendary', 'mythic'].includes(rec.cr.r)) got.push('green');
-    for (const k of got) addItem('forgemat', k, 1, `eggmat-${k}-${E.id}`);
-    if (got.length) setTimeout(() => toast(`Kuźnia: +${got.map(k => MATS[k].n).join(', ')}`, 4000), 4200); } if (ok && forgeCut(FORGE_CUT.egg)) setTimeout(() => toast('🔨 Jajko przyspieszyło kowala o 30 min', 3000), 3000); return r; };
-// ⏱️ licznik na żywo + powiadomienie, gdy ulepszenie jest gotowe
-setInterval(() => {
-  for (const el of document.querySelectorAll('[data-fend]')) { const left = +el.dataset.fend - Date.now(); el.textContent = left > 0 ? 'zostało ' + fClock(left) : 'czas minął ✓'; }
-  const h = S?.hero; if (!h) return; const ready = forgeJobs(h).filter(forgeDone);
-  for (const j of ready) if (!j.told) { j.told = 1; toast(`🔨 Gotowe: ${GEAR[j.id].name} +${j.to} – odbierz w Kuźni (Bohater → Kowal)`, 5000); if (parseRoute().parts[0] === 'hero') render(); }
-}, 1000);
-
-// ⚔️ Skrzynia z bronią (🪙 złoto): losuje przedmiot do ekwipunku – duplikat = cegła do kuźni
-var WCASE = { price: 2000, odds: { common: 42, rare: 33, epic: 18, legendary: 6, mythic: 1 } };
-function weaponCaseOpen() {
-  if (!spend(WCASE.price, 'weapon-case')) return;
-  const roll = () => { const r = rollTier(WCASE.odds), pool = Object.keys(GEAR).filter(id => GEAR[id].r === r); return { k: 'gear', id: pool[Math.random() * pool.length | 0], r }; };
-  const win = roll(); grantLoot(win, 'wcase-' + uid()); save();
-  const strip = Array.from({ length: 34 }, (_, i) => i === 29 ? win : roll()), sp = document.createElement('div'); sp.className = 'cos-ov';
-  sp.innerHTML = `<div class="skin-spin-wrap"><div class="skin-spin-t">⚔️ Skrzynia z bronią</div><div class="cos-spin"><div class="cos-strip">${strip.map(x => `<div class="cos-tile r-${x.r}" style="--rc:${RARITY[x.r].color}">${gearImg(x.id)}<small>${esc(GEAR[x.id].name)}</small></div>`).join('')}</div><i class="cos-mark"></i></div></div>`;
-  document.body.append(sp);
-  const el = sp.querySelector('.cos-strip'), tw = sp.querySelector('.cos-tile')?.offsetWidth || 110, stop = 29 * (tw + 10) - (sp.querySelector('.cos-spin').offsetWidth / 2 - tw / 2);
-  requestAnimationFrame(() => { el.style.transition = 'transform 4000ms cubic-bezier(.12,.75,.12,1)'; el.style.transform = `translateX(${-stop}px)`; });
-  setTimeout(() => { sp.remove(); const g = GEAR[win.id]; celebrate(`⚔️ ${g.name}!`, `${RARITY[win.r].name}${win.dup ? ` · duplikat → ${win.matK && MATS[win.matK] ? MATS[win.matK].n : 'cegła'} do kuźni` : ' · w ekwipunku'}`); if (['legendary', 'mythic'].includes(win.r)) confetti(200); render(); }, 4300);
-}
-ACTIONS['weapon-case'] = () => weaponCaseOpen();
-var weaponCaseHTML = () => `<div class="card row nowrap wcase"><img class="crate-img" src="assets/crates/bc_fire.webp" alt=""><div class="grow"><b>Skrzynia z bronią</b><small class="muted">${Object.entries(WCASE.odds).map(([r, p]) => `<span style="color:${RARITY[r].color}">${RARITY[r].name} ${p}%</span>`).join(' · ')}<br>Duplikat = cegła do kuźni</small></div><button class="primary" data-act="weapon-case">${WCASE.price} 🪙</button></div>`;
-
-// ⬆️ żetony ulepszeń na górze Kuźni; skrzynia z bronią otwiera się w sklepowej ruletce (z pełnymi szansami)
-var forgeHTML0 = forgeHTML;
-forgeHTML = function () { return (typeof upTokHTML === 'function' ? upTokHTML(true) : '') + forgeHTML0(); };
-ACTIONS['weapon-case'] = () => { if (typeof CASES !== 'undefined' && CASES.weapon) { SPIN = null; go('#/case/weapon'); } else weaponCaseOpen(); };
+Object.assign(ACTIONS, { 'forge-go': el => forgeUp(el.dataset.id), 'hero-forge': () => { HERO_TAB = 'shop'; HERO_SUB = 'forge'; render(); } });
+on('review', (c, g) => { if (g >= 3) S.stats.forgeRev = (S.stats.forgeRev || 0) + 1; });
 ;
 
 /* ===== emo8.js ===== */
@@ -17651,7 +17294,7 @@ var WL_PAGES = [
     <ol class="wl-pts"><li><b>Dodaj talię:</b> ➕ i wpisz fiszki albo wklej je z Quizleta / Anki.</li>
       <li><b>Ucz się:</b> „Fiszki” – odkrywasz odpowiedź i oceniasz, albo <b>„Wpisz”</b> – piszesz odpowiedź (lepiej zapamiętujesz i dostajesz więcej 💎).</li>
       <li><b>Oceniaj szczerze</b> – wtedy powtórki wypadają we właściwym momencie.</li></ol>`,
-    more: `<p><b>Skąd 💎?</b> Najwięcej za udowodnioną wiedzę: wpisana dobra odpowiedź = 1 💎, 🔥 10 dobrze z rzędu = +5 💎, ukończony zestaw (wpisywanie ×2), testy ABCD i pisemne, karta zapamiętana na 3 tygodnie = +3 💎. Przeklikiwanie bez myślenia nie daje prawie nic.</p>
+    more: `<p><b>Skąd 💎?</b> Najwięcej za udowodnioną wiedzę: wpisana dobra odpowiedź = 1 💎, ukończony zestaw (wpisywanie ×2), testy ABCD i pisemne. Przeklikiwanie bez myślenia nie daje prawie nic.</p>
       <p><b>Przygoda:</b> bossowie, wieża i pojedynki 1 na 1 pytają z Twoich fiszek – im lepiej umiesz, tym mocniej bijesz.</p>
       <p><b>📱 Na telefonie:</b> dodaj aplikację do ekranu początkowego (Safari → Udostępnij → „Do ekranu początkowego”). Działa wtedy jak zwykła aplikacja, także bez internetu.</p>` },
   { ic: '☁️', t: 'Warto założyć konto', body: () => `
@@ -17691,18 +17334,15 @@ function closeWelcome() {
   S.stats.welcomed = Date.now(); save();
   const acc = WL?.acc; WL = null;
   if (acc && !(typeof SB_USER !== 'undefined' && SB_USER)) { go(typeof appMode === 'function' && appMode() !== 'full' ? '#/more' : '#/me'); setTimeout(() => document.querySelector('#acc-email, .acc-card, [data-act="acc-login"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400); }
-  else if (typeof maybeShowDaily === 'function') setTimeout(maybeShowDaily, 900);
 }
 on('start', () => {
   if (S.stats.welcomed) return;
   // dotychczasowi użytkownicy znają aplikację – nie zaczepiamy ich (instrukcja jest w Ustawieniach)
   if (S.log.length > 30 || (S.settings.lastSync && S.cards.length)) { S.stats.welcomed = 1; return save(); }
-  setTimeout(() => { if (!S.stats.welcomed) { document.querySelector('.dr-overlay')?.remove(); showWelcome(0); } }, 300);
+  setTimeout(() => { if (!S.stats.welcomed) { showWelcome(0); } }, 300);
 });
 // dotychczasowi użytkownicy: raz pokazujemy sam wybór trybu (to ważne – zmienia całą aplikację)
-on('start', () => { if (S.stats.welcomed && !S.stats.modeChosen) setTimeout(() => { if (!welcomeOpen()) { document.querySelector('.dr-overlay')?.remove(); showWelcome(wlReqIdx(), true); } }, 900); });
-// nagroda dnia nie przykrywa instrukcji
-if (typeof maybeShowDaily === 'function') { const wlDaily0 = maybeShowDaily; maybeShowDaily = (...a) => welcomeOpen() || !S?.stats?.welcomed ? undefined : wlDaily0(...a); }
+on('start', () => { if (S.stats.welcomed && !S.stats.modeChosen) setTimeout(() => { if (!welcomeOpen()) { showWelcome(wlReqIdx(), true); } }, 900); });
 document.addEventListener('change', e => {
   const k = e.target.dataset?.wl; if (!k) return;
   if (k === 'consent') { if (e.target.checked) { S.stats.consentVer = POLICY_VERSION; S.stats.consentAt = Date.now(); } else { delete S.stats.consentVer; delete S.stats.consentAt; } }

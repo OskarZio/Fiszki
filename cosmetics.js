@@ -1,7 +1,7 @@
 'use strict';
 /* 👑 Prestiż: rzeczy, które WIDAĆ przy Tobie wszędzie (ranking, czat, klasa, pojedynek) – nie leżą w albumie.
    Rodzaje: ramki awatara, tytuły, efekty nicku, efekty pojedynku (wejście i wygrana),
-   dymki czatu i reakcje premium. Zdobywasz je ze Skrzynki prestiżu (rzadkości: zwykły → mityczny) albo tylko za wyczyn
+   dymki czatu i reakcje premium. Zdobywasz je ze Skrzynki wyglądu (rzadkości: zwykły → mityczny) albo tylko za wyczyn
    (tytuły i ramki osiągnięć – nie do wylosowania). Legendarny / mityczny drop = ogłoszenie dla wszystkich, a kto pierwszy
    w aplikacji go zdobędzie – dostaje na zawsze tytuł ✦ Odkrywca. Animacje wyłączysz w Wyglądzie („Animacje prestiżu”).
    Założone rzeczy idą w profilu (stats.cos) – inni widzą tylko identyfikatory z katalogu (sCos), nic więcej. */
@@ -102,7 +102,6 @@ on('start', () => {
 });
 const COS_BY = Object.fromEntries(COS.map(c => [c.id, c]));
 const cosById = id => COS_BY[id] || null;
-const COS_CASE_PRICE = 400;
 const cosOwned = id => { const c = cosById(id); if (!c) return false; return c.feat ? cosFeatDone(c) || hasItem('cos', id) : hasItem('cos', id); };
 const cosFeatDone = c => { if (!c.feat) return false; if (c.feat.special) return (S.profile.disc || []).length > 0; const [a, b] = c.feat.p(); return a >= b; };
 // 🔒 cudze profile: tylko identyfikatory z katalogu, każdy w swoim slocie
@@ -142,48 +141,13 @@ heroSVG = function (cls = '', pr, h) {
   return html.replace('<div class="hero-fig ', `<div${cosFigAttr(c)} class="hero-fig${cosFigCls(c)} `);
 };
 
-// ---------- 💠 Skrzynka prestiżu
+// ---------- losowanie prestiżu (Skrzynka wyglądu)
 function cosRoll() {
   const pool = COS.filter(c => !c.feat), tot = Object.values(COS_R).reduce((a, r) => a + r.w, 0);
   let x = Math.random() * tot, rar = 'common';
   for (const [k, r] of Object.entries(COS_R)) { if ((x -= r.w) < 0) { rar = k; break; } }
   const list = pool.filter(c => c.r === rar); return list[Math.random() * list.length | 0];
 }
-let COS_OPEN = null;
-function cosOpenCase() {
-  if (COS_OPEN) return;
-  if (!spend(COS_CASE_PRICE, 'cos-case')) return;
-  const win = cosRoll(), strip = Array.from({ length: 34 }, (_, i) => i === 29 ? win : cosRoll());
-  const dup = hasItem('cos', win.id);
-  if (dup) S.wallet.push({ id: 'cosdup-' + uid(), n: COS_R[win.r].dup, why: 'cos-dup', t: Date.now() }); else addItem('cos', win.id, 1);
-  S.stats.cosCases = (S.stats.cosCases || 0) + 1; save();
-  COS_OPEN = { win, dup };
-  const ov = document.createElement('div'); ov.className = 'cos-ov';
-  ov.innerHTML = `<div class="cos-spin"><div class="cos-strip">${strip.map(c => `<div class="cos-tile r-${c.r}" style="--rc:${COS_R[c.r].c}">${cosIconHTML(c)}<small>${esc(c.n)}</small></div>`).join('')}</div><i class="cos-mark"></i></div>`;
-  document.body.append(ov);
-  const el = ov.querySelector('.cos-strip'), w = ov.querySelector('.cos-tile')?.offsetWidth || 110;
-  const stop = 29 * (w + 10) - (ov.querySelector('.cos-spin').offsetWidth / 2 - w / 2) + (Math.random() * w * .5 - w * .25);
-  const dur = cosAnimOn() ? 4200 : 300;
-  requestAnimationFrame(() => { el.style.transition = `transform ${dur}ms cubic-bezier(.12,.75,.12,1)`; el.style.transform = `translateX(${-stop}px)`; });
-  if (typeof bossSfx === 'function' && cosAnimOn()) { let t = 0; const tick = () => { if (t > dur - 600) return; try { bossSfx('tick'); } catch { /* */ } t += 140 + t / 18; setTimeout(tick, 140 + t / 18); }; tick(); }
-  setTimeout(() => cosReveal(ov), dur + 250);
-}
-function cosReveal(ov) {
-  const { win, dup } = COS_OPEN, R = COS_R[win.r], big = win.r === 'legendary' || win.r === 'mythic';
-  ov.classList.add('rev', 'r-' + win.r); ov.style.setProperty('--rc', R.c);
-  ov.innerHTML = `<div class="cos-rev card r-${win.r}">${big ? '<i class="cos-rays"></i>' : ''}
-    <small class="cos-rar" style="color:${R.c}">${R.n.toUpperCase()} · ${COS_T1[win.t]}</small>
-    <div class="cos-big">${cosPreviewHTML(win, 96)}</div><h2>${esc(win.n)}</h2>
-    ${dup ? `<p class="small muted">Masz już ten przedmiot – zamieniony na <b>+${R.dup} 💎</b></p>` : `<p class="small muted">${big ? (S.settings.showGlobal ? '🔥 Wow! To prawdziwa rzadkość – wszyscy zobaczą ogłoszenie.' : '🔥 Wow! To prawdziwa rzadkość!') : 'Nowy przedmiot w Prestiżu.'}</p>`}
-    <div class="row nowrap">${dup ? '' : `<button class="primary grow" data-act="cos-equip" data-id="${win.id}" data-close="1">Załóż</button>`}<button class="grow" data-act="cos-close">${dup ? 'OK' : 'Później'}</button></div>
-    ${big && !dup && !S.settings.showGlobal ? `<button class="block cos-ann" data-act="cos-announce" data-id="${win.id}">📣 Ogłoś wszystkim (i sprawdź, czy jesteś pierwszy ✦)</button><p class="small muted" style="margin:4px 0 0">Wszyscy zalogowani zobaczą Twój nick i ten przedmiot.</p>` : ''}
-    <button class="ghost block" data-act="cos-again">Jeszcze raz (${COS_CASE_PRICE} 💎)</button></div>`;
-  if (typeof bossSfx === 'function') try { bossSfx(big ? 'win' : 'chest'); } catch { /* */ }
-  if (big && typeof confetti === 'function') confetti(win.r === 'mythic' ? 260 : 160);
-  if (big && !dup && S.settings.showGlobal) cosAnnounce(win);
-  COS_OPEN = null; render();
-}
-
 // ---------- 📣 ogłoszenia i ✦ Odkrywca (Supabase: cos_drops, cos_firsts)
 let COS_FEED = [], cosFeedAt = 0;
 async function cosAnnounce(item) {
@@ -282,7 +246,7 @@ function cosSlotHTML(c) {
     <div class="cos-prev">${cosPreviewHTML(c, 54)}</div>
     <b>${esc(c.n)}</b><small class="cos-rar" style="color:${R.c}">${R.n}${c.feat ? ' · 🏅 za wyczyn' : ''}</small>
     ${c.feat && !own ? `<small class="muted">${esc(c.feat.d)}${prog ? ` (${Math.min(prog[0], prog[1])}/${prog[1]})` : ''}</small>${prog ? progress(prog[0] / prog[1], true) : ''}` : ''}
-    ${own ? `<div class="row nowrap cos-btns">${c.t === 'react' ? '<small class="muted grow">wysyłasz na czacie 😀</small>' : `<button class="sm grow${on ? '' : ' primary'}" data-act="cos-equip" data-id="${c.id}">${on ? 'Zdejmij' : 'Załóż'}</button>`}<button class="sm${sc ? ' primary' : ''}" data-act="cos-show" data-id="${c.id}" title="Gablota na profilu">${sc ? '★' : '☆'}</button></div>` : c.feat ? '' : '<small class="muted">🔒 ze Skrzynki prestiżu</small>'}
+    ${own ? `<div class="row nowrap cos-btns">${c.t === 'react' ? '<small class="muted grow">wysyłasz na czacie 😀</small>' : `<button class="sm grow${on ? '' : ' primary'}" data-act="cos-equip" data-id="${c.id}">${on ? 'Zdejmij' : 'Załóż'}</button>`}<button class="sm${sc ? ' primary' : ''}" data-act="cos-show" data-id="${c.id}" title="Gablota na profilu">${sc ? '★' : '☆'}</button></div>` : c.feat ? '' : '<small class="muted">🔒 ze Skrzynki wyglądu</small>'}
   </div>`;
 }
 ROUTES.cos = () => {
@@ -292,10 +256,7 @@ ROUTES.cos = () => {
   <div class="card cos-me center"><div class="cos-me-av">${avatarHTML(S.profile, 72)}</div><div class="cos-me-nick">${nickHTML(S.profile.nick || 'Ty', S.profile.cos)}</div>
     <div class="row nowrap" style="justify-content:center;gap:16px;margin-top:10px">${heroSVG('sm')}<div class="msg me${c?.bubble ? ' bb-' + c.bubble : ''} cos-bprev"><div class="msg-t">Tak widzą mnie inni ✨</div></div></div>
     <p class="small muted" style="margin:10px 0 0">Masz ${ownN}/${COS.length} przedmiotów · ramkę, nick i tytuł widać w rankingu, czacie, klasie i pojedynkach</p></div>
-  <div class="card cos-case-card"><div class="row nowrap"><div class="cos-case-ic">${crateImg('prest', 'cos-crate')}</div><div class="grow"><b>Skrzynka prestiżu</b><div class="small muted">Ramki, tytuły, nicki, efekty, dymki, reakcje.
-    ${Object.entries(COS_R).map(([k, r]) => `<span style="color:${r.c};font-weight:700">${r.n} ${((r.w / Object.values(COS_R).reduce((a, x) => a + x.w, 0)) * 100).toFixed(r.w < 2 ? 1 : 0)}%</span>`).join(' · ')}</div></div></div>
-    <button class="primary block cos-buy" data-act="cos-open">Otwórz – ${COS_CASE_PRICE} 💎</button>
-    <p class="small muted" style="margin:8px 0 0">Duplikat = kryształy (do ${COS_R.mythic.dup} 💎). Legendarny i mityczny drop możesz ogłosić wszystkim (automatycznie, jeśli jesteś w publicznym rankingu), a kto pierwszy w aplikacji go zdobędzie – dostaje tytuł ✦ Odkrywca.</p></div>
+  <div class="card row nowrap"><div class="cos-case-ic">${crateImg('look', 'cos-crate')}</div><div class="grow"><b>Skrzynka wyglądu</b><div class="small muted">Stąd losujesz prestiż, skiny i postacie.</div></div><button class="primary" data-go="#/case/look${itemCount('case', 'look') > 0 ? '?free=1' : ''}">${itemCount('case', 'look') > 0 ? '🎁 Otwórz' : CASES.look.price + ' 💎'}</button></div>
   ${COS_FEED.length ? `<div class="card"><h3 style="margin-top:0">🔥 Ostatnie rzadkie dropy</h3>${cosFeedHTML(6)}</div>` : ''}
   <div class="seg cos-tabs">${Object.entries(COS_T).map(([k, [i, n]]) => `<button class="${COS_TAB === k ? 'on' : ''}" data-act="cos-tab" data-k="${k}"><i>${i}</i><span>${n.split(' ')[0]}</span></button>`).join('')}</div>
   <div class="cos-grid">${COS.filter(x => x.t === COS_TAB).sort((a, b) => (cosOwned(b.id) - cosOwned(a.id)) || Object.keys(COS_R).indexOf(a.r) - Object.keys(COS_R).indexOf(b.r)).map(cosSlotHTML).join('')}</div>
@@ -314,11 +275,8 @@ setTimeout(() => { const inv0 = ROUTES.inv; ROUTES.inv = (...a) => { const v = i
   return { ...v, html: v.html.slice(0, k) + colSeg('inv') + v.html.slice(k) }; }; }, 0);
 
 Object.assign(ACTIONS, {
-  'cos-open': () => cosOpenCase(),
   'pp-cos': () => { if (typeof ppClose === 'function') ppClose(); go('#/cos'); },
-  'cos-again': () => { document.querySelector('.cos-ov')?.remove(); cosOpenCase(); },
   'cos-announce': el => { const c = cosById(el.dataset.id); if (!c || !hasItem('cos', c.id)) return; el.disabled = true; el.textContent = '📣 Ogłoszono!'; cosAnnounce(c); },
-  'cos-close': () => document.querySelector('.cos-ov')?.remove(),
   'cos-tab': el => { COS_TAB = el.dataset.k; render(); },
   'cos-equip': el => {
     const c = cosById(el.dataset.id); if (!c || !cosOwned(c.id)) return;
@@ -340,11 +298,6 @@ Object.assign(ACTIONS, {
 });
 
 // ---------- podpięcie do reszty aplikacji
-// sklep: karta Skrzynki prestiżu nad skrzynkami z naklejkami
-const cosShop0 = ROUTES.shop;
-ROUTES.shop = (...a) => { const v = cosShop0(...a); if (!v?.html) return v;
-  const card = `<div class="card cos-case-card row nowrap" data-go="#/cos" style="cursor:pointer"><div class="cos-case-ic">${crateImg('prest', 'cos-crate')}</div><div class="grow"><b>Skrzynka prestiżu</b><div class="small muted">Rzeczy, które widać przy Tobie wszędzie: ramki, tytuły, efekty nicku, aury… Od zwykłych po mityczne.</div></div><span>›</span></div>`;
-  return { ...v, html: v.html.replace('<div class="card case-groups">', card + '<div class="card case-groups">') }; };
 // czat: dymki (moje i znajomego) + reakcje premium w wyborze emotek
 const cosChat0 = ROUTES.chat;
 ROUTES.chat = (...a) => {
@@ -355,7 +308,7 @@ ROUTES.chat = (...a) => {
   if (theirs) h = h.replaceAll('<div class="msg them ', `<div class="msg them bb-${theirs} `);
   if (f) h = h.replace(`${esc(f.nick || 'Znajomy')}</h1>`, `${nickHTML(f.nick || 'Znajomy', f.stats?.cos)}</h1>`);
   const rx = COS.filter(c => c.t === 'react' && cosOwned(c.id));
-  if (h.includes('class="emo-row"')) h = h.replace('<b class="small">🃏 Naklejki</b>', `<b class="small">✨ Reakcje premium</b>${rx.length ? `<div class="rx-row">${rx.map(c => `<button data-act="cos-rx" data-id="${c.id}" class="r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)}">${cosPic(c)}</button>`).join('')}</div>` : '<p class="small muted" style="margin:4px 0">Animowane reakcje zdobywasz w Skrzynce prestiżu (<a href="#/cos">👑 Prestiż</a>).</p>'}<b class="small">🃏 Naklejki</b>`);
+  if (h.includes('class="emo-row"')) h = h.replace('<b class="small">🃏 Naklejki</b>', `<b class="small">✨ Reakcje premium</b>${rx.length ? `<div class="rx-row">${rx.map(c => `<button data-act="cos-rx" data-id="${c.id}" class="r-${c.r}" style="--rc:${COS_R[c.r].c}" title="${esc(c.n)}">${cosPic(c)}</button>`).join('')}</div>` : '<p class="small muted" style="margin:4px 0">Animowane reakcje zdobywasz w Skrzynce wyglądu (<a href="#/cos">👑 Prestiż</a>).</p>'}<b class="small">🃏 Naklejki</b>`);
   return { ...v, html: h };
 };
 // start: najnowsze rzadkie dropy

@@ -5,7 +5,7 @@
 
 const LEAGUE_PRIZE = [300, 150, 75];
 // 🎁 nagrody skrzynkowe za podium (stałe id – bez dublowania między urządzeniami)
-const LEAGUE_CASES = [['epic', 'skin'], ['epic'], ['forge']];
+const LEAGUE_CASES = [['look', 'weapon'], ['look'], ['weapon']];
 const leagueCaseTxt = i => LEAGUE_CASES[i].map(k => typeof CASES !== 'undefined' && CASES[k] ? CASES[k].name : k).join(' + ');
 const weekStart = (t = Date.now()) => { const d = new Date(dayStart(t)), dow = (d.getDay() + 6) % 7; return addDays(d.getTime(), -dow); };   // poniedziałek
 const weekKeyOf = t => dayKey(weekStart(t));

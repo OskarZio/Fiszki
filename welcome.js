@@ -32,7 +32,7 @@ const WL_PAGES = [
     <ol class="wl-pts"><li><b>Dodaj talię:</b> ➕ i wpisz fiszki albo wklej je z Quizleta / Anki.</li>
       <li><b>Ucz się:</b> „Fiszki” – odkrywasz odpowiedź i oceniasz, albo <b>„Wpisz”</b> – piszesz odpowiedź (lepiej zapamiętujesz i dostajesz więcej 💎).</li>
       <li><b>Oceniaj szczerze</b> – wtedy powtórki wypadają we właściwym momencie.</li></ol>`,
-    more: `<p><b>Skąd 💎?</b> Najwięcej za udowodnioną wiedzę: wpisana dobra odpowiedź = 1 💎, 🔥 10 dobrze z rzędu = +5 💎, ukończony zestaw (wpisywanie ×2), testy ABCD i pisemne, karta zapamiętana na 3 tygodnie = +3 💎. Przeklikiwanie bez myślenia nie daje prawie nic.</p>
+    more: `<p><b>Skąd 💎?</b> Najwięcej za udowodnioną wiedzę: wpisana dobra odpowiedź = 1 💎, ukończony zestaw (wpisywanie ×2), testy ABCD i pisemne. Przeklikiwanie bez myślenia nie daje prawie nic.</p>
       <p><b>Przygoda:</b> bossowie, wieża i pojedynki 1 na 1 pytają z Twoich fiszek – im lepiej umiesz, tym mocniej bijesz.</p>
       <p><b>📱 Na telefonie:</b> dodaj aplikację do ekranu początkowego (Safari → Udostępnij → „Do ekranu początkowego”). Działa wtedy jak zwykła aplikacja, także bez internetu.</p>` },
   { ic: '☁️', t: 'Warto założyć konto', body: () => `
@@ -72,18 +72,15 @@ function closeWelcome() {
   S.stats.welcomed = Date.now(); save();
   const acc = WL?.acc; WL = null;
   if (acc && !(typeof SB_USER !== 'undefined' && SB_USER)) { go(typeof appMode === 'function' && appMode() !== 'full' ? '#/more' : '#/me'); setTimeout(() => document.querySelector('#acc-email, .acc-card, [data-act="acc-login"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400); }
-  else if (typeof maybeShowDaily === 'function') setTimeout(maybeShowDaily, 900);
 }
 on('start', () => {
   if (S.stats.welcomed) return;
   // dotychczasowi użytkownicy znają aplikację – nie zaczepiamy ich (instrukcja jest w Ustawieniach)
   if (S.log.length > 30 || (S.settings.lastSync && S.cards.length)) { S.stats.welcomed = 1; return save(); }
-  setTimeout(() => { if (!S.stats.welcomed) { document.querySelector('.dr-overlay')?.remove(); showWelcome(0); } }, 300);
+  setTimeout(() => { if (!S.stats.welcomed) { showWelcome(0); } }, 300);
 });
 // dotychczasowi użytkownicy: raz pokazujemy sam wybór trybu (to ważne – zmienia całą aplikację)
-on('start', () => { if (S.stats.welcomed && !S.stats.modeChosen) setTimeout(() => { if (!welcomeOpen()) { document.querySelector('.dr-overlay')?.remove(); showWelcome(wlReqIdx(), true); } }, 900); });
-// nagroda dnia nie przykrywa instrukcji
-if (typeof maybeShowDaily === 'function') { const wlDaily0 = maybeShowDaily; maybeShowDaily = (...a) => welcomeOpen() || !S?.stats?.welcomed ? undefined : wlDaily0(...a); }
+on('start', () => { if (S.stats.welcomed && !S.stats.modeChosen) setTimeout(() => { if (!welcomeOpen()) { showWelcome(wlReqIdx(), true); } }, 900); });
 document.addEventListener('change', e => {
   const k = e.target.dataset?.wl; if (!k) return;
   if (k === 'consent') { if (e.target.checked) { S.stats.consentVer = POLICY_VERSION; S.stats.consentAt = Date.now(); } else { delete S.stats.consentVer; delete S.stats.consentAt; } }

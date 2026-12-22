@@ -27,7 +27,6 @@ social.js
 fun.js
 calendar.js
 palacetrain.js
-daily.js
 show.js
 hub.js
 referral.js

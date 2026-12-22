@@ -291,12 +291,11 @@ function finishBattle() {
   if (B.role !== 'bot' && Number.isFinite(B.opp?.elo)) { rec.oppElo = B.opp.elo; rec.elo = eloDelta(myElo(), clamp(B.opp.elo, 100, 3000), won, S.battles.filter(b => b.elo != null).length); }
   S.battles.push(rec);
   if (won === 1) {
-    addItem('case', 'basic', 1, 'case-' + B.id);
     S.stats.battleWins = (S.stats.battleWins || 0) + 1;
     const streakNow = (() => { let n = 0; for (let i = S.battles.length - 1; i >= 0 && S.battles[i].won === 1; i--) n++; return n; })();
     S.stats.winStreak = Math.max(S.stats.winStreak || 0, streakNow);
     emit('battleWin', rec);
-    setTimeout(() => celebrate('🏆 Zwycięstwo!', `+${battleReward(rec)} 💎 i darmowa skrzynka`), 300);
+    setTimeout(() => celebrate('🏆 Zwycięstwo!', `+${battleReward(rec)} 💎`), 300);
   } else if (won === 0) toast('🤝 Remis!');
   else {
     toast('💪 Tym razem przegrana – rewanż?', 3000);
@@ -548,14 +547,12 @@ ROUTES.battle = () => {
       <div class="answerbar">${R.shown ? '<button class="primary block" data-act="bt-rv-next" style="min-height:56px">Dalej ›</button>' : '<button class="primary block" data-act="bt-rv-show" style="min-height:56px">Pokaż odpowiedź</button>'}</div>` };
   }
   const r = B.result, rec = S.battles.find(x => x.id === B.id);
-  const caseKind = hasItem('case', 'epic') ? 'epic' : 'basic';
   return { focus: true, html: `<div class="studybar">${close}<div class="title">⚔️ Wynik</div></div>${hpBars()}
     <div class="card center result-${r.won}"><div style="font-size:60px">${r.won === 1 ? '🏆' : r.won === 0 ? '🤝' : '💪'}</div>
       <h2 style="margin:4px 0">${r.won === 1 ? 'Zwycięstwo!' : r.won === 0 ? 'Remis' : 'Porażka'}</h2>
       <p><b>${r.my}</b> : <b>${r.opp}</b> <span class="muted">(z ${r.n})</span></p>
       <p class="small muted">Twój czas: ${fmtTime(B.myTotalMs || 0)}${B.oppTotalMs ? ` · przeciwnik: ${fmtTime(B.oppTotalMs)}` : ''}${B.myBlur || B.oppBlur ? ` · wyjścia z aplikacji: Ty ${B.myBlur}, przeciwnik ${B.oppBlur}` : ''}</p>
-      <p><b class="coins">+${rec ? battleReward(rec) : 0} 💎</b>${rec?.elo != null ? ` <b class="${rec.elo >= 0 ? 'c-rev' : 'c-lrn'}">${rec.elo >= 0 ? '+' : ''}${rec.elo} Elo</b> → ${eloHTML(myElo())}` : rec?.bot ? ' <span class="small muted">(bot – bez Elo)</span>' : ''}</p>
-      ${r.won === 1 && hasItem('case', caseKind) ? `<button class="primary block" data-go="#/case/${caseKind}?free=1" style="min-height:56px">🎁 Otwórz darmową skrzynkę!</button><div class="spacer"></div>` : ''}
+      <p>${rec && battleReward(rec) ? `<b class="coins">+${battleReward(rec)} 💎</b>` : ''}${rec?.elo != null ? ` <b class="${rec.elo >= 0 ? 'c-rev' : 'c-lrn'}">${rec.elo >= 0 ? '+' : ''}${rec.elo} Elo</b> → ${eloHTML(myElo())}` : rec?.bot ? ' <span class="small muted">(bot – bez Elo)</span>' : ''}</p>
       ${B.role === 'bot' ? `<div class="row"><button class="primary grow" data-act="bt-rematch">🔁 Rewanż</button><button class="grow" data-act="bt-new-opp">🔎 Nowy przeciwnik</button></div>`
         : B.oppLeft ? `<p class="small muted">${esc(B.opp?.nick || 'Przeciwnik')} opuścił bitwę.</p><button class="primary block" data-act="bt-new-opp">🔎 Znajdź nowego przeciwnika</button>`
         : `<div class="row">${B.rmMine ? `<button class="grow" disabled>⏳ Czekam na zgodę ${esc(B.opp?.nick || '')}…</button>`

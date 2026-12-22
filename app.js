@@ -12,7 +12,7 @@ const fmt = s => esc(s).replace(/\n/g, '<br>');
 const MIN = 60e3, HOUR = 36e5, DAY = 864e5;
 // 🤫 konsola przeglądarki bez komunikatów aplikacji (włączysz je: localStorage.debug = 1)
 try { if (!localStorage.getItem('debug')) for (const k of ['log', 'info', 'debug', 'warn', 'table', 'trace']) console[k] = () => {}; } catch { /* */ }
-const APP_VERSION = '410';   // podbijaj razem z CACHE w sw.js
+const APP_VERSION = '411';   // podbijaj razem z CACHE w sw.js
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -66,8 +66,7 @@ function plural(n, one, few, many) {
 // 🔗 powiadomienie z czymś do odebrania / zrobienia → stuknięcie przenosi prosto tam (skrzynka, boss, osiągnięcia, sezon)
 function notifLink(msg) {
   const t = String(msg || '').toLowerCase();
-  if (/skrzyn/.test(t) && /skin/.test(t) && typeof itemCount === 'function' && itemCount('skincase', 'free') > 0) return '#/hero?tab=char';
-  if (/skrzyn/.test(t)) { const k = typeof nextFreeCase === 'function' ? nextFreeCase('daily') : null; return k ? `#/case/${k}?free=1` : '#/inv'; }
+  if (/skrzyn/.test(t)) { const k = typeof nextFreeCase === 'function' ? nextFreeCase(/wygląd/.test(t) ? 'look' : 'daily') : null; return k ? `#/case/${k}?free=1` : '#/inv'; }
   if (/upiór|pożeracz|zegarmistrz|echo pamięci|przypominajk|boss|rozdział .* nauczon|talia .* nauczona|finałowy/.test(t)) return '#/boss';
   if (/osiągnię/.test(t)) return '#/ach';
   if (/sezon/.test(t)) return '#/season';
@@ -664,23 +663,8 @@ function answer(g) {
   if (scrollY > 0) window.scrollTo(0, 0);   // po długiej odpowiedzi następna karta zaczyna się od góry
   if (!s.card) emit('sessionEnd', s);
 }
-// 💎 Dowód wiedzy (poza bossami): 🔥 seria 10 wpisanych dobrze z rzędu = +5 (max 8 serii dziennie),
-// 🌳 karta pierwszy raz zapamiętana na 3 tygodnie = +3 (gdy wpisana) albo +1 (przewijana) – raz na kartę
-const PROOF_STREAK = 10, PROOF_STREAK_GEMS = 5, PROOF_STREAK_MAX = 8, MATURE_IVL = 21;
-function proofGems(s, c, verdict, ivl0) {
-  const day = dayKey(Date.now());
-  if (verdict) {
-    s.tStreak = verdict === 'ok' ? (s.tStreak || 0) + 1 : verdict === 'close' ? (s.tStreak || 0) : 0;
-    if (s.tStreak && s.tStreak % PROOF_STREAK === 0) {
-      const k = S.wallet.filter(w => w.why === 'type-streak' && dayKey(w.t) === day).length;
-      if (k < PROOF_STREAK_MAX) { const gn = typeof crystN === 'function' ? crystN(PROOF_STREAK_GEMS) : PROOF_STREAK_GEMS; S.wallet.push({ id: `tstreak-${day}-${k}`, n: gn, why: 'type-streak', t: Date.now() }); toast(`🔥 ${s.tStreak} wpisanych dobrze z rzędu! +${gn} 💎`, 2500); }
-    }
-  }
-  if (ivl0 < MATURE_IVL && (c.srs.ivl || 0) >= MATURE_IVL) {
-    const id = 'mature-' + c.id;
-    if (!S.wallet.some(w => w.id === id)) { const n = verdict === 'ok' || verdict === 'close' ? 3 : 1; S.wallet.push({ id, n, why: 'mature', t: Date.now() }); toast(`🌳 Karta zapamiętana na długo! +${n} 💎`, 2200); }
-  }
-}
+// seria wpisanych dobrze z rzędu (osiągnięcia i tytuł „Nieomylny”) – bez wypłat w trakcie nauki
+function proofGems(s, c, verdict) { if (verdict) s.tStreak = verdict === 'ok' ? (s.tStreak || 0) + 1 : verdict === 'close' ? (s.tStreak || 0) : 0; }
 
 // 💎 Ukończony zestaw: im więcej fiszek, tym więcej kryształów; za wpisywanie ×2. Raz dziennie na talię i tryb (żeby nie farmić).
 const SET_GEM = 0.25, SET_TYPE_MUL = 2, SET_MIN = 5, SET_CAP = 120;
@@ -1128,6 +1112,7 @@ function viewStudy(deckId, mode, q) {
       <p class="muted">${s.done ? `Powtórzono ${s.done} ${plural(s.done, 'kartę', 'karty', 'kart')} w ⏱ <b>${fmtDur(s.timeMs || 0)}</b>.` : 'Na teraz nie ma nic do powtórki.'}</p>
       ${sessSummaryHTML(s, deckId, mode)}
       ${setRewardHTML(s.reward)}
+      ${rewHTML()}
       ${s.all && S.cards.some(c => !c.sus && c.srs.state === 'new' && (s.deckId === 'all' || c.deckId === s.deckId) && (!s.only || s.only.has(c.id))) ? `<button class="primary block" data-act="more-new" style="margin:10px 0">➕ Kolejne 20 nowych fiszek</button>` : ''}
       <p class="small muted">Dziś uczysz się już ${fmtDur(studyMsBetween(dayStart()))}.</p>
       <p class="muted small">${nextDueText()}</p></div>
@@ -1968,8 +1953,8 @@ function econGuard(R, keepAll) {
   return R;
 }
 function adminOpFx(o) {
-  const T = { wallet: ['💸', 'Twoje kryształy i złoto zostały zabrane.'], items: ['🎒', 'Twoje przedmioty zostały zabrane.'], stickers: ['🃏', 'Twoje naklejki zostały zabrane.'], all: ['🧹', 'Wszystkie Twoje kryształy, złoto i przedmioty zostały zabrane.'],
-    clown: ['🤡', 'Od teraz w rankingu wszyscy widzą Cię jako klauna.'], restore: ['♻️', 'Twoje kryształy, złoto i przedmioty zostały przywrócone.'], msg: ['💬', ''], flip: ['🙃', 'Ups… coś się przewróciło.'] }[o.what];
+  const T = { wallet: ['💸', 'Twoje kryształy zostały zabrane.'], items: ['🎒', 'Twoje przedmioty zostały zabrane.'], stickers: ['🃏', 'Twoje naklejki zostały zabrane.'], all: ['🧹', 'Wszystkie Twoje kryształy i przedmioty zostały zabrane.'],
+    clown: ['🤡', 'Od teraz w rankingu wszyscy widzą Cię jako klauna.'], restore: ['♻️', 'Twoje kryształy i przedmioty zostały przywrócone.'], msg: ['💬', ''], flip: ['🙃', 'Ups… coś się przewróciło.'] }[o.what];
   if (!T || o.what === 'unclown') return;
   if (o.what === 'flip') { document.body.classList.add('admin-flip'); setTimeout(() => document.body.classList.remove('admin-flip'), 60e3); }
   const ov = document.createElement('div'); ov.className = 'dmenu-ov';

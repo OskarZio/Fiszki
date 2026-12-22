@@ -142,7 +142,7 @@ const ACHIEVEMENTS = [
   A('winstreak_3', '🌪️', 'Passa', '3 wygrane bitwy z rzędu', c => c.winStreak || 0, 3),
   A('cases_10', '📦', 'Hazardzista wiedzy', 'Otwórz 10 skrzynek', c => c.cases || 0, 10),
   A('legendary', '🌟', 'Legenda w albumie', 'Wylosuj legendarną naklejkę', c => c.legendary || 0, 1),
-  A('daily_7', '📅', 'Codzienny rytuał', 'Zdobądź 7 codziennych skrzynek', c => c.dailyCases || 0, 7),
+  A('daily_7', '📅', 'Codzienny rytuał', 'Zdobądź 7 codziennych skrzynek za naukę', c => c.dailyCases || 0, 7),
   A('shiny_1', '✨', 'Błyszczy!', 'Ulepsz naklejkę do wersji złotej', c => c.shiny || 0, 1),
   A('saboteur', '🧊', 'Sabotażysta', 'Użyj 10 sabotaży w bitwach', c => c.sabUsed || 0, 10),
   // ---- 💀 trudne (po 150 💎)
@@ -259,17 +259,36 @@ function floatText(text, big) {
   const el = document.createElement('div'); el.className = 'floatxp' + (big ? ' big' : ''); el.textContent = text;
   document.body.append(el); setTimeout(() => el.remove(), 1300);
 }
+// 🎁 Jedno miejsce na nagrody: podczas nauki nic nie wyskakuje – wszystko czeka na ekranie końca sesji.
+// Poza nauką kilka komunikatów naraz łączy się w jedno okienko.
+let REW = [], REW_SEEN = false;
+const inStudy = () => parseRoute().parts[0] === 'study' && typeof SESSION !== 'undefined' && !!SESSION;
+function rewHTML() {
+  if (REW.length) REW_SEEN = true;
+  const k = typeof nextFreeCase === 'function' && REW.some(([t]) => /skrzyn/i.test(t)) ? nextFreeCase('daily') : null;
+  return `<div id="rew-sum">${REW.length ? `<div class="set-reward rew-sum"><b>Co wpadło w tej sesji</b>${REW.map(([t, s]) => `<div class="rew-l"><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}${k ? `<button class="sm primary" data-go="#/case/${k}?free=1">🎁 Otwórz skrzynkę</button>` : ''}</div>` : ''}</div>`;
+}
+window.addEventListener('hashchange', () => { if (!REW.length || inStudy()) return; const L = REW, seen = REW_SEEN; REW = []; REW_SEEN = false; if (!seen) for (const [t, s] of L) celebrate(t, s); });
+let celTimer = null;
 function celebrate(title, sub) {
   emit('celebrate');
   if (S.settings.minimal) return;
+  if (inStudy()) { if (!REW.some(x => x[0] === title)) REW.push([title, sub]); const el = document.getElementById('rew-sum'); if (el) el.outerHTML = rewHTML(); return; }
+  const done = el => { clearTimeout(celTimer); celTimer = setTimeout(() => { el.classList.remove('show'); el.classList.add('bye'); setTimeout(() => el.remove(), 400); }, 4200); };
+  const cur = document.querySelector('.celebrate:not(.bye)');
+  if (cur) {   // okienko już jest → dopisz do niego
+    const n = +(cur.dataset.n || 1) + 1; cur.dataset.n = n;
+    if (n <= 3) cur.insertAdjacentHTML('beforeend', `<b class="cel-more">${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`);
+    else { let m = cur.querySelector('.cel-n'); if (!m) { m = document.createElement('span'); m.className = 'cel-n'; cur.append(m); } m.textContent = `…i jeszcze ${n - 3}`; }
+    return done(cur);
+  }
   confetti(140);
   const el = document.createElement('div'); el.className = 'celebrate';
   const l0 = typeof notifLink === 'function' ? notifLink(title + ' ' + (sub || '')) : null, link = l0 && !location.hash.startsWith(l0.split('?')[0]) ? l0 : null;
-  el.innerHTML = `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${link ? '<em class="cel-go">Stuknij – przejdź ›</em>' : ''}`;
+  el.innerHTML = `<b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}`;
   if (link) el.classList.add('link');
   el.onclick = () => { el.remove(); if (link) notifGo(link); };
-  document.body.append(el); setTimeout(() => el.classList.add('show'), 10);
-  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 4200);
+  document.body.append(el); setTimeout(() => el.classList.add('show'), 10); done(el);
 }
 function confetti(n = 120) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || quiet()) return;

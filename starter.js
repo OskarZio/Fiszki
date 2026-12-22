@@ -69,7 +69,7 @@ function tutCardHTML() {
   const st = tutSteps(), done = st.filter(x => x.ok).length, all = done === st.length, cur = st.find(x => !x.ok);
   return `<div class="card tut-card"><div class="row nowrap"><b class="grow">🚀 Pierwsze kroki · ${done}/${st.length}</b><button class="ghost sm" data-act="tut-hide" aria-label="Ukryj">✕</button></div>
     <div class="tut-steps">${st.map(x => `<div class="tut-s${x.ok ? ' ok' : x === cur ? ' cur' : ''}"><i>${x.ok ? '✓' : ''}</i><div class="grow"><b>${x.t}</b><small>${x.s}</small></div>${x === cur ? `<button class="sm primary" data-go="${x.go}">${x.b}</button>` : ''}</div>`).join('')}</div>
-    ${all ? `<button class="primary block" data-act="tut-claim">🎁 Odbierz ${TUT_REWARD} 💎 + skrzynkę zapasów</button>` : `<small class="muted">Na koniec: ${TUT_REWARD} 💎 i skrzynka zapasów.</small>`}</div>`;
+    ${all ? `<button class="primary block" data-act="tut-claim">🎁 Odbierz ${TUT_REWARD} 💎 + skrzynkę wyglądu</button>` : `<small class="muted">Na koniec: ${TUT_REWARD} 💎 i skrzynka wyglądu.</small>`}</div>`;
 }
 // 🔔 po 3 dniach serii: zaproponuj przypomnienia (tylko z kontem, gdy przypomnienia wyłączone)
 const remindShow = () => typeof pushOk === 'function' && pushOk() && typeof cloudOn === 'function' && cloudOn() && typeof PUSH_ST !== 'undefined' && !PUSH_ST.on && !S.stats.remindAsked && streak() >= 3;
@@ -81,8 +81,8 @@ Object.assign(ACTIONS, {
   'tut-claim': () => {
     if (S.stats.tutDone || !tutSteps().every(x => x.ok)) return; S.stats.tutDone = 1;
     if (!S.wallet.some(w => w.id === 'tut-reward')) S.wallet.push({ id: 'tut-reward', n: TUT_REWARD, why: 'tut', t: Date.now() });
-    if (typeof CASES !== 'undefined' && CASES.basic) addItem('case', 'basic', 1, 'tut-case');
-    save(); if (typeof celebrate === 'function') celebrate('🚀 Pierwsze kroki zaliczone!', `+${TUT_REWARD} 💎 · 📦 skrzynka zapasów w ekwipunku`); render();
+    addItem('case', 'look', 1, 'tut-case');
+    save(); if (typeof celebrate === 'function') celebrate('🚀 Pierwsze kroki zaliczone!', `+${TUT_REWARD} 💎 · 🎨 skrzynka wyglądu czeka w Sklepie`); render();
   },
   'remind-yes': () => { S.stats.remindAsked = 1; save(); pushEnable(); },
   'remind-no': () => { S.stats.remindAsked = 1; save(); render(); },
